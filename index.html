@@ -405,10 +405,12 @@
       <hr>
       <div class="card-content">
         <ul>
-          <li>Coding agents claim done without proof and devs want agents to follow rules that nothing enforces</li>
-          <li>Moves the rules out of the prompt and into the repository, where hooks enforce them by machine</li>
-          <li>Nothing reaches done until tests or policy checks prove it, and the work is recorded in an append-only ledger</li>
-          <li>Extensible, so developers can add their own rules</li>
+          <li>Coding agents claim done without proof and devs want agents to follow rules that nothing enforces. Prompting harder does not fix a workflow problem</li>
+          <li>Moves the rules out of the prompt and into the repository: one rule file every supported agent reads, plus typed task state and an append-only evidence ledger</li>
+          <li>Nothing reaches done until an external verifier passes. <code>agentos verify</code> runs the project's own format, compile, test, policy and security commands, then takes each status from the exit code rather than from what the agent reports</li>
+          <li>Hooks enforce the rules at the point of action: a forbidden path blocks the edit, and invalid state or a broken ledger refuses the done claim</li>
+          <li>Enforcement ships for Claude Code (hooks), opencode (a plugin), and any git flow (a pre-commit hook). The rules are model-independent, so they survive a change of agent or harness</li>
+          <li>Zero dependencies, no install step, and extensible with your own rules. It runs on its own rules, CI keeps that true, and each design choice is graded against published research in an accompanying whitepaper</li>
         </ul>
         <a aria-current="page" href="https://github.com/shafayat1004/agent-os" target="_blank" method="post">
           <br>
