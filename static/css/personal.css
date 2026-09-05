@@ -52,9 +52,12 @@ textarea.form-control {
   gap: 1.5em;
 }
 
+/* Flex, not a fixed 2-column grid: the row stays centred for any number
+   of icons. The old "auto auto" grid left an odd icon stranded in the
+   left column of a second row. */
 .contact-me .social {
-  display: grid;
-  grid-template-columns: auto auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 1em;
   margin: 1ch;
   padding: 1ch;
@@ -74,7 +77,6 @@ textarea.form-control {
 
 @media (max-width: 991px) {
   .contact-me .social {
-    grid-template-columns: auto auto auto;
     padding-bottom: 1em;
   }
   .contact-me .social img {
