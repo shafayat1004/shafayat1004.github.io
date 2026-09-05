@@ -153,6 +153,14 @@
 }
 
 
+/* Project cards without a carousel put the GitHub link directly in
+   .card-content, so it misses the ".carousel-item > a > img" cap above
+   and renders at the full 4.8rem. Cap it the same way. */
+.card-content > a > img.githublink{
+    max-height: 3rem;
+    margin: 0.3rem 0;
+}
+
 .githublink{
     align-self: center;
     height: 4.8rem;
