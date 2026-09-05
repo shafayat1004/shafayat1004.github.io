@@ -27,7 +27,7 @@
             background: #fff;
             max-width: 8.5in;
             margin: 0 auto;
-            padding: 0.45in 0.55in;
+            padding: 0.5in;
         }
 
         /* Header */
@@ -229,8 +229,13 @@
 
         /* Print Styles */
         @media print {
+            @page {
+                size: letter;
+                margin: 0.5in;
+            }
+
             body {
-                padding: 0.35in 0.45in;
+                padding: 0;
                 max-width: none;
                 font-size: 8.7pt;
                 line-height: 1.25;
