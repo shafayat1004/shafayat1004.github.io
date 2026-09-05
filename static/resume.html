@@ -21,7 +21,7 @@
 
         body {
             font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 9.1pt;
+            font-size: 10.2pt;
             line-height: 1.3;
             color: var(--text-color);
             background: #fff;
@@ -37,7 +37,7 @@
         }
 
         .name {
-            font-size: 19pt;
+            font-size: 21.29pt;
             font-weight: 700;
             color: var(--text-color);
             margin-bottom: 0.2em;
@@ -45,7 +45,7 @@
 
         .contact-info {
             color: var(--google-gray);
-            font-size: 8.6pt;
+            font-size: 9.64pt;
             line-height: 1.4;
         }
 
@@ -75,7 +75,7 @@
 
         h2 {
             color: var(--google-blue);
-            font-size: 10.5pt;
+            font-size: 11.77pt;
             font-weight: 700;
             text-transform: uppercase;
             border-bottom: 1px solid var(--google-blue);
@@ -132,18 +132,18 @@
 
         .company {
             font-weight: 700;
-            font-size: 10.5pt;
+            font-size: 11.77pt;
         }
 
         .date {
             color: var(--google-gray);
-            font-size: 9pt;
+            font-size: 10.09pt;
         }
 
         .job-title {
             font-style: italic;
             color: var(--google-gray);
-            font-size: 9.1pt;
+            font-size: 10.2pt;
             margin-bottom: 0.2em;
         }
 
@@ -194,7 +194,7 @@
 
         .project-date {
             color: var(--google-gray);
-            font-size: 9pt;
+            font-size: 10.09pt;
         }
 
         .project p {
@@ -219,7 +219,7 @@
 
         .gpa {
             color: var(--google-gray);
-            font-size: 9.5pt;
+            font-size: 10.65pt;
         }
 
         /* Languages */
@@ -229,6 +229,11 @@
 
         /* Print Styles */
         @media print {
+            section.page-break {
+                page-break-before: always;
+                break-before: page;
+            }
+
             @page {
                 size: letter;
                 margin: 0.5in;
@@ -237,7 +242,7 @@
             body {
                 padding: 0;
                 max-width: none;
-                font-size: 8.7pt;
+                font-size: 9.75pt;
                 line-height: 1.25;
             }
 
@@ -246,7 +251,7 @@
             }
 
             h2 {
-                font-size: 9.5pt;
+                font-size: 10.65pt;
                 margin-bottom: 0.25em;
             }
 
@@ -255,7 +260,7 @@
             }
 
             .name {
-                font-size: 17pt;
+                font-size: 19.05pt;
             }
 
             a {
@@ -280,7 +285,7 @@
         @media screen and (max-width: 600px) {
             body {
                 padding: 0.8em;
-                font-size: 9pt;
+                font-size: 10.09pt;
             }
 
             .job-header,
@@ -299,7 +304,7 @@
             }
 
             .name {
-                font-size: 16pt;
+                font-size: 17.93pt;
             }
         }
     </style>
@@ -397,7 +402,7 @@
         </div>
     </section>
 
-    <section>
+    <section class="page-break">
         <h2>Personal Projects</h2>
 
         <div class="project">
