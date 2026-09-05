@@ -44,23 +44,35 @@
 \vspace{0.3em}
 
 \section*{Professional Summary}
-Software + Infrastructure Engineer with over 3 years of diverse experience in payment systems development and integration at Chaldal PLC (Bangladesh). Advanced from intern to L3 (Mid level) through demonstrated technical aptitude and leadership in payment processing infrastructure handling 5,000+ daily transactions and 140+ different k8s deployments as a whole. Technical point of contact for PCI DSS compliance and implementation of secure payment solutions (e.g Card Vault). Seeking to leverage a modest experience in Distributed Systems, API Integrations, Secure Coding practices, DevOps, Datacenter Management, and Technical communication to contribute to the org. 
+Bringing in experience in Software Development, DevOps, Site Reliability and Physical Infra across 3+ years. Currently Senior DevOps Engineer at Enosis Solutions, where I gate releases for core client applications, take on-call for incident response, and own observability across 70+ services on Azure, AWS, and GCP. Before that, three years at Chaldal PLC: led PCI DSS compliance to completion, and built and ran the payment infrastructure, handling 5,000+ daily transactions and 140+ Kubernetes deployments across 4 physical datacenters in Bangladesh and Singapore. Comfortable in distributed systems, microservice architectures, secure coding, network infrastructure and agentic workflows.
 
 - A curious generalist at heart.
 
 \section*{Technical Skills}
 \begin{tabular}{p{0.25\textwidth} p{0.7\textwidth}}
-\textbf{Languages:} & F\#, C\#, Python \\
+\textbf{Cloud \& Platforms:} & Azure (primary), AWS, GCP, Kubernetes (GKE), Docker, SQL Server \\
+\textbf{Observability:} & Datadog (monitors, dashboards, SLOs, APM, logs, RUM), Azure Monitor, Log Analytics / KQL, App Insights, CheckMk \\
+\textbf{Reliability Practice:} & Release gating and risk review, on-call incident response, root cause analysis, runbooks, capacity and load-test review \\
+\textbf{Automation \& CI/CD:} & Azure DevOps pipelines and service hooks, Git, Ansible, Azure CLI, AI/MCP-assisted ops workflows, agent skill authoring \\
+\textbf{Languages:} & F\#, C\#, Python, PowerShell, SQL \\
 \textbf{Frameworks:} & .NET, Orleans (actor model), REST APIs, gRPC, Microservices architecture \\
 \textbf{Payment Systems:} & Payment gateways (Braintree, bKash, Nagad, Portpos), 3D Secure, PCI DSS compliance \\
-\textbf{Infrastructure:} & Kubernetes, Docker, SQL Server, Mikrotik, Wireguard, OpenVPN, Active Directory \\
-\textbf{Tools \& Methods:} & Version control (Git), CI/CD, Comprehensive unit testing, CheckMk, Microsoft App Insights
+\textbf{Networking:} & Mikrotik, Wireguard, OpenVPN, Active Directory, SIEM
 \end{tabular}
 
 \section*{Professional Experience}
 
-\textbf{Chaldal PLC, Bangladesh} \hfill Feb 2023 -- Present \\
-\textit{Software Engineer (L3) - Payments + Infrastructure Team}
+\textbf{Enosis Solutions, Bangladesh} \hfill May 2026 -- Present \\
+\textit{Senior DevOps Engineer - Site Reliability, US B2B SaaS client (14,500 customer locations, 175,000 users)}
+\begin{itemize}[leftmargin=*]
+    \item Gate releases for the client's core applications: track what each engineer plans to ship, review the tickets, and hold or clear changes based on risk
+    \item Carry on-call from first triage through root cause, then run RCA sessions with engineers and engineering management that target the process gap, not just the incident. One case: proved the load tests missed most user hot paths, the cause of repeat slowness incidents, then delivered dashboards and recommendations to close it
+    \item Own Datadog observability across 70+ services in 8 product families on Azure, AWS, and GCP, mostly Azure: build and tune monitors, dashboards, and SLOs, and handle resource diagnostics and configuration review
+    \item Automate and AI-assist ops work: Azure DevOps pipelines and service hooks that update Linear tickets on ship, fleet scripts such as a tenant-wide Datadog agent upgrade, MCP triage workflows across the Azure, Datadog, and ticketing stack, and reusable agent skills encoding our triage flows, monitor standards, and script safety checks for consistent, verifiable output
+\end{itemize}
+
+\textbf{Chaldal PLC, Bangladesh} \hfill Feb 2023 -- Apr 2026 \\
+\textit{Infrastructure Engineer (L3), Jan 2025 -- Apr 2026 $\cdot$ Software Engineer, Feb 2023 -- Dec 2024 - Payments + Infrastructure Team}
 \begin{itemize}[leftmargin=*]
     \item Led gRPC integration between Payments and Grocery microservices, improving system reliability and response times
     \item Technical POC and orchestrator for PCI DSS audit compliance, implementing and planning vault service with encryption, secret sharing, secure coding practices, and datacenter management
@@ -86,6 +98,9 @@ Software + Infrastructure Engineer with over 3 years of diverse experience in pa
 
 \section*{Key Projects}
 \begin{itemize}[leftmargin=*]
+     \item {\href{https://github.com/shafayat1004/agent-os}{\textbf{agent-os} \href{Project Link}{\raisebox{-0.1\height}\faExternalLink }} \hfill 2026 \\
+     Coding agents claim done without proof and devs want agents to follow rules that nothing enforces. agent-os moves the rules out of the prompt and into the repository, where hooks enforce them by machine: nothing reaches done until tests or policy checks prove it. Maintains a ledger of work. Extensible, such that custom rules can be added by developers.
+
      \item {\href{https://github.com/Shafayat1004/bgp-bangladesh}{\textbf{BGP Bangladesh} \href{Project Link}{\raisebox{-0.1\height}\faExternalLink }} \hfill 2026 \\
      A vibe coded hobby project to visualize and analyze how bangladesh is connected to the world and the gateways the internet goes through.
     
@@ -104,8 +119,6 @@ Software + Infrastructure Engineer with over 3 years of diverse experience in pa
     \item {\href{https://github.com/shafayat1004/IOT-Based-Greenhouse-Hydroponics-System}{\textbf{IOT-Based Greenhouse Hydroponics System} \href{Project Link}{\raisebox{-0.1\height}\faExternalLink }} \hfill 2022 \\
     An Arduino + Firebase Microprocessor course project. Handled all code and electronic hardware and implemented monitoring of pH, Air Temp, Water Temp, Humidity etc and ability to update requirements to maintain a certain climate via fans, heat lamps, nutrient pump, etc.
 
-    \item {\href{https://github.com/Shafayat1004/Student-Enrollment-Analysis-System}{\textbf{Student Enrollment Analysis System} \href{Project Link}{\raisebox{-0.1\height}\faExternalLink }} \hfill 2021 \\
-    A university DBMS group project (Django, MySQL) I'm proud of due to it being the first "large" project. Used Pandas and NumPy to clean up messy 100000+ line excel sheets and import them in a group-designed MySQL database schema and showed interactive charts.
 \end{itemize}
 
 \section*{Education}
