@@ -1,3 +1,4 @@
+/* Hand-maintained stylesheet. There is no sass build: edit this file directly. */
 .card.blog {
   width: 40rem;
   background-color: var(--card-bg-5);
@@ -15,4 +16,4 @@
 .card.blog .card-content {
   min-height: 12rem;
   /* height: 80vh; */
-}/*# sourceMappingURL=blog.css.map */
+}

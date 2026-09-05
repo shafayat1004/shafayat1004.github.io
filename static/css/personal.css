@@ -1,3 +1,4 @@
+/* Hand-maintained stylesheet. There is no sass build: edit this file directly. */
 .card.contact-me {
   width: 30rem;
   max-height: none;
@@ -128,4 +129,4 @@ textarea.form-control {
 }
 .card.skills .card-content {
   min-height: 10rem;
-}/*# sourceMappingURL=personal.css.map */
+}

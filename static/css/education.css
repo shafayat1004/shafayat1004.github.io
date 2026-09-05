@@ -1,3 +1,4 @@
+/* Hand-maintained stylesheet. There is no sass build: edit this file directly. */
 .education-timeline {
   max-width: 100ch;
 }
@@ -101,4 +102,4 @@ ul.timeline-list li:nth-child(2n) .timeline_content {
   #education-footer > img {
     display: none;
   }
-}/*# sourceMappingURL=education.css.map */
+}

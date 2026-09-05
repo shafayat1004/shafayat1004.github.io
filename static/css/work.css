@@ -1,3 +1,4 @@
+/* Hand-maintained stylesheet. There is no sass build: edit this file directly. */
 .card.work {
   width: 40rem;
   background-color: var(--card-bg-4);
@@ -42,4 +43,4 @@
   border: 1px solid rgba(0, 0, 0, 0.12) !important;
   border-radius: 8px !important;
   background: #fff !important;
-}/*# sourceMappingURL=work.css.map */
+}

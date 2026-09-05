@@ -1,3 +1,4 @@
+/* Hand-maintained stylesheet. There is no sass build: edit this file directly. */
 :root {
   --bg: #f5f0e8;
   --nav-bg: #5c6b4f;
@@ -560,4 +561,4 @@ body, .navbar, .card, .nav-link, #myTabs > .nav-item, .timeline_content {
 
 [data-theme="dark"] span[style*="color: #666"] {
   color: #a09880 !important;
-}/*# sourceMappingURL=my.css.map */
+}

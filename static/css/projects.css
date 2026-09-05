@@ -1,3 +1,4 @@
+/* Hand-maintained stylesheet. There is no sass build: edit this file directly. */
 .card.project {
   width: 30rem;
   min-width: 20rem;
@@ -162,4 +163,4 @@
 
 .githublink:hover, .githublink:active {
   transform: scale(1.1);
-}/*# sourceMappingURL=projects.css.map */
+}
