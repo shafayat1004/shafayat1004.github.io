@@ -319,7 +319,7 @@
     <section>
         <h2>Professional Summary</h2>
         <p class="summary">
-            Software + Infrastructure Engineer with 3+ years in payment systems at Chaldal PLC. Advanced from intern to L3, leading payment infrastructure, handling 5,000+ daily transactions, and managing 140+ Kubernetes deployments across 4 physical datacenters in Bangladesh and Singapore. Technical lead for PCI DSS compliance and secure payment solutions. Experienced in distributed systems, microservices (gRPC, Orleans), secure coding, and network infrastructure. A curious generalist at heart — give me an interesting problem I don't understand, and I'll dig deep until I solve it.
+            Bringing in experience in Software Development, DevOps, Site Reliability and Physical Infra across 3+ years. Currently Senior DevOps Engineer at Enosis Solutions, where I gate releases for core client applications, take on-call for incident response, and own observability across 70+ services on Azure, AWS, and GCP. Before that, three years at Chaldal PLC: led PCI DSS compliance to completion, and built and ran the payment infrastructure, handling 5,000+ daily transactions and 140+ Kubernetes deployments across 4 physical datacenters in Bangladesh and Singapore. Comfortable in distributed systems, microservice architectures, secure coding, network infrastructure and agentic workflows. A curious generalist at heart — give me an interesting problem I don't understand, and I'll dig deep until I solve it.
         </p>
     </section>
 
@@ -327,8 +327,24 @@
         <h2>Technical Skills</h2>
         <table class="skills-table">
             <tr>
+                <td>Cloud & Platforms:</td>
+                <td>Azure (primary), AWS, GCP, Kubernetes (GKE), Docker, SQL Server</td>
+            </tr>
+            <tr>
+                <td>Observability:</td>
+                <td>Datadog (monitors, dashboards, SLOs, APM, logs, RUM), Azure Monitor, Log Analytics / KQL, App Insights, CheckMk</td>
+            </tr>
+            <tr>
+                <td>Reliability Practice:</td>
+                <td>Release gating and risk review, on-call incident response, root cause analysis, runbooks, capacity and load-test review</td>
+            </tr>
+            <tr>
+                <td>Automation & CI/CD:</td>
+                <td>Azure DevOps pipelines and service hooks, Git, Ansible, Azure CLI, AI/MCP-assisted ops workflows, agent skill authoring</td>
+            </tr>
+            <tr>
                 <td>Languages:</td>
-                <td>F#, C#, Python</td>
+                <td>F#, C#, Python, PowerShell, SQL</td>
             </tr>
             <tr>
                 <td>Frameworks:</td>
@@ -339,12 +355,8 @@
                 <td>Payment gateways (Braintree, bKash, Nagad, Portpos), 3D Secure, PCI DSS compliance</td>
             </tr>
             <tr>
-                <td>Infrastructure:</td>
-                <td>Kubernetes, Docker, SQL Server, Mikrotik, Wireguard, OpenVPN, Active Directory</td>
-            </tr>
-            <tr>
-                <td>Tools & Methods:</td>
-                <td>Git, Ansible, Azure DevOps CI/CD, Helm, CheckMk, Microsoft App Insights</td>
+                <td>Networking:</td>
+                <td>Mikrotik, Wireguard, OpenVPN, Active Directory, SIEM</td>
             </tr>
         </table>
     </section>
@@ -354,10 +366,25 @@
 
         <div class="job">
             <div class="job-header">
-                <span class="company">Chaldal PLC, Bangladesh</span>
-                <span class="date">Feb 2023 — Present</span>
+                <span class="company">Enosis Solutions, Bangladesh</span>
+                <span class="date">May 2026 — Present</span>
             </div>
-            <div class="job-title">Software Engineer (L3) - Payments + Infrastructure Team</div>
+            <div class="job-title">Senior DevOps Engineer - Site Reliability, US B2B SaaS client (14,500 customer locations, 175,000 users)</div>
+            <ul>
+                <li>Gate releases for the client's core applications: track what each engineer plans to ship, review the tickets, and hold or clear changes based on risk</li>
+                <li>Carry on-call from first triage through root cause, then run RCA sessions with engineers and engineering management that target the process gap, not just the incident. One case: proved the load tests missed most user hot paths, the cause of repeat slowness incidents, then delivered dashboards and recommendations to close it</li>
+                <li>Own Datadog observability across 70+ services in 8 product families on Azure, AWS, and GCP, mostly Azure: build and tune monitors, dashboards, and SLOs, and handle resource diagnostics and configuration review</li>
+                <li>Automate and AI-assist ops work: Azure DevOps pipelines and service hooks that update Linear tickets on ship, fleet scripts such as a tenant-wide Datadog agent upgrade, MCP triage workflows across the Azure, Datadog, and ticketing stack, and reusable agent skills encoding our triage flows, monitor standards, and script safety checks for consistent, verifiable output</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <span class="company">Chaldal PLC, Bangladesh</span>
+                <span class="date">Feb 2023 — Apr 2026</span>
+            </div>
+            <div class="job-title">Infrastructure Engineer (L3), Jan 2025 — Apr 2026 &nbsp;&middot;&nbsp; Software Engineer, Feb 2023 — Dec 2024</div>
+            <div class="job-title">Payments + Infrastructure Team</div>
             <ul>
                 <li>Led gRPC integration between Payments and Grocery microservices, replacing polling with event-driven architecture and improving response times</li>
                 <li>Led PCI DSS compliance to completion and architected the Card Vault service with secret sharing, mTLS, tokenization, PKE, network segmentation, and data center coordination</li>
@@ -389,6 +416,16 @@
         <div class="project">
             <div class="project-header">
                 <span class="project-name">
+                    <a href="https://github.com/shafayat1004/agent-os" target="_blank" rel="noopener noreferrer">agent-os <i class="fas fa-external-link-alt"></i></a>
+                </span>
+                <span class="project-date">2026</span>
+            </div>
+            <p>Coding agents claim done without proof and devs want agents to follow rules that nothing enforces. agent-os moves the rules out of the prompt and into the repository, where hooks enforce them by machine: nothing reaches done until tests or policy checks prove it. Maintains a ledger of work. Extensible, such that custom rules can be added by developers</p>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-name">
                     <a href="https://github.com/Shafayat1004/bgp-bangladesh" target="_blank" rel="noopener noreferrer">BGP Bangladesh <i class="fas fa-external-link-alt"></i></a>
                 </span>
                 <span class="project-date">2026</span>
@@ -416,15 +453,6 @@
             <p>End-to-end embedded systems project — built all electronics, wrote all firmware, and deployed Firebase backend for real-time monitoring and control of pH, temperature, humidity, and nutrient delivery.</p>
         </div>
 
-        <div class="project">
-            <div class="project-header">
-                <span class="project-name">
-                    <a href="https://github.com/Shafayat1004/Student-Enrollment-Analysis-System" target="_blank" rel="noopener noreferrer">Student Enrollment Analysis <i class="fas fa-external-link-alt"></i></a>
-                </span>
-                <span class="project-date">2021</span>
-            </div>
-            <p>First "real" team project — still proud of it. Used Pandas/NumPy to clean messy 100K+ line Excel sheets and built a Django/MySQL analytics platform with interactive visualizations.</p>
-        </div>
     </section>
 
     <section>
