@@ -1,73 +1,42 @@
-function navbarMod() {
-    if(isMobile){
-        navbar.classList.add("fixed-bottom");
-        navbar.classList.remove("sticky-top");
-    }
-    else{
-        navbar.classList.remove("fixed-bottom");
-        navbar.classList.add("sticky-top");
-    }
-}
+// Phones, also on their side: the tab bar sits at the bottom of the screen (site.css)
+const phoneQuery = window.matchMedia("(max-width: 760px), (max-height: 500px) and (orientation: landscape)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let navbar = document.querySelector(".navbar");
-// Phones, also on their side: the bar sits at the bottom, so opening the menu covers the page
-// instead of pushing it down
-const mobileQuery = window.matchMedia("only screen and (max-width: 760px), only screen and (max-height: 500px) and (orientation: landscape)");
-let isMobile = mobileQuery.matches;
-navbarMod();
-mobileQuery.addEventListener("change", e => { isMobile = e.matches; navbarMod(); });
-
-let navbarBrand = document.querySelector(".navbar-brand");
-let navPills = document.querySelectorAll(".nav-link");
-
-navPills.forEach(navPill => {
-    navPill.addEventListener("click", changeNavbarBrand);
-    navPill.addEventListener("click", collapseNavbar);
+// On a phone a tab opens its page from the top (the bar is at the bottom, the page may be scrolled far down)
+document.querySelectorAll('#myTabs [data-bs-toggle="tab"]').forEach(tab => {
+    tab.addEventListener("click", () => {
+        if (phoneQuery.matches) window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+    tab.addEventListener("shown.bs.tab", fitCards);
 });
 
-function collapseNavbar() {
-    // Collapse the navbar on mobile when a link is clicked; through Bootstrap, so the toggler's aria-expanded follows
-    let navbarCollapse = document.querySelector(".navbar-collapse");
-    if (navbarCollapse.classList.contains("show")) {
-        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
-    }
+// Desktop: Work and Projects cards reach the bottom of the screen (capped in site.css). The space above the cards
+// is measured, not guessed, and measured again when fonts arrive or the window changes (Safari can run this
+// before the stylesheet applies)
+function fitCards() {
+    const pane = document.querySelector(".tab-content > .tab-pane.active");
+    if (!pane) return;
+    const top = pane.getBoundingClientRect().top + window.scrollY;
+    document.documentElement.style.setProperty("--chrome", Math.round(top) + "px");
 }
+fitCards();
+window.addEventListener("load", fitCards);
+window.addEventListener("resize", fitCards);
+if (document.fonts) document.fonts.ready.then(fitCards);
+new ResizeObserver(fitCards).observe(document.querySelector(".nameplate"));
 
-// Safari does not focus a button on click: keep focus on the menu button while its menu is open
-document.querySelector(".navbar-collapse").addEventListener("shown.bs.collapse", () => {
-    if (document.activeElement === document.body) document.querySelector(".navbar-toggler").focus({ preventScroll: true });
+// Skills: the arrows step through the slides; the slides share one grid cell, so the card never changes height
+const skillSlides = document.querySelectorAll(".skills-card .slide");
+const skillCount = document.querySelector(".skills-card .count");
+let skillAt = 0;
+document.querySelectorAll("[data-skills-step]").forEach(button => {
+    button.addEventListener("click", () => {
+        skillSlides[skillAt].classList.remove("on");
+        skillAt = (skillAt + Number(button.dataset.skillsStep) + skillSlides.length) % skillSlides.length;
+        skillSlides[skillAt].classList.add("on");
+        skillCount.textContent = (skillAt + 1) + " of " + skillSlides.length;
+    });
 });
-
-// Escape closes the open menu and puts focus back on its button
-document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    let navbarCollapse = document.querySelector(".navbar-collapse");
-    if (!navbarCollapse.classList.contains("show")) return;
-    collapseNavbar();
-    document.querySelector(".navbar-toggler").focus();
-});
-
-function changeNavbarBrand() {
-    let activePill = document.querySelector(".nav-link.active");
-    let activePillID = activePill.id
-    switch (activePillID) {
-        case "personal-tab":
-            navbarBrand.innerHTML = ("Mir Shafayat Ahmed")
-            break;
-        case "work-experience-tab":
-            navbarBrand.innerHTML = ("Work Experience")
-            break;
-        case "projects-tab":
-            navbarBrand.innerHTML = ("Projects")
-            break;
-        case "cv-tab":
-            navbarBrand.innerHTML = ("Resume")
-            break;
-        default:
-            navbarBrand.innerHTML = ("Mir Shafayat Ahmed")
-            break;
-    }
-}
 
 function printResumeFromIframe() {
     const frame = document.getElementById("cv-iframe");
@@ -107,35 +76,11 @@ if (cvDownloadBtn) {
     cvDownloadBtn.addEventListener("click", downloadResumePdf);
 }
 
-// Dark mode toggle
-const darkToggle = document.getElementById("dark-mode-toggle");
-const html = document.documentElement;
-
-function applyTheme(theme) {
-    html.setAttribute("data-theme", theme);
-    const icon = document.getElementById("toggle-icon");
-    if (icon) icon.textContent = theme === "dark" ? "☀️" : "🌙";
-    darkToggle.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-    darkToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-}
-
-// localStorage can throw (private windows, blocked site data): the page works without it
-let saved = null;
-try { saved = localStorage.getItem("theme"); } catch (e) {}
-applyTheme(saved || "light");
-
-darkToggle.addEventListener("click", () => {
-    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { localStorage.setItem("theme", next); } catch (e) {}
-});
-
 // Background video: the poster shows at first paint; the video loads only after the page has,
 // a smaller file on phones, and not at all with reduced motion or Data Saver on
 function startBackgroundVideo() {
     const video = document.getElementById("myVideo");
     if (!video) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = navigator.connection && navigator.connection.saveData;
     if (reducedMotion || saveData) return;
     const small = window.matchMedia("(max-width: 760px)").matches;
@@ -143,15 +88,14 @@ function startBackgroundVideo() {
     video.play().catch(() => {});
 }
 
-// A carousel stands still while the mouse is anywhere over its card (its arrows sit in the card header, outside
+// A carousel stands still while the mouse is anywhere over its card (its arrows sit in the card head, outside
 // Bootstrap's own hover area, which also restarted it on the way to them), while focus is inside the card, and
 // while its full-screen viewer is open (the viewer is part of the card); it moves on again after
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll(".card .carousel[data-bs-ride]").forEach(el => {
     if (el.querySelectorAll(".carousel-item").length < 2) return;  // one slide never moves
     el.setAttribute("data-bs-pause", "false");
     const card = el.closest(".card");
-    card.classList.add("has-motion");  // its hover look (my.css)
+    card.classList.add("has-motion");  // its hover look (site.css)
     let hovered = false, focused = false;
     const update = () => {
         const carousel = bootstrap.Carousel.getOrCreateInstance(el);
