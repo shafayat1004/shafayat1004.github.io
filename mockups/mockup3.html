@@ -101,24 +101,25 @@ li::marker { color: var(--terracotta); }
 .slide { grid-area: 1 / 1; visibility: hidden; }     /* stacked: the card is as tall as its tallest slide, so it never jumps */
 .slide.on { visibility: visible; }
 .slide h4 { font: 600 .9375rem var(--sans); color: var(--ink-2); margin: 0 0 8px; }
-.skills { list-style: none; padding: 0; margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
-.skill { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; background: var(--paper-light); border: 1px solid var(--line-soft); border-radius: var(--r-sm); font: 600 .875rem/1.15 var(--sans); text-align: center; }
-.skill .ico { background: var(--brand); -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
-.skill.l3 { width: 6.5rem; height: 6rem; border-color: var(--line); }
-.skill.l3 .ico { width: 44px; height: 44px; }
-.skill.l2 { width: 5.5rem; height: 5rem; }
-.skill.l2 .ico { width: 32px; height: 32px; }
-.skill.l1 { width: 4.75rem; height: 4.5rem; }
-.skill.l1 .ico { width: 22px; height: 22px; }
-.also { font: 400 .875rem/1.5 var(--sans); color: var(--ink-2); margin: 0 0 14px; }
+.group { margin-bottom: 4px; }
+.group + .group { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+/* each category is split into rows by familiarity; every tile in a row is the same size */
+.level { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: 10px; margin-bottom: 8px; }
+.lvl { margin: 0; font: 600 .875rem/1.2 var(--sans); color: var(--ink-3); }
+.skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.skill { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 6px 4px; background: var(--paper-light); border: 1px solid var(--line-soft); border-radius: var(--r-sm); font: 600 .875rem/1.15 var(--sans); text-align: center; }
+.skill .ico { flex: none; background: var(--brand); -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.k3 .skill { width: 7.5rem; height: 6.75rem; border-color: var(--line); font-size: .9375rem; }
+.k3 .ico { width: 52px; height: 52px; }
+.k2 .skill { width: 5.75rem; height: 4.25rem; }
+.k2 .ico { width: 26px; height: 26px; }
+.k1 .skill { flex-direction: row; height: 2.25rem; padding: 0 10px; gap: 6px; white-space: nowrap; }
+.k1 .ico { width: 18px; height: 18px; }
+.also { font: 400 .875rem/1.5 var(--sans); color: var(--ink-2); margin: 2px 0 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 14px; }
 .chips li { margin: 0; padding: 4px 10px; font: 600 .875rem var(--sans); background: var(--paper-light); border: 1px solid var(--line-soft); border-radius: var(--r-sm); white-space: nowrap; }
 .slide p.cert { font-size: 1rem; margin-bottom: 6px; }
-.skills-foot { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font: 400 .875rem var(--sans); color: var(--ink-3); }
-.legend { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
-.legend i { display: inline-block; background: var(--paper-light); border: 1px solid var(--line); border-radius: 2px; }
-.legend .k3 { width: 18px; height: 16px; } .legend .k2 { width: 14px; height: 12px; } .legend .k1 { width: 10px; height: 9px; }
+.skills-foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: flex-end; font: 400 .875rem var(--sans); color: var(--ink-3); }
 
 /* contact: deep green, gold icons */
 .contact-card { --e: var(--nav-edge); background: var(--nav); position: relative; }
@@ -140,8 +141,10 @@ li::marker { color: var(--terracotta); }
   #projects { grid-auto-rows: clamp(24rem, calc(100dvh - var(--chrome, 300px) - 24px), 30rem); }
   /* Personal bento: sized by its content, no forced height */
   #personal { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; }
-  .bio-card { grid-row: 1 / 3; }
-  .skills-card { grid-column: 2 / 4; }
+  .bio-card { grid-column: 1; grid-row: 1; }
+  .skills-card { grid-column: 2 / 4; grid-row: 1; }
+  .now-card { grid-column: 1; grid-row: 2; }
+  .contact-card { grid-column: 2 / 4; grid-row: 2; }
   .contact-card .card-body { padding: 14px; }
   .contact-card .contact a { padding: 8px 12px; }
 }
@@ -165,6 +168,8 @@ li::marker { color: var(--terracotta); }
   .card-head { padding: 0 14px; }
   .card-body { padding: 12px 14px 16px; }
   .card-head h3 { font-size: 1.25rem; }
+  .level { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 10px; }
+  .k3 .skill { width: 6.75rem; height: 6.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .card.moving:hover { transform: none; } * { transition: none !important; } }
 </style>
@@ -214,7 +219,6 @@ li::marker { color: var(--terracotta); }
         <div class="card-body">
           <div class="slides" data-skills></div>
           <div class="skills-foot">
-            <span class="legend" aria-hidden="true">Size:<span><i class="k3"></i>daily</span><span><i class="k2"></i>solid</span><span><i class="k1"></i>familiar</span></span>
             <span class="count" aria-live="polite"></span>
           </div>
         </div>
@@ -357,7 +361,7 @@ li::marker { color: var(--terracotta); }
      ["Homelab", [["proxmox", "Proxmox", "E57000", 2], ["k3s", "k3s", "FFC61C", 2], ["opentofu", "OpenTofu", "FFDA18", 2], ["grafana", "Grafana", "F46800", 2], ["cloudflare", "Cloudflare", "F38020", 2]]]],
     "text"
   ];
-  var words = { 3: "use daily", 2: "solid", 1: "familiar" };
+  var words = { 3: "Daily", 2: "Solid", 1: "Familiar" };
   var box = document.querySelector("[data-skills]"), count = document.querySelector(".count"), out = "";
   S.forEach(function (slide, i) {
     out += '<div class="slide' + (i ? "" : " on") + '"' + (i ? ' aria-hidden="true"' : "") + ">";
@@ -366,12 +370,17 @@ li::marker { color: var(--terracotta); }
         + '<h4>Certifications</h4><p class="cert">OWASP® Top 10 Security Threats (SKF100), The Linux Foundation, May 2026</p><p class="cert">HIPAA HITECH Privacy for Business Associates (HC-101-BA-01), June 2026</p><p class="cert">Security Awareness: Be a Strong Link (S-131-SL-03), June 2026</p>'
         + '<h4 style="margin-top:12px">Human languages</h4><ul class="chips"><li>Bengali (native)</li><li>English (IELTS 8.0)</li></ul>';
     } else slide.forEach(function (g) {
-      out += "<h4>" + g[0] + '</h4><ul class="skills">';
-      g[1].forEach(function (s) {
-        out += '<li class="skill l' + s[3] + '"><span class="ico" style="--i:url(icons/' + s[0] + ".svg);--brand:#" + s[2] + '"></span>' + s[1]
-          + '<span class="visually-hidden">, ' + words[s[3]] + "</span></li>";
+      out += '<div class="group"><h4>' + g[0] + "</h4>";
+      [3, 2, 1].forEach(function (l) {
+        var items = g[1].filter(function (s) { return s[3] === l; });
+        if (!items.length) return;
+        out += '<div class="level"><p class="lvl">' + words[l] + '</p><ul class="skills k' + l + '" aria-label="' + g[0] + ", " + words[l].toLowerCase() + '">';
+        items.forEach(function (s) {
+          out += '<li class="skill"><span class="ico" style="--i:url(icons/' + s[0] + ".svg);--brand:#" + s[2] + '"></span>' + s[1] + "</li>";
+        });
+        out += "</ul></div>";
       });
-      out += "</ul>" + (g[2] ? '<p class="also">Also: ' + g[2] + "</p>" : "");
+      out += (g[2] ? '<p class="also">Also: ' + g[2] + "</p>" : "") + "</div>";
     });
     out += "</div>";
   });
