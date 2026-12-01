@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio look: round 2</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #e8e1cf; --panel: #f1ebda; --panel-2: #dcd4bf; --ink: #2b3129; --ink-2: #4e5346; --ink-3: #565b4b;
+    --line: #a9a88c; --accent: #14453a; --accent-soft: #cfdbd0; --warn-soft: #e9ddbb;
+    --serif: "Newsreader", Georgia, serif; --sans: "Libre Franklin", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ground: #121917; --panel: #1a2320; --panel-2: #232e2a; --ink: #e8e1cf; --ink-2: #cac6ac; --ink-3: #b3ad8d;
+      --line: #5f6b64; --accent: #8fc4ac; --accent-soft: #1f3d35; --warn-soft: #2e2a1c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--serif); }
+  a { color: var(--accent); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 4px double var(--line); padding: 40px 0 24px; }
+  h1, h2 { font-weight: 500; line-height: 1.2; margin: 0 0 8px; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.875rem; }
+  .eyebrow { font: 600 .8125rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 4px; }
+  .lede { max-width: 56rem; color: var(--ink-2); margin: 0; }
+  .shared { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .box { background: var(--panel); border: 2px solid var(--line); border-radius: 5px; padding: 14px 18px; }
+  .box h3 { font: 600 .9375rem var(--sans); margin: 0 0 6px; }
+  .box ul { margin: 0; padding-left: 1.1em; font-size: 1rem; }
+  .box.house { background: var(--accent-soft); border-color: #798b77; }
+  .box.ask { background: var(--warn-soft); }
+  section.dir { padding: 40px 0 8px; border-bottom: 2px solid var(--line); }
+  .dir-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; margin-bottom: 16px; }
+  .open { display: flex; gap: 8px; flex-wrap: wrap; font: 600 .875rem var(--sans); }
+  .open a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 2px solid var(--accent); border-radius: 3px; text-decoration: none; }
+  .frames { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; padding-bottom: 32px; }
+  figure { margin: 0; }
+  figcaption { font: 600 .875rem var(--sans); color: var(--ink-3); margin-bottom: 6px; }
+  .frame { overflow: hidden; border: 2px solid var(--line); border-radius: 5px; background: var(--panel-2); }
+  .frame iframe { border: 0; transform-origin: 0 0; display: block; }
+  .desk { width: 640px; height: 430px; }
+  .desk iframe { width: 1280px; height: 860px; transform: scale(.5); }
+  .phone { width: 234px; height: 506px; }
+  .phone iframe { width: 390px; height: 844px; transform: scale(.6); }
+  footer { padding: 24px 0 48px; color: var(--ink-3); font: 400 .9375rem var(--sans); }
+  @media (max-width: 900px) { .dir-head { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">www.shafayat.bd · mockups round 2 · <a href="index.html">round 3 (current)</a> · <a href="round-1.html">round 1 (A, B, C)</a></p>
+    <h1>Round 2: one look, three layouts</h1>
+    <p class="lede">Your round 1 notes are built into all three; they differ in where the name, the tabs and the contact sit, and in how the skill icons are coloured. The frames are live (tabs, skills arrows, the moon button). Light mode first, as you asked; each direction's dark mode is one frame and the "Open dark" link.</p>
+    <div class="shared">
+      <div class="box house"><h3>From your round 1 notes (all three)</h3><ul>
+        <li>The beach behind the whole page again; A's small name banner with the one-line summary</li>
+        <li>B's deep green grain bar and its border highlights (tinted card borders, the marked tab, a green ring on hover)</li>
+        <li>On desktop the cards reach the bottom of the screen: Personal and Work experience have no empty band below</li>
+        <li>One card-head height everywhere: every rule under a title sits at the same line, one- or two-line titles alike</li>
+        <li>No pink: cards are sage, sand, sea or paper. No "hand-coded" line</li>
+        <li>Contact: deep green with brighter gold icons (C's gold, lifted from #d9b766 to #edc767)</li>
+      </ul></div>
+      <div class="box"><h3>Skills as icons</h3><ul>
+        <li>Logos from Simple Icons (free, single colour, so they take any house colour); a tool with no logo stays a word under "Also"</li>
+        <li>D draws them in ink, E in house green, F in each brand's own colour (in dark mode on a paper plate)</li>
+        <li>4 slides: cloud and observability; automation and languages; networking and homelab; payments, certifications, languages</li>
+      </ul></div>
+      <div class="box ask"><h3>Worth deciding with the pick</h3><ul>
+        <li>Brand colours (F) bring blue and purple, which the house style keeps out everywhere else</li>
+        <li>Homelab logos (Proxmox, k3s, OpenTofu, Grafana, Cloudflare) come from your bio, not the resume's skills list</li>
+        <li>Dark mode: the night palette from round 1, gold marks the open tab</li>
+      </ul></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="dir" id="d">
+    <div class="dir-head">
+      <div><p class="eyebrow">Direction D · top row</p><h2>Banner and bar side by side</h2>
+      <p class="lede">The name banner and the green bar share one row at the top; everything under it is cards. Contact is a green strip along the bottom of Personal. Skill icons in ink: the plainest, most "house" of the three.</p></div>
+      <div class="open"><a href="mockup2.html?d=d">Open light</a><a href="mockup2.html?d=d&amp;theme=dark">Open dark</a></div>
+    </div>
+    <div class="frames">
+      <figure><figcaption>Desktop · Personal</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction D, desktop, Personal" src="mockup2.html?d=d"></iframe></div></figure>
+      <figure><figcaption>Desktop · Work experience</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction D, desktop, Work experience" src="mockup2.html?d=d&amp;tab=work"></iframe></div></figure>
+      <figure><figcaption>Desktop · dark · Projects</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction D, desktop, dark, Projects" src="mockup2.html?d=d&amp;theme=dark&amp;tab=projects"></iframe></div></figure>
+      <figure><figcaption>Phone · Personal</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction D, phone, Personal" src="mockup2.html?d=d"></iframe></div></figure>
+    </div>
+  </section>
+
+  <section class="dir" id="e">
+    <div class="dir-head">
+      <div><p class="eyebrow">Direction E · sidebar</p><h2>The green bar becomes a sidebar</h2>
+      <p class="lede">On desktop the bar stands up the left side, full height: name banner on top, the tabs, then the gold contact links and the moon. Content gets the whole width beside it and fills the screen. Skill icons in house green. Phones are the same as D.</p></div>
+      <div class="open"><a href="mockup2.html?d=e">Open light</a><a href="mockup2.html?d=e&amp;theme=dark">Open dark</a></div>
+    </div>
+    <div class="frames">
+      <figure><figcaption>Desktop · Personal</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction E, desktop, Personal" src="mockup2.html?d=e"></iframe></div></figure>
+      <figure><figcaption>Desktop · Work experience</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction E, desktop, Work experience" src="mockup2.html?d=e&amp;tab=work"></iframe></div></figure>
+      <figure><figcaption>Desktop · dark · Projects</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction E, desktop, dark, Projects" src="mockup2.html?d=e&amp;theme=dark&amp;tab=projects"></iframe></div></figure>
+      <figure><figcaption>Phone · Work experience</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction E, phone, Work experience" src="mockup2.html?d=e&amp;tab=work"></iframe></div></figure>
+    </div>
+  </section>
+
+  <section class="dir" id="f">
+    <div class="dir-head">
+      <div><p class="eyebrow">Direction F · bento</p><h2>A's banner over the beach, Personal as a bento</h2>
+      <p class="lede">The banner floats over the beach as in A, with the green bar under it. Personal becomes a bento: bio down the left, skills across the top, "Now" (current role) and contact under it, so the page is full rather than three equal boxes. Skill icons in brand colours.</p></div>
+      <div class="open"><a href="mockup2.html?d=f">Open light</a><a href="mockup2.html?d=f&amp;theme=dark">Open dark</a></div>
+    </div>
+    <div class="frames">
+      <figure><figcaption>Desktop · Personal</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction F, desktop, Personal" src="mockup2.html?d=f"></iframe></div></figure>
+      <figure><figcaption>Desktop · Work experience</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction F, desktop, Work experience" src="mockup2.html?d=f&amp;tab=work"></iframe></div></figure>
+      <figure><figcaption>Desktop · dark · Personal</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction F, desktop, dark, Personal" src="mockup2.html?d=f&amp;theme=dark"></iframe></div></figure>
+      <figure><figcaption>Phone · Projects</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction F, phone, Projects" src="mockup2.html?d=f&amp;tab=projects"></iframe></div></figure>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Pick one, or mix (for example "E's sidebar with F's brand-colour icons"). The live site changes only after you choose.</footer>
+</body>
+</html>
