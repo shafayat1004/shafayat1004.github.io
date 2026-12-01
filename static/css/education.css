@@ -71,7 +71,7 @@ ul.timeline-list li:nth-child(2n) .timeline_content {
   border-radius: var(--border-radius-s);
   background-color: var(--card-bg-5);
 }
-.timeline_content h4 {
+.timeline_content h4, .timeline_content h3 {
   font-weight: 600;
   margin-bottom: 10px;
   padding-bottom: 10px;

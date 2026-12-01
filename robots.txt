@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://www.shafayat.bd/sitemap.xml
 Sitemap: https://www.shafayat.bd/bgp-bangladesh/sitemap.xml

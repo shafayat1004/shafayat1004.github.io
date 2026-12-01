@@ -67,11 +67,10 @@
 
 #myVideo {
   position: fixed;
-  size: cover;
-  right: 0;
-  bottom: 0;
-  min-width: 100%;
-  min-height: 100%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   z-index: -1;
   filter: var(--video-filter);
   transition: filter 0.5s ease;
@@ -153,6 +152,7 @@ iframe, blockquote {
 
 .navbar-collapse {
   justify-content: center;
+  gap: 1ch;
 }
 
 .navbar::before {
@@ -195,15 +195,15 @@ iframe, blockquote {
   border-radius: var(--border-radius-s);
 }
 
-#myTabs * {
+#myTabs *, #navLinks * {
   border-radius: var(--border-radius-s);
 }
 
-#myTabs > .nav-item {
+#myTabs > .nav-item, #navLinks > .nav-item {
   border: solid 1px var(--nav-border-color);
   background-color: var(--nav-btn);
 }
-#myTabs > .nav-item img {
+#myTabs > .nav-item img, #navLinks > .nav-item img {
   max-height: 3rem;
   margin: 0.3rem 0;
 }
@@ -254,6 +254,49 @@ iframe, blockquote {
     height: 4.5rem;
     /* width: 15ch; */
     grid-auto-rows: 1fr;
+  }
+}
+/* Collapsed menu (under 992 px): one grid for the tabs and the Blog link. The tabs take the grid's
+   columns (subgrid); Blog sits in the free cell after the last tab, so the six read as one block */
+@media (max-width: 991px) {
+  .navbar-collapse.show, .navbar-collapse.collapsing {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1ch;
+  }
+  .navbar-collapse #myTabs {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  .navbar-collapse #navLinks {
+    grid-row: 1;
+    grid-column: 3;
+    align-self: end;
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .navbar-collapse.show, .navbar-collapse.collapsing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .navbar-collapse #navLinks {
+    grid-column: 2;
+  }
+}
+/* 400 % zoom (320 px): the menu still fits the width; phones of 360 px and up keep their icons */
+@media (max-width: 359px) {
+  .nav-link {
+    grid-template-columns: 1fr;
+    padding: 0 0.4rem;
+    text-align: center;
+  }
+  /* the icons are decorative: the words fit whole without them */
+  #myTabs > .nav-item img, #navLinks > .nav-item img {
+    display: none;
   }
 }
 .nav-link:hover {
@@ -342,13 +385,13 @@ iframe, blockquote {
   margin-bottom: 0.3em;
 }
 
-.card h5 {
+.card h5, .card p.h5 {
   font-size: 1.05rem;
   font-weight: 500;
   margin-bottom: 0.2em;
 }
 
-.card h6 {
+.card h6, .card p.h6 {
   font-size: 0.95rem;
   font-weight: 500;
   margin-bottom: 0.2em;
@@ -359,7 +402,7 @@ iframe, blockquote {
   line-height: 1.5;
 }
 
-.timeline_content h4 {
+.timeline_content h4, .timeline_content h3 {
   font-size: 1.2rem;
 }
 
@@ -368,7 +411,7 @@ iframe, blockquote {
 }
 
 /* Dark mode transitions */
-body, .navbar, .card, .nav-link, #myTabs > .nav-item, .timeline_content {
+body, .navbar, .card, .nav-link, #myTabs > .nav-item, #navLinks > .nav-item, .timeline_content {
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -410,7 +453,7 @@ body, .navbar, .card, .nav-link, #myTabs > .nav-item, .timeline_content {
   transform: rotate(20deg);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 500px) and (orientation: landscape) {
   .dark-mode-toggle {
     bottom: 6rem;
     right: 0.8rem;
@@ -561,4 +604,48 @@ body, .navbar, .card, .nav-link, #myTabs > .nav-item, .timeline_content {
 
 [data-theme="dark"] span[style*="color: #666"] {
   color: #a09880 !important;
+}
+
+/* Accessibility (WCAG 2.2 AA) */
+.skip-link {
+  position: absolute;
+  left: 1ch;
+  top: -10rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  border-radius: var(--border-radius-s);
+  background: var(--bg);
+  color: var(--font-color-default);
+  font-weight: 700;
+  box-shadow: var(--shadows);
+}
+.skip-link:focus {
+  top: 1ch;
+}
+#main:focus {
+  outline: none;
+}
+/* one visible focus ring for every control, on the light and the dark theme */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, iframe:focus-visible {
+  outline: 3px solid var(--marker-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+/* the sticky bar must not cover what a link or Tab moves to */
+main section, main li, main a {
+  scroll-margin-top: 8rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* touch targets at least 44 px (house rule) */
+.skip-link, .navbar-brand, .navbar-toggler, .dark-mode-toggle {
+  min-height: 44px;
+}
+.dark-mode-toggle {
+  min-width: 44px;
 }

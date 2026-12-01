@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mir Shafayat Ahmed - Resume</title>
+    <meta name="description" content="Resume of Mir Shafayat Ahmed, Senior DevOps Engineer: site reliability, observability, Azure, Kubernetes, payment systems and PCI DSS.">
+    <link rel="canonical" href="https://www.shafayat.bd/static/resume.html">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         :root {
-            --google-blue: #4285f4;
+            --google-blue: #1967d2; /* #4285f4 was 3.6:1 on white, under WCAG AA */
             --google-gray: #5f6368;
             --text-color: #202124;
             --border-color: #dadce0;
@@ -231,6 +233,7 @@
         }
 
         .cert-meta {
+            overflow-wrap: anywhere; /* long credential IDs wrap on a narrow screen */
             color: var(--google-gray);
             white-space: nowrap;
         }
@@ -321,24 +324,58 @@
                 font-size: 17.93pt;
             }
         }
+
+        .skip-link {
+            position: absolute;
+            left: 0.5em;
+            top: -10em;
+            padding: 0.6em 1em;
+            min-height: 44px;
+            background: #fff;
+            color: var(--text-color);
+            border: 2px solid var(--google-blue);
+            border-radius: 6px;
+        }
+
+        @media screen and (max-width: 480px) {
+            .cert-meta {
+                white-space: normal;
+            }
+        }
+
+        .skip-link:focus {
+            top: 0.5em;
+        }
+
+        #main:focus {
+            outline: none;
+        }
+
+        @media print {
+            .skip-link {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="header">
-        <div class="name">Mir Shafayat Ahmed</div>
+        <h1 class="name">Mir Shafayat Ahmed</h1>
         <div class="contact-info">
             <div class="contact-row">
-                <i class="fas fa-map-marker-alt"></i>Dhaka, Bangladesh &nbsp;&nbsp;
-                <i class="fas fa-envelope"></i><a href="mailto:shafayat1004@live.com" target="_blank" rel="noopener noreferrer">shafayat1004@live.com</a>
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>Dhaka, Bangladesh &nbsp;&nbsp;
+                <i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:shafayat1004@live.com" target="_blank" rel="noopener noreferrer">shafayat1004@live.com</a>
             </div>
             <div class="contact-row">
-                <i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/shafayat1004/" target="_blank" rel="noopener noreferrer">shafayat1004</a> &nbsp;&nbsp;
-                <i class="fab fa-github"></i><a href="https://github.com/shafayat1004" target="_blank" rel="noopener noreferrer">shafayat1004</a>
+                <i class="fab fa-linkedin" aria-hidden="true"></i><a href="https://www.linkedin.com/in/shafayat1004/" target="_blank" rel="noopener noreferrer">shafayat1004</a> &nbsp;&nbsp;
+                <i class="fab fa-github" aria-hidden="true"></i><a href="https://github.com/shafayat1004" target="_blank" rel="noopener noreferrer">shafayat1004</a>
             </div>
         </div>
     </header>
 
+    <main id="main" tabindex="-1">
     <section>
         <h2>Professional Summary</h2>
         <p class="summary">
@@ -388,7 +425,7 @@
                 <span class="company">Enosis Solutions, Bangladesh</span>
                 <span class="date">May 2026 — Present</span>
             </div>
-            <div class="job-title">Senior DevOps Engineer - Site Reliability, US B2B SaaS client (14,500 customer locations, 175,000 users)</div>
+            <div class="job-title">Senior DevOps Engineer - Site Reliability, US healthcare B2B SaaS client (14,500 customer locations, 175,000 users)</div>
             <ul>
                 <li>Gate releases for the client's core applications: track what each engineer plans to ship, review the tickets, and hold or clear changes based on risk</li>
                 <li>Carry on-call and first triage. Find root cause with relevant engineers, then run RCA sessions with engineering management that target the process gap and incident. One case: proved the load tests missed most user hot paths, the cause of repeat slowness incidents, then delivered dashboards and recommendations to close it</li>
@@ -421,7 +458,7 @@
         <div class="project">
             <div class="project-header">
                 <span class="project-name">
-                    <a href="https://github.com/shafayat1004/agent-os" target="_blank" rel="noopener noreferrer">agent-os <i class="fas fa-external-link-alt"></i></a>
+                    <a href="https://github.com/shafayat1004/agent-os" target="_blank" rel="noopener noreferrer">agent-os <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
                 </span>
                 <span class="project-date">2026</span>
             </div>
@@ -431,7 +468,7 @@
         <div class="project">
             <div class="project-header">
                 <span class="project-name">
-                    <a href="https://github.com/Shafayat1004/bgp-bangladesh" target="_blank" rel="noopener noreferrer">BGP Bangladesh <i class="fas fa-external-link-alt"></i></a>
+                    <a href="https://github.com/Shafayat1004/bgp-bangladesh" target="_blank" rel="noopener noreferrer">BGP Bangladesh <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
                 </span>
                 <span class="project-date">2026</span>
             </div>
@@ -441,7 +478,7 @@
         <div class="project">
             <div class="project-header">
                 <span class="project-name">
-                    <a href="https://www.linkedin.com/posts/shafayat1004_this-january-i-had-the-privilege-of-being-activity-7425896349579112448-I5ml?utm_source=share&utm_medium=member_desktop&rcm=ACoAABcMFFoBFtz72UBrhuxfmkKeWEy5pQ-8BYY" target="_blank" rel="noopener noreferrer">Dorbar Dekchi Tracker <i class="fas fa-external-link-alt"></i></a>
+                    <a href="https://www.linkedin.com/posts/shafayat1004_this-january-i-had-the-privilege-of-being-activity-7425896349579112448-I5ml?utm_source=share&utm_medium=member_desktop&rcm=ACoAABcMFFoBFtz72UBrhuxfmkKeWEy5pQ-8BYY" target="_blank" rel="noopener noreferrer">Dorbar Dekchi Tracker <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
                 </span>
                 <span class="project-date">2026</span>
             </div>
@@ -484,6 +521,7 @@
         <h2>Interests</h2>
         <p>Homelab enthusiast: Proxmox, k3s, and a VLAN-segmented MikroTik network with WAN failover, all as code (OpenTofu, Ansible, SOPS). Runs self-hosted apps behind Cloudflare Tunnels and a personal AI assistant on local models, monitored with Grafana and backed up with restic. For experiments, digital sovereignty, and fun.</p>
     </section>
+    </main>
 
 
 </body>

@@ -3,25 +3,62 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mir Shafayat Ahmed Portfolio</title>
+  <title>Mir Shafayat Ahmed | Senior DevOps Engineer</title>
+  <meta name="description" content="Mir Shafayat Ahmed, Senior DevOps Engineer in Dhaka: site reliability, Datadog observability, Azure and Kubernetes, payment infrastructure and PCI DSS. Work, projects, resume and blog.">
+  <meta name="author" content="Mir Shafayat Ahmed">
+  <link rel="canonical" href="https://www.shafayat.bd/">
+  <meta name="theme-color" content="#5c6b4f">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Mir Shafayat Ahmed">
+  <meta property="og:title" content="Mir Shafayat Ahmed | Senior DevOps Engineer">
+  <meta property="og:description" content="Site reliability, observability, Azure and Kubernetes, payment infrastructure and PCI DSS. Work, projects, resume and blog.">
+  <meta property="og:url" content="https://www.shafayat.bd/">
+  <meta property="og:image" content="https://www.shafayat.bd/static/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mir Shafayat Ahmed's portfolio: bio, skills and contact cards over an ocean shore">
+  <meta property="profile:first_name" content="Mir Shafayat">
+  <meta property="profile:last_name" content="Ahmed">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mir Shafayat Ahmed",
+    "url": "https://www.shafayat.bd/",
+    "image": "https://www.shafayat.bd/static/images/og-image.png",
+    "jobTitle": "Senior DevOps Engineer",
+    "worksFor": { "@type": "Organization", "name": "Enosis Solutions" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Independent University, Bangladesh" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+    "email": "mailto:shafayat1004@live.com",
+    "knowsAbout": ["Site reliability engineering", "DevOps", "Observability", "Datadog", "Microsoft Azure", "Kubernetes", "PCI DSS", "Payment systems", "Network infrastructure"],
+    "sameAs": [
+      "https://www.linkedin.com/in/shafayat1004/",
+      "https://github.com/shafayat1004",
+      "https://blog.shafayat.bd/"
+    ]
+  }
+  </script>
+  <link rel="preload" as="image" href="static/images/ocean-poster.webp" type="image/webp">
   <link rel="stylesheet" href="static/css/bootstrap.css">
   <link rel="stylesheet" href="static/css/my.css">
   <link rel="stylesheet" href="static/css/education.css">
   <link rel="stylesheet" href="static/css/work.css">
-  <link rel="stylesheet" href="static/css/blog.css">
   <link rel="stylesheet" href="static/css/personal.css">
   <link rel="stylesheet" href="static/css/projects.css">
 </head>
 
 <body>
-  <video autoplay muted loop playsinline id="myVideo">
-    <source src="static/videos/ocean-waves.mp4" type="video/mp4">
-  </video>
-  <nav class="navbar sticky-top navbar-expand-lg navbar-light">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Background: the poster paints at once; main.js adds the video after the page has loaded
+       (a smaller file on phones), and never with reduced motion or Data Saver on -->
+  <video muted loop playsinline preload="none" id="myVideo" aria-hidden="true" poster="static/images/ocean-poster.webp"
+    data-src="static/videos/ocean-waves.mp4" data-src-small="static/videos/ocean-waves-small.mp4"></video>
+  <nav class="navbar sticky-top navbar-expand-lg navbar-light" aria-label="Sections">
     <div class="container-fluid">
-      <a class="navbar-brand justify-content-center" href="#">Mir Shafayat Ahmed</a>
+      <span class="navbar-brand justify-content-center">Mir Shafayat Ahmed</span>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -31,46 +68,41 @@
         <ul class="nav nav-pills" id="myTabs" role="tablist">
           <li class="nav-item" role="presentation">
             <button class="nav-link active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button" role="tab" aria-controls="personal" aria-selected="true">
-              <img src="static/images/person.png" alt="">
+              <img src="static/images/person.png" alt="" width="48" height="48">
               Personal
             </button>
           </li>
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education" type="button" role="tab" aria-controls="education" aria-selected="false">
-              <img src="static/images/education.png" alt="">
+              <img src="static/images/education.png" alt="" width="48" height="48">
               Education
             </button>
           </li>
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="work-experience-tab" data-bs-toggle="tab" data-bs-target="#work-experience" type="button" role="tab" aria-controls="work-experience" aria-selected="false">
-              <img src="static/images/work.png" alt="">
+              <img src="static/images/work.png" alt="" width="48" height="48">
               Work Experience
             </button>
           </li>
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="projects-tab" data-bs-toggle="tab" data-bs-target="#projects" type="button" role="tab" aria-controls="projects" aria-selected="false">
-              <img src="static/images/project.png" alt="">
+              <img src="static/images/project.png" alt="" width="48" height="48">
               Projects
             </button>
           </li>
-          <!-- <li class="nav-item" role="presentation">
-            <button class="nav-link" id="blog-tab" data-bs-toggle="tab" data-bs-target="#blog" type="button" role="tab" aria-controls="blog" aria-selected="false">
-              <img src="static/images/blog.png" alt="">
-              Blog
-            </button>
-          </li> -->
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="cv-tab" data-bs-toggle="tab" data-bs-target="#cv" type="button" role="tab" aria-controls="cv" aria-selected="false">
-              <img src="static/images/cv.png" alt="cv">
+              <img src="static/images/cv.png" alt="" width="48" height="48">
               Resume
             </button>
           </li>
-          <li class="nav-item" role="presentation">
-            <a href="https://shafayat1004.github.io/My-Notes/" target="_blank">
-              <button class="nav-link" id="notebook" data-bs-toggle="tab" data-bs-target="#" type="button" role="tab" aria-controls="notes" aria-selected="false">
-                <img src="static/images/notebook.png" alt="notebook">
-                Note Site
-              </button>
+        </ul>
+        <!-- Blog is a separate site: a link, not a tab, so it sits outside the tablist -->
+        <ul class="nav nav-pills" id="navLinks">
+          <li class="nav-item">
+            <a class="nav-link" href="https://blog.shafayat.bd/">
+              <img src="static/images/blog.png" alt="" width="48" height="48">
+              Blog
             </a>
           </li>
         </ul>
@@ -79,7 +111,8 @@
   </nav>
 
 <!-- Tab panes -->
-
+<main id="main" tabindex="-1">
+<h1 class="visually-hidden">Mir Shafayat Ahmed, Senior DevOps Engineer</h1>
 
 <div class="tab-content">
 
@@ -92,6 +125,7 @@
 
 
   <div class="tab-pane active" id="personal" role="tabpanel" aria-labelledby="personal-tab">
+    <h2 class="visually-hidden">Personal</h2>
     <!-- ###########
       Bio
     ########### -->
@@ -107,15 +141,20 @@
               <div class="content">
                 Bringing in experience in Software Development, DevOps, Site Reliability and Physical Infra across 3+ years.
                 Currently Senior DevOps Engineer at Enosis Solutions, where I gate releases for core client applications,
-                take on-call for incident response, and own observability across 70+ services on Azure, AWS, and GCP.
+                take on-call for incident response, and own observability across 70+ services, mostly on Azure with some AWS and GCP.
                 <br><br>
                 Before that, three years at Chaldal PLC: led PCI DSS compliance to completion, and built and ran the payment
                 infrastructure, handling 5,000+ daily transactions and 140+ Kubernetes deployments across 4 physical datacenters
                 in Bangladesh and Singapore.
                 <br><br>
                 Comfortable in distributed systems, microservice architectures, secure coding, network infrastructure and
-                agentic workflows. A curious generalist at heart, with a passion for understanding systems deeply
-                and delivering robust solutions.
+                agentic workflows. A curious generalist at heart: give me an interesting problem I don't understand,
+                and I'll dig deep until I solve it.
+                <br><br>
+                Outside work, a homelab: Proxmox, k3s and a VLAN-segmented MikroTik network with WAN failover, all as code
+                (OpenTofu, Ansible, SOPS), running self-hosted apps behind Cloudflare Tunnels and a personal AI assistant on
+                local models, monitored with Grafana and backed up with restic. I write about it on
+                <a href="https://blog.shafayat.bd/">my blog</a>.
               </div>
             </div>
           </div>
@@ -129,8 +168,8 @@
       <div class="card-header personal skills">
         <h3>Skills</h3>
         <div class="btn-group">
-          <button class="btn" type="button" data-bs-target="#skill-slide" data-bs-slide="prev"><img src="static/images/previous.svg" alt=""></button>
-          <button class="btn" type="button" data-bs-target="#skill-slide" data-bs-slide="next"><img src="static/images/next.svg" alt=""></button>
+          <button class="btn" type="button" data-bs-target="#skill-slide" data-bs-slide="prev" aria-label="Previous slide"><img src="static/images/previous.svg" alt="" width="32" height="32"></button>
+          <button class="btn" type="button" data-bs-target="#skill-slide" data-bs-slide="next" aria-label="Next slide"><img src="static/images/next.svg" alt="" width="32" height="32"></button>
         </div>
       </div>
       <hr>
@@ -139,31 +178,31 @@
           <div class="carousel-inner">
             <div class="carousel-item active">
               <h3>Cloud &amp; Platforms:</h3>
-              <h5>Azure (primary), AWS, GCP, Kubernetes (GKE), Docker, SQL Server</h5>
+              <p class="h5">Azure (primary), Linux, Kubernetes (GKE), Docker, SQL Server; familiar with AWS, GCP</p>
               <h3>Observability:</h3>
-              <h5>Datadog (monitors, dashboards, SLOs, APM, logs, RUM), Azure Monitor, Log Analytics / KQL, App Insights, CheckMk</h5>
+              <p class="h5">Datadog (monitors, dashboards, SLOs, APM, logs, RUM), Azure Monitor, Log Analytics / KQL, App Insights, CheckMk</p>
             </div>
             <div class="carousel-item">
               <h3>Automation &amp; CI/CD:</h3>
-              <h5>Azure DevOps pipelines and service hooks, Git, Ansible, Azure CLI, AI/MCP-assisted ops workflows, agent skill authoring</h5>
+              <p class="h5">Azure DevOps pipelines and service hooks, Git, Ansible, Azure CLI, AI/MCP-assisted ops workflows, agent skill authoring</p>
             </div>
             <div class="carousel-item">
               <h3>Languages: </h3>
-              <h5>F#, C#, Python, PowerShell, SQL</h5>
+              <p class="h5">F#, C#, Python, PowerShell, SQL</p>
               <h3>Frameworks &amp; Architecture:</h3>
-              <h5>.NET, Orleans (Actor Model), REST APIs, gRPC, Microservices</h5>
+              <p class="h5">.NET, Orleans (Actor Model), REST APIs, gRPC, Microservices</p>
             </div>
             <div class="carousel-item">
               <h3>Payment Systems:</h3>
-              <h5>Braintree, bKash, Nagad, Portpos, EKPAY, 3D Secure, PCI DSS Compliance</h5>
+              <p class="h5">Braintree, bKash, Nagad, Portpos, EKPAY, 3D Secure, PCI DSS Compliance</p>
             </div>
             <div class="carousel-item">
-              <h3>Networking:</h3>
-              <h5>Mikrotik, Wireguard, OpenVPN, Active Directory, SIEM</h5>
+              <h3>Networking &amp; Admin:</h3>
+              <p class="h5">Mikrotik routers and switches, Juniper firewalls, Wireguard, OpenVPN, Active Directory, SIEM</p>
             </div>
             <div class="carousel-item">
               <h3>Human Languages:</h3>
-              <h5>Bengali (Native), English (IELTS 8.0), Hindi (Basic Conversation)</h5>
+              <p class="h5">Bengali (Native), English (IELTS 8.0)</p>
             </div>
           </div>
         </div>
@@ -179,23 +218,20 @@
       <hr>
       <div class="card-content">
         <div class="social">
-          <a aria-current="page" href="https://www.linkedin.com/in/shafayat1004/" target="_blank" method="post">
-              <img src="static/images/linkedin.png" alt="LinkedIn">
+          <a href="https://www.linkedin.com/in/shafayat1004/" target="_blank" rel="noopener">
+              <img src="static/images/linkedin.png" alt="LinkedIn" width="77" height="77">
           </a>
-          <a aria-current="page" href="https://github.com/shafayat1004/" target="_blank"
-              method="post">
-              <img src="static/images/github.svg" alt="github">
+          <a href="https://github.com/shafayat1004/" target="_blank" rel="noopener">
+              <img src="static/images/github.svg" alt="GitHub" width="77" height="77">
           </a>
           <!-- HackerRank: no longer relevant to current work. Re-enable by
                uncommenting; static/images/hackerrank.svg is still in the repo.
-          <a aria-current="page" href="https://www.hackerrank.com/shafayat1004" target="_blank"
-              method="post">
+          <a href="https://www.hackerrank.com/shafayat1004" target="_blank" rel="noopener">
               <img src="static/images/hackerrank.svg" alt="hackerrank">
           </a>
           -->
-          <a aria-current="page" href="mailto:shafayat1004@live.com"
-          method="post">
-              <img src="static/images/email.png" alt="email">
+          <a href="mailto:shafayat1004@live.com">
+              <img src="static/images/email.png" alt="Email" width="77" height="77">
           </a>
       </div>
       </div>
@@ -211,6 +247,7 @@
 
 
   <div class="tab-pane" id="education" role="tabpanel" aria-labelledby="education-tab">
+    <h2 class="visually-hidden">Education</h2>
     <section class="education-timeline">
       <div class="container">
         <div class="row">
@@ -219,7 +256,7 @@
             <li>
               <div class="timeline_content">
               <span>2019 - 2024</span>
-                  <h4>Independent University, Bangladesh (IUB)</h4>
+                  <h3 class="h4">Independent University, Bangladesh (IUB)</h3>
                   <p>Dhaka, Bangladesh</p>
                   <p>BSc. in Computer Science</p>
                   <p>GPA: 3.69/4.00</p>
@@ -229,7 +266,7 @@
             <li>
               <div class="timeline_content">
               <span>2016-2018</span>
-                  <h4>Presidency International School (PIS)</h4>
+                  <h3 class="h4">Presidency International School (PIS)</h3>
                   <p>Chattogram, Bangladesh</p>
                   <p>CAIE A Levels</p>
                   Physics, Maths: A Chemistry: C
@@ -239,7 +276,7 @@
             <li>
               <div class="timeline_content">
                 <span>2010-2016</span>
-                <h4>Chittagong International School (CIS)</h4>
+                <h3 class="h4">Chittagong International School (CIS)</h3>
                 <p>Chattogram, Bangladesh</p>
                 <p>Grade 6 to Cambridge O' Levels</p>
                 <p>
@@ -253,7 +290,7 @@
             <li>
               <div class="timeline_content">
                   <span>Till 2010</span>
-                  <h4>International School And College (ISC)</h4>
+                  <h3 class="h4">International School And College (ISC)</h3>
                   <p>Chattogram, Bangladesh</p>
                   
               </div>
@@ -262,8 +299,23 @@
         </div>
       </div>
     </section>
+    <section class="card work">
+      <div class="card-header work">
+        <div>
+          <h3>Certifications</h3>
+        </div>
+      </div>
+      <hr>
+      <div class="card-content">
+        <ul>
+          <li>HIPAA HITECH Privacy for Business Associates (HC-101-BA-01), June 2026. Credential MA7128002062026033313SH</li>
+          <li>OWASP&reg; Top 10 Security Threats (SKF100), The Linux Foundation, May 2026. Credential LF-4eejlzax18</li>
+          <li>Security Awareness: Be a Strong Link (S-131-SL-03), June 2026. Credential MA7128002062026073654SH</li>
+        </ul>
+      </div>
+    </section>
     <section id="education-footer">
-      <img src="static/images/graduation.svg" alt="graduation image">
+      <img src="static/images/graduation.svg" alt="" width="2400" height="1066" loading="lazy" decoding="async">
     </section>
 
   </div>
@@ -275,13 +327,14 @@
   #####################################################
   -->
   <div class="tab-pane" id="work-experience" role="tabpanel" aria-labelledby="work-experience-tab">
+    <h2 class="visually-hidden">Work experience</h2>
 
     <!-- Enosis Solutions -->
     <section class="card work">
       <div class="card-header work">
         <div>
           <h3>Senior DevOps Engineer</h3>
-          <h6>Enosis Solutions, Bangladesh - Site Reliability, US B2B SaaS client (14,500 customer locations, 175,000 users)</h6>
+          <p class="h6">Enosis Solutions, Bangladesh - Site Reliability, US healthcare B2B SaaS client (14,500 customer locations, 175,000 users)</p>
         </div>
         <span>May 2026 – Present</span>
       </div>
@@ -289,9 +342,9 @@
       <div class="card-content">
         <ul>
           <li>Gate releases for the client's core applications: track what each engineer plans to ship, review the tickets, and hold or clear changes based on risk</li>
-          <li>Carry on-call from first triage through root cause, then run RCA sessions with engineers and engineering management that target the process gap, not just the incident</li>
+          <li>Carry on-call and first triage. Find root cause with relevant engineers, then run RCA sessions with engineering management that target the process gap and incident</li>
           <li>Proved the load tests missed most user hot paths, the cause of repeat slowness incidents, then delivered dashboards and recommendations to close it</li>
-          <li>Own Datadog observability across 70+ services in 8 product families on Azure, AWS, and GCP, mostly Azure: build and tune monitors, dashboards, and SLOs</li>
+          <li>Own Datadog observability across 70+ services in 8 product families on Azure (primary), AWS, and GCP: build and tune monitors, dashboards, and SLOs</li>
           <li>Handle resource diagnostics and configuration review across the client's cloud estate</li>
           <li>Automate ops work: Azure DevOps pipelines and service hooks that update Linear tickets on ship, plus fleet scripts such as a tenant-wide Datadog agent upgrade</li>
           <li>Build MCP triage workflows across the Azure, Datadog, and ticketing stack, and reusable agent skills encoding our triage flows, monitor standards, and script safety checks for consistent, verifiable output</li>
@@ -304,23 +357,21 @@
       <div class="card-header work">
         <div>
           <h3>Infrastructure Engineer (L3) &middot; Software Engineer</h3>
-          <h6>Chaldal PLC, Bangladesh - Payments + Infrastructure Team</h6>
+          <p class="h6">Chaldal PLC, Bangladesh - Payments + Infrastructure Team</p>
+          <p class="h6">Infrastructure Engineer L3, Jan 2025 – Apr 2026 &middot; Software Engineer, Feb 2023 – Dec 2024</p>
         </div>
         <span>Feb 2023 – Apr 2026</span>
       </div>
       <hr>
       <div class="card-content">
         <ul>
-          <li>Led gRPC integration between Payments and Grocery microservices, improving system reliability and response times</li>
-          <li>Technical POC and orchestrator for PCI DSS audit compliance, implementing secure vault service with encryption, secret sharing, and secure coding practices</li>
-          <li>Core developer for ChaldalPay platform, building end-to-end transaction features including user transfers, merchant payments, utility bill payments, and wallet top-ups with fraud detection</li>
-          <li>Implemented extensive admin activity logging throughout the ChaldalPay system with maker-checker controls</li>
-          <li>Integrated multiple third-party payment APIs (bKash, Braintree, PortPos, Nagad, EKPAY) with resilient error handling and retry mechanisms</li>
-          <li>Enhanced payment security by implementing 3D Secure authentication (Braintree), improving customer experience and reducing fraud</li>
+          <li>Led gRPC integration between Payments and Grocery microservices, replacing polling with event-driven architecture and improving response times</li>
+          <li>Led PCI DSS compliance to completion and architected the Card Vault service with secret sharing, mTLS, tokenization, PKE, network segmentation, and data center coordination</li>
+          <li>Core developer for ChaldalPay platform: built the transaction engine for transfers, merchant payments, utility bills, and wallet top-ups, with fraud detection, maker-checker authorization, and full activity logging</li>
+          <li>Integrated 5+ payment gateways (bKash, Braintree with 3D Secure, PortPos, Nagad, EKPAY) with resilient error handling and retry mechanisms</li>
           <li>Managed and maintained 140+ different Kubernetes deployments as part of Chaldal's overall infrastructure</li>
-          <li>Established network security infrastructure: configured Mikrotik core routers and switches, SIEM, site-to-site + employee VPNs, firewalls, and Active Directory integration</li>
-          <li>Mentored 2 engineers and onboarded 4 team members on actor-based frameworks, state management, payment systems and accounting</li>
-          <li>Regular on-call experiences requiring Kubernetes log debugging, extensive code reviews and patches, network inspection, database quorum management</li>
+          <li>Built network security infrastructure: Mikrotik core routers, SIEM, site-to-site and employee VPNs, firewalls, and Active Directory integration</li>
+          <li>Owned on-call incident response across Kubernetes log debugging, network inspection, and database quorum management. Mentored 2 engineers and onboarded 4 more on actor-based frameworks and payment systems</li>
         </ul>
       </div>
     </section>
@@ -330,7 +381,7 @@
       <div class="card-header work">
         <div>
           <h3>Physics Teacher</h3>
-          <h6>Chittagong International School</h6>
+          <p class="h6">Chittagong International School</p>
         </div>
         <span>Sept 2018 – June 2019</span>
       </div>
@@ -342,50 +393,12 @@
           <li>Researched and introduced new books and resources to modernize the School Curriculum</li>
         </ul>
         <div class="text-center">
-          <a href="https://1drv.ms/u/s!AjkbeIACZkrag-k99kA1Wnxdp0omJQ?e=hXbuY1/" target="_blank"
-          method="post">Experience Certificate</a>
+          <a href="https://1drv.ms/u/s!AjkbeIACZkrag-k99kA1Wnxdp0omJQ?e=hXbuY1/" target="_blank" rel="noopener">Experience Certificate</a>
         </div>
       </div>
     </section>
 
   </div>
-
-    <!--
-  #####################################################
-  ##############  BLOG TAB #################
-  #####################################################
-  -->
-  <div class="tab-pane" id="blog" role="tabpanel" aria-labelledby="blog-tab">
-    <section class="card blog">
-      <div class="card-header blog">
-        <div>
-          <h3>Title 1</h3>
-          <h6>subtitle</h6>
-        </div>
-        <span>9 Jan 2023</span>
-      </div>
-      <hr>
-      <div class="card-content">
-        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nulla ad asperiores deserunt placeat eum dignissimos quas similique debitis totam aspernatur. Dolorem ad odio blanditiis qui sequi velit vero molestias repudiandae?
-      </div>
-    </section>
-
-    <section class="card blog">
-      <div class="card-header blog">
-        <div>
-          <h3>Title 2</h3>
-          <h6>subtitle</h6>
-        </div>
-        <span>1 Jan 2023</span>
-      </div>
-      <hr>
-      <div class="card-content">
-        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nulla ad asperiores deserunt placeat eum dignissimos quas similique debitis totam aspernatur. Dolorem ad odio blanditiis qui sequi velit vero molestias repudiandae?
-      </div>
-    </section>
-
-  </div>
-
 
   <!--
   #####################################################
@@ -395,6 +408,7 @@
 
 
   <div class="tab-pane" id="projects" role="tabpanel" aria-labelledby="projects-tab">
+    <h2 class="visually-hidden">Projects</h2>
 
     <!-- agent-os -->
     <section class="card project">
@@ -411,9 +425,9 @@
           <li>Enforcement ships for Claude Code (hooks), opencode (a plugin), and any git flow (a pre-commit hook). The rules are model-independent, so they survive a change of agent or harness</li>
           <li>Zero dependencies, no install step, and extensible with your own rules. It runs on its own rules, CI keeps that true, and each design choice is graded against published research in an accompanying whitepaper</li>
         </ul>
-        <a aria-current="page" href="https://github.com/shafayat1004/agent-os" target="_blank" method="post">
+        <a href="https://github.com/shafayat1004/agent-os" target="_blank" rel="noopener">
           <br>
-          <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="GitHub">
+          <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="agent-os on GitHub" width="77" height="77" loading="lazy">
         </a>
       </div>
     </section>
@@ -432,7 +446,7 @@
           <li>GCP storage for delivery receipts, and volunteer-facing web forms to update container status and delivery routes</li>
         </ul>
         <div class="text-center">
-          <a href="https://www.linkedin.com/posts/shafayat1004_this-january-i-had-the-privilege-of-being-activity-7425896349579112448-I5ml?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABcMFFoBFtz72UBrhuxfmkKeWEy5pQ-8BYY" target="_blank" method="post">Project Writeup</a>
+          <a href="https://www.linkedin.com/posts/shafayat1004_this-january-i-had-the-privilege-of-being-activity-7425896349579112448-I5ml?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABcMFFoBFtz72UBrhuxfmkKeWEy5pQ-8BYY" target="_blank" rel="noopener">Project Writeup</a>
         </div>
       </div>
     </section>
@@ -442,8 +456,8 @@
       <div class="card-header">
         <h3>BGP Bangladesh <span style="font-size: 0.7em; color: #666;">(2026)</span></h3>
         <div class="btn-group">
-          <button class="btn" type="button" data-bs-target="#project-bgp" data-bs-slide="prev"><img src="static/images/previous.svg" alt=""></button>
-          <button class="btn" type="button" data-bs-target="#project-bgp" data-bs-slide="next"><img src="static/images/next.svg" alt=""></button>
+          <button class="btn" type="button" data-bs-target="#project-bgp" data-bs-slide="prev" aria-label="Previous slide"><img src="static/images/previous.svg" alt="" width="32" height="32"></button>
+          <button class="btn" type="button" data-bs-target="#project-bgp" data-bs-slide="next" aria-label="Next slide"><img src="static/images/next.svg" alt="" width="32" height="32"></button>
         </div>
       </div>
       <hr>
@@ -452,30 +466,33 @@
           <div class="carousel-inner">
             <div class="carousel-item active">
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal1">
-                <img class="img-container" src="static/images/bgp-bangladesh-1.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 1">
+                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-1-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Layered View: how networks in Bangladesh reach the world, grouped as local companies, gateways and international networks">
               </button>
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal2">
-                <img class="img-container" src="static/images/bgp-bangladesh-2.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 2">
+                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-2-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Network Graph: about 1,600 networks as circles, linked from local companies through gateways to networks abroad">
               </button>
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal3">
-                <img class="img-container" src="static/images/bgp-bangladesh-3.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 3">
+                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-3-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Gateway Ranking: the gateways ranked by the routes they carry">
               </button>
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal4">
-                <img class="img-container" src="static/images/bgp-bangladesh-4.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 4">
+                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-4-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Country Origins: the countries where the networks reaching Bangladesh are registered">
               </button>
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal5">
-                <img class="img-container" src="static/images/bgp-bangladesh-5.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 5">
+                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-5-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Data Table: every network with its ASN, category, routes and share">
               </button>
             </div>
             <div class="carousel-item">
               <ul>
-                <li>A hobby project to visualize and analyze how Bangladesh is connected to the global internet and the gateways traffic flows through</li>
-                <li>Explores BGP routing data to map Bangladesh's international connectivity</li>
-                <li>Visualizes the path internet traffic takes from Bangladesh to the global internet</li>
+                <li>Personal exploration and community education project: how Bangladesh connects to the global internet, from publicly available BGP data</li>
+                <li>Maps BGP routes, peering relationships and gateway paths: local companies, the licensed gateways (IIGs) and the networks abroad they reach</li>
+                <li>Updated every 4 hours, with a history slider to see what changed. Because understanding infrastructure shouldn't require reading RFCs</li>
               </ul>
-              <a aria-current="page" href="https://github.com/Shafayat1004/bgp-bangladesh" target="_blank" method="post">
+              <div class="text-center">
+                <a href="https://www.shafayat.bd/bgp-bangladesh/">Open the live site</a>
+              </div>
+              <a href="https://github.com/Shafayat1004/bgp-bangladesh" target="_blank" rel="noopener">
               <br>
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="GitHub">
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="bgp-bangladesh on GitHub" width="77" height="77" loading="lazy">
               </a>
             </div>
           </div>
@@ -487,12 +504,12 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="bgpModal1Label">BGP Bangladesh - Main View</h5>
+                        <h5 class="modal-title" id="bgpModal1Label">BGP Bangladesh - Layered View</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="static/images/bgp-bangladesh-1.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 1">
+                      <img src="static/images/bgp-bangladesh-1.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Layered View: how networks in Bangladesh reach the world, grouped as local companies, gateways and international networks">
                     </div>
                 </div>
             </div>
@@ -504,12 +521,12 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="bgpModal2Label">BGP Bangladesh - Gateway Details</h5>
+                        <h5 class="modal-title" id="bgpModal2Label">BGP Bangladesh - Network Graph</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="static/images/bgp-bangladesh-2.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 2">
+                      <img src="static/images/bgp-bangladesh-2.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Network Graph: about 1,600 networks as circles, linked from local companies through gateways to networks abroad">
                     </div>
                 </div>
             </div>
@@ -521,12 +538,12 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="bgpModal3Label">BGP Bangladesh - Routing Analysis</h5>
+                        <h5 class="modal-title" id="bgpModal3Label">BGP Bangladesh - Gateway Ranking</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="static/images/bgp-bangladesh-3.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 3">
+                      <img src="static/images/bgp-bangladesh-3.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Gateway Ranking: the gateways ranked by the routes they carry">
                     </div>
                 </div>
             </div>
@@ -538,12 +555,12 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="bgpModal4Label">BGP Bangladesh - Connection Map</h5>
+                        <h5 class="modal-title" id="bgpModal4Label">BGP Bangladesh - Country Origins</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="static/images/bgp-bangladesh-4.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 4">
+                      <img src="static/images/bgp-bangladesh-4.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Country Origins: the countries where the networks reaching Bangladesh are registered">
                     </div>
                 </div>
             </div>
@@ -555,12 +572,12 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="bgpModal5Label">BGP Bangladesh - Data Visualization</h5>
+                        <h5 class="modal-title" id="bgpModal5Label">BGP Bangladesh - Data Table</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="static/images/bgp-bangladesh-5.png" class="d-block w-100" alt="BGP Bangladesh Screenshot 5">
+                      <img src="static/images/bgp-bangladesh-5.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Data Table: every network with its ASN, category, routes and share">
                     </div>
                 </div>
             </div>
@@ -638,8 +655,8 @@
       <div class="card-header">
         <h3>IOT-Based Greenhouse Hydroponics System <span style="font-size: 0.7em; color: #666;">(2022)</span></h3>
         <div class="btn-group">
-          <button class="btn" type="button" data-bs-target="#project-1" data-bs-slide="prev"><img src="static/images/previous.svg" alt=""></button>
-          <button class="btn" type="button" data-bs-target="#project-1" data-bs-slide="next"><img src="static/images/next.svg" alt=""></button>
+          <button class="btn" type="button" data-bs-target="#project-1" data-bs-slide="prev" aria-label="Previous slide"><img src="static/images/previous.svg" alt="" width="32" height="32"></button>
+          <button class="btn" type="button" data-bs-target="#project-1" data-bs-slide="next" aria-label="Next slide"><img src="static/images/next.svg" alt="" width="32" height="32"></button>
         </div>
       </div>
       <hr>
@@ -647,17 +664,17 @@
         <div id="project-1" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
-              <iframe width="1054" height="593" src="https://www.youtube.com/embed/Lt4quiaEBFU" title="IOT Based Greenhouse Hydroponics System" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/Lt4quiaEBFU" title="IOT Based Greenhouse Hydroponics System" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="carousel-item">
               <!-- Button trigger modal -->
               <button type="button" class="btn btn-primary" data-bs-toggle="modal"
               data-bs-target="#blockdiagramModal">
-                <img class="img-container" src="/static/images/hydroponics_blockdiagram.png" class="d-block w-100" alt="Blockdiagram">
+                <img class="img-container d-block w-100" src="static/images/hydroponics_blockdiagram.webp" width="405" height="327" loading="lazy" decoding="async" alt="Hydroponics system Blockdiagram">
               </button>
               <button type="button" class="btn btn-primary" data-bs-toggle="modal"
               data-bs-target="#flowchartModal">
-                <img class="img-container" src="/static/images/hydroponics_flowchart.png" class="d-block w-100" alt="Flowchart">
+                <img class="img-container d-block w-100" src="static/images/hydroponics_flowchart.webp" width="531" height="694" loading="lazy" decoding="async" alt="Hydroponics system Flowchart">
               </button>
             </div>
             <div class="carousel-item">
@@ -667,10 +684,9 @@
                 <li>1st Prize in the Course</li>
               </ul>
               
-              <a aria-current="page" href="https://github.com/shafayat1004/IOT-Based-Greenhouse-Hydroponics-System" target="_blank"
-              method="post">
+              <a href="https://github.com/shafayat1004/IOT-Based-Greenhouse-Hydroponics-System" target="_blank" rel="noopener">
               <br>  
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="GitHub">
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="IOT-Based-Greenhouse-Hydroponics-System on GitHub" width="77" height="77" loading="lazy">
               </a>
             </div>
           </div>
@@ -689,7 +705,7 @@
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="/static/images/hydroponics_blockdiagram.png" class="d-block w-100" alt="Blockdiagram">
+                      <img src="static/images/hydroponics_blockdiagram.webp" class="d-block w-100" width="405" height="327" loading="lazy" decoding="async" alt="Hydroponics system Blockdiagram">
                     </div>
                 </div>
             </div>
@@ -708,7 +724,7 @@
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="/static/images/hydroponics_flowchart.png" class="d-block w-100" alt="Flowchart">
+                      <img src="static/images/hydroponics_flowchart.webp" class="d-block w-100" width="531" height="694" loading="lazy" decoding="async" alt="Hydroponics system Flowchart">
                     </div>
                 </div>
             </div>
@@ -720,8 +736,8 @@
       <div class="card-header">
         <h3>Student Enrollment Analysis System <span style="font-size: 0.7em; color: #666;">(2021)</span></h3>
         <div class="btn-group">
-          <button class="btn" type="button" data-bs-target="#project-2" data-bs-slide="prev"><img src="static/images/previous.svg" alt=""></button>
-          <button class="btn" type="button" data-bs-target="#project-2" data-bs-slide="next"><img src="static/images/next.svg" alt=""></button>
+          <button class="btn" type="button" data-bs-target="#project-2" data-bs-slide="prev" aria-label="Previous slide"><img src="static/images/previous.svg" alt="" width="32" height="32"></button>
+          <button class="btn" type="button" data-bs-target="#project-2" data-bs-slide="next" aria-label="Next slide"><img src="static/images/next.svg" alt="" width="32" height="32"></button>
         </div>
       </div>
       <hr>
@@ -729,10 +745,10 @@
         <div id="project-2" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
-              <iframe src="https://www.youtube.com/embed/olExNtIXbC8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <iframe loading="lazy" src="https://www.youtube.com/embed/olExNtIXbC8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <div class="carousel-item">
-              <iframe src="https://www.youtube.com/embed/JD5bnZqs2-8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <iframe loading="lazy" src="https://www.youtube.com/embed/JD5bnZqs2-8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <div class="carousel-item">
               <ul>
@@ -745,10 +761,9 @@
               Mir Shafayat Ahmed
               Suhaila Mohammed
               Dewan Wakil Ahmed
-              <a aria-current="page" href="https://github.com/shafayat1004/Student-Enrollment-Analysis-System" target="_blank"
-              method="post">
+              <a href="https://github.com/shafayat1004/Student-Enrollment-Analysis-System" target="_blank" rel="noopener">
               <br>  
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="GitHub">
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Student-Enrollment-Analysis-System on GitHub" width="77" height="77" loading="lazy">
               </a>
             </div>
           </div>
@@ -760,8 +775,8 @@
       <div class="card-header">
         <h3>Website For A Band <span style="font-size: 0.7em; color: #666;">(2021)</span></h3>
         <div class="btn-group">
-          <button class="btn" type="button" data-bs-target="#project-band" data-bs-slide="prev"><img src="static/images/previous.svg" alt=""></button>
-          <button class="btn" type="button" data-bs-target="#project-band" data-bs-slide="next"><img src="static/images/next.svg" alt=""></button>
+          <button class="btn" type="button" data-bs-target="#project-band" data-bs-slide="prev" aria-label="Previous slide"><img src="static/images/previous.svg" alt="" width="32" height="32"></button>
+          <button class="btn" type="button" data-bs-target="#project-band" data-bs-slide="next" aria-label="Next slide"><img src="static/images/next.svg" alt="" width="32" height="32"></button>
         </div>
       </div>
       <hr>
@@ -769,7 +784,7 @@
         <div id="project-band" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
-              <iframe width="1054" height="593" src="https://www.youtube.com/embed/zyG38ALUM24" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/zyG38ALUM24" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <div class="carousel-item">
               <ul>
@@ -781,10 +796,9 @@
               Fahim Ahmed
               Mir Shafayat Ahmed
               Suhaila Mohammed
-              <a aria-current="page" href="https://github.com/treeDweller98/Website-For-A-Band" target="_blank"
-              method="post">
+              <a href="https://github.com/treeDweller98/Website-For-A-Band" target="_blank" rel="noopener">
               <br>
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="GitHub">
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Website-For-A-Band on GitHub" width="77" height="77" loading="lazy">
               </a>
             </div>
           </div>
@@ -796,8 +810,8 @@
       <div class="card-header">
         <h3>Peer Support <span style="font-size: 0.7em; color: #666;">(2021)</span></h3>
         <div class="btn-group">
-          <button class="btn" type="button" data-bs-target="#project-peer" data-bs-slide="prev"><img src="static/images/previous.svg" alt=""></button>
-          <button class="btn" type="button" data-bs-target="#project-peer" data-bs-slide="next"><img src="static/images/next.svg" alt=""></button>
+          <button class="btn" type="button" data-bs-target="#project-peer" data-bs-slide="prev" aria-label="Previous slide"><img src="static/images/previous.svg" alt="" width="32" height="32"></button>
+          <button class="btn" type="button" data-bs-target="#project-peer" data-bs-slide="next" aria-label="Next slide"><img src="static/images/next.svg" alt="" width="32" height="32"></button>
         </div>
       </div>
       <hr>
@@ -806,16 +820,16 @@
           <div class="carousel-inner">
             <div class="carousel-item active">
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reportModal">
-                <img class="img-container" src="https://github.com/treeDweller98/peer-support-thing/raw/master/media/image72.png" class="d-block w-100" alt="Report">
+                <img class="img-container d-block w-100" src="static/images/peer-support-72-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Report">
               </button>
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reportManagementModal">
-                <img class="img-container" src="https://github.com/treeDweller98/peer-support-thing/raw/master/media/image70.png" class="d-block w-100" alt="Report Management">
+                <img class="img-container d-block w-100" src="static/images/peer-support-70-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Report Management">
               </button>
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newQuestionnaireModal">
-                <img class="img-container" src="https://github.com/treeDweller98/peer-support-thing/raw/master/media/image71.png" class="d-block w-100" alt="New Questionnaire">
+                <img class="img-container d-block w-100" src="static/images/peer-support-71-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: New Questionnaire">
               </button>
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#leaveApplicationModal">
-                <img class="img-container" src="https://github.com/treeDweller98/peer-support-thing/raw/master/media/image45.png" class="d-block w-100" alt="Leave Application">
+                <img class="img-container d-block w-100" src="static/images/peer-support-45-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Leave Application">
               </button>
             </div>
             <div class="carousel-item">
@@ -830,9 +844,9 @@
               Suhaila Mohammed
               Fahim Ahmed
               Mir Shafayat Ahmed
-              <a aria-current="page" href="https://github.com/treeDweller98/peer-support-thing" target="_blank" method="post">
+              <a href="https://github.com/treeDweller98/peer-support-thing" target="_blank" rel="noopener">
               <br>
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="GitHub">
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="peer-support-thing on GitHub" width="77" height="77" loading="lazy">
               </a>
             </div>
           </div>
@@ -846,7 +860,7 @@
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="https://github.com/treeDweller98/peer-support-thing/raw/master/media/image72.png" class="d-block w-100" alt="Report">
+                      <img src="static/images/peer-support-72.webp" class="d-block w-100" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Report">
                     </div>
                 </div>
             </div>
@@ -860,7 +874,7 @@
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="https://github.com/treeDweller98/peer-support-thing/raw/master/media/image70.png" class="d-block w-100" alt="Report Management">
+                      <img src="static/images/peer-support-70.webp" class="d-block w-100" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Report Management">
                     </div>
                 </div>
             </div>
@@ -874,7 +888,7 @@
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="https://github.com/treeDweller98/peer-support-thing/raw/master/media/image71.png" class="d-block w-100" alt="New Questionnaire">
+                      <img src="static/images/peer-support-71.webp" class="d-block w-100" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: New Questionnaire">
                     </div>
                 </div>
             </div>
@@ -888,7 +902,7 @@
                     </div>
                     <div class="modal-body">
                       <div class="zoom-hint">Double-tap or pinch to zoom</div>
-                      <img src="https://github.com/treeDweller98/peer-support-thing/raw/master/media/image45.png" class="d-block w-100" alt="Leave Application">
+                      <img src="static/images/peer-support-45.webp" class="d-block w-100" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Leave Application">
                     </div>
                 </div>
             </div>
@@ -900,8 +914,8 @@
       <div class="card-header">
         <h3>Weather Forecast Website <span style="font-size: 0.7em; color: #666;">(2021)</span></h3>
         <div class="btn-group">
-          <button class="btn" type="button" data-bs-target="#project-weather" data-bs-slide="prev"><img src="static/images/previous.svg" alt=""></button>
-          <button class="btn" type="button" data-bs-target="#project-weather" data-bs-slide="next"><img src="static/images/next.svg" alt=""></button>
+          <button class="btn" type="button" data-bs-target="#project-weather" data-bs-slide="prev" aria-label="Previous slide"><img src="static/images/previous.svg" alt="" width="32" height="32"></button>
+          <button class="btn" type="button" data-bs-target="#project-weather" data-bs-slide="next" aria-label="Next slide"><img src="static/images/next.svg" alt="" width="32" height="32"></button>
         </div>
       </div>
       <hr>
@@ -909,7 +923,7 @@
         <div id="project-weather" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
-              <iframe width="1054" height="593" src="https://www.youtube.com/embed/2Pd79YzlmBg" title="Weather Forecast Website using PHP/OpenWeatherMap" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/2Pd79YzlmBg" title="Weather Forecast Website using PHP/OpenWeatherMap" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="carousel-item">
               <ul>
@@ -917,9 +931,9 @@
                 <li>A Project of WebApp Course.</li>
                 <li>Created a website to show forecast</li>
               </ul>
-              <a aria-current="page" href="https://github.com/treeDweller98/Website-For-A-Band" target="_blank" method="post">
+              <a href="https://github.com/shafayat1004/Weather-Forecast-Website" target="_blank" rel="noopener">
               <br>
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="GitHub">
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Weather-Forecast-Website on GitHub" width="77" height="77" loading="lazy">
               </a>
             </div>
           </div>
@@ -935,11 +949,12 @@
   #####################################################
   -->
   <div class="tab-pane" id="cv" role="tabpanel" aria-labelledby="cv-tab">
+    <h2 class="visually-hidden">Resume</h2>
     <section class="card work">
       <div class="card-header work">
         <div>
           <h3>Resume</h3>
-          <h6>View, print, or save as PDF</h6>
+          <p class="h6">View, print, or save as PDF</p>
         </div>
         <div class="btn-group" role="group" aria-label="Resume actions">
           <button class="btn btn-outline-primary" type="button" id="cv-print-btn">Print</button>
@@ -948,7 +963,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <iframe
+        <iframe loading="lazy"
           id="cv-iframe"
           src="static/resume.html"
           title="Mir Shafayat Ahmed Resume"
@@ -959,9 +974,10 @@
   </div>
 
 </div>
+</main>
 
-<button class="dark-mode-toggle" id="dark-mode-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-  <span class="toggle-icon" id="toggle-icon">🌙</span>
+<button class="dark-mode-toggle" id="dark-mode-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+  <span class="toggle-icon" id="toggle-icon" aria-hidden="true">🌙</span>
 </button>
 
 <script src="bootstrap.js"></script>
