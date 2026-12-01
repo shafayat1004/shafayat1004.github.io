@@ -1,0 +1,11 @@
+# Mir Shafayat Ahmed
+
+> Personal site and portfolio of Mir Shafayat Ahmed, a software engineer in Bangladesh. Project sites live under this domain.
+
+## Projects
+
+- [BGP Bangladesh](https://www.shafayat.bd/bgp-bangladesh/llms.txt): how Bangladesh's local networks reach the rest of the internet through its international gateways, from public BGP routing data, with the data files explained
+
+## Site
+
+- [Portfolio](https://www.shafayat.bd/): work, education, projects and contact
