@@ -44,7 +44,6 @@
   <link rel="preload" as="image" href="static/images/ocean-poster.webp" type="image/webp">
   <link rel="stylesheet" href="static/css/bootstrap.css">
   <link rel="stylesheet" href="static/css/my.css">
-  <link rel="stylesheet" href="static/css/education.css">
   <link rel="stylesheet" href="static/css/work.css">
   <link rel="stylesheet" href="static/css/personal.css">
   <link rel="stylesheet" href="static/css/projects.css">
@@ -73,12 +72,6 @@
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education" type="button" role="tab" aria-controls="education" aria-selected="false">
-              <img src="static/images/education.png" alt="" width="48" height="48">
-              Education
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
             <button class="nav-link" id="work-experience-tab" data-bs-toggle="tab" data-bs-target="#work-experience" type="button" role="tab" aria-controls="work-experience" aria-selected="false">
               <img src="static/images/work.png" alt="" width="48" height="48">
               Work Experience
@@ -100,10 +93,9 @@
         <!-- Blog is a separate site: a link, not a tab, so it sits outside the tablist -->
         <ul class="nav nav-pills" id="navLinks">
           <li class="nav-item">
-            <a class="nav-link" href="https://blog.shafayat.bd/">
+            <a class="nav-link" href="https://blog.shafayat.bd/" target="_blank" rel="noopener">
               <img src="static/images/blog.png" alt="" width="48" height="48">
-              Blog
-            </a>
+              Blog<span class="visually-hidden"> (opens in a new tab)</span></a>
           </li>
         </ul>
       </div>
@@ -135,7 +127,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <div id="bio-slide" class="carousel slide" data-bs-ride="carousel">
+        <div id="bio-slide" class="carousel slide carousel-fade" data-bs-ride="carousel">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <div class="content">
@@ -154,7 +146,7 @@
                 Outside work, a homelab: Proxmox, k3s and a VLAN-segmented MikroTik network with WAN failover, all as code
                 (OpenTofu, Ansible, SOPS), running self-hosted apps behind Cloudflare Tunnels and a personal AI assistant on
                 local models, monitored with Grafana and backed up with restic. I write about it on
-                <a href="https://blog.shafayat.bd/">my blog</a>.
+                <a href="https://blog.shafayat.bd/" target="_blank" rel="noopener">my blog<span class="visually-hidden"> (opens in a new tab)</span></a>.
               </div>
             </div>
           </div>
@@ -174,7 +166,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <div id="skill-slide" class="carousel slide" data-bs-ride="carousel">
+        <div id="skill-slide" class="carousel slide carousel-fade" data-bs-ride="carousel">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <h3>Cloud &amp; Platforms:</h3>
@@ -201,6 +193,12 @@
               <p class="h5">Mikrotik routers and switches, Juniper firewalls, Wireguard, OpenVPN, Active Directory, SIEM</p>
             </div>
             <div class="carousel-item">
+              <h3>Certifications:</h3>
+              <p class="h5">HIPAA HITECH Privacy for Business Associates (HC-101-BA-01), June 2026</p>
+              <p class="h5">OWASP&reg; Top 10 Security Threats (SKF100), The Linux Foundation, May 2026</p>
+              <p class="h5">Security Awareness: Be a Strong Link (S-131-SL-03), June 2026</p>
+            </div>
+            <div class="carousel-item">
               <h3>Human Languages:</h3>
               <p class="h5">Bengali (Native), English (IELTS 8.0)</p>
             </div>
@@ -219,16 +217,13 @@
       <div class="card-content">
         <div class="social">
           <a href="https://www.linkedin.com/in/shafayat1004/" target="_blank" rel="noopener">
-              <img src="static/images/linkedin.png" alt="LinkedIn" width="77" height="77">
-          </a>
+              <img src="static/images/linkedin.png" alt="LinkedIn" width="77" height="77"><span class="visually-hidden"> (opens in a new tab)</span></a>
           <a href="https://github.com/shafayat1004/" target="_blank" rel="noopener">
-              <img src="static/images/github.svg" alt="GitHub" width="77" height="77">
-          </a>
+              <img src="static/images/github.svg" alt="GitHub" width="77" height="77"><span class="visually-hidden"> (opens in a new tab)</span></a>
           <!-- HackerRank: no longer relevant to current work. Re-enable by
                uncommenting; static/images/hackerrank.svg is still in the repo.
           <a href="https://www.hackerrank.com/shafayat1004" target="_blank" rel="noopener">
-              <img src="static/images/hackerrank.svg" alt="hackerrank">
-          </a>
+              <img src="static/images/hackerrank.svg" alt="hackerrank"><span class="visually-hidden"> (opens in a new tab)</span></a>
           -->
           <a href="mailto:shafayat1004@live.com">
               <img src="static/images/email.png" alt="Email" width="77" height="77">
@@ -236,88 +231,6 @@
       </div>
       </div>
     </section>
-  </div>
-
-
-  <!--
-  #####################################################
-  #################  EDUCATION TAB ####################
-  #####################################################
-  -->
-
-
-  <div class="tab-pane" id="education" role="tabpanel" aria-labelledby="education-tab">
-    <h2 class="visually-hidden">Education</h2>
-    <section class="education-timeline">
-      <div class="container">
-        <div class="row">
-          <ul class="timeline-list">
-            <!-- IUB -->
-            <li>
-              <div class="timeline_content">
-              <span>2019 - 2024</span>
-                  <h3 class="h4">Independent University, Bangladesh (IUB)</h3>
-                  <p>Dhaka, Bangladesh</p>
-                  <p>BSc. in Computer Science</p>
-                  <p>GPA: 3.69/4.00</p>
-              </div>
-            </li>
-            <!-- PIS -->
-            <li>
-              <div class="timeline_content">
-              <span>2016-2018</span>
-                  <h3 class="h4">Presidency International School (PIS)</h3>
-                  <p>Chattogram, Bangladesh</p>
-                  <p>CAIE A Levels</p>
-                  Physics, Maths: A Chemistry: C
-              </div>
-            </li>
-            <!-- CIS -->
-            <li>
-              <div class="timeline_content">
-                <span>2010-2016</span>
-                <h3 class="h4">Chittagong International School (CIS)</h3>
-                <p>Chattogram, Bangladesh</p>
-                <p>Grade 6 to Cambridge O' Levels</p>
-                <p>
-                  Physics, Maths D: A*, <br>
-                  Add. Maths, English, Bengali: A, <br>
-                  Chemistry, Biology, ICT: B+
-                </p>
-              </div>
-            </li>
-            <!-- ISC -->
-            <li>
-              <div class="timeline_content">
-                  <span>Till 2010</span>
-                  <h3 class="h4">International School And College (ISC)</h3>
-                  <p>Chattogram, Bangladesh</p>
-                  
-              </div>
-            </li>
-        </ul>
-        </div>
-      </div>
-    </section>
-    <section class="card work">
-      <div class="card-header work">
-        <div>
-          <h3>Certifications</h3>
-        </div>
-      </div>
-      <hr>
-      <div class="card-content">
-        <ul>
-          <li>HIPAA HITECH Privacy for Business Associates (HC-101-BA-01), June 2026. Credential MA7128002062026033313SH</li>
-          <li>OWASP&reg; Top 10 Security Threats (SKF100), The Linux Foundation, May 2026. Credential LF-4eejlzax18</li>
-          <li>Security Awareness: Be a Strong Link (S-131-SL-03), June 2026. Credential MA7128002062026073654SH</li>
-        </ul>
-      </div>
-    </section>
-    <section id="education-footer">
-      <img src="static/images/graduation.svg" alt="" width="2400" height="1066" loading="lazy" decoding="async">
-    </section>
-
   </div>
 
 
@@ -393,7 +306,7 @@
           <li>Researched and introduced new books and resources to modernize the School Curriculum</li>
         </ul>
         <div class="text-center">
-          <a href="https://1drv.ms/u/s!AjkbeIACZkrag-k99kA1Wnxdp0omJQ?e=hXbuY1/" target="_blank" rel="noopener">Experience Certificate</a>
+          <a href="https://1drv.ms/u/s!AjkbeIACZkrag-k99kA1Wnxdp0omJQ?e=hXbuY1/" target="_blank" rel="noopener">Experience Certificate<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </div>
     </section>
@@ -427,8 +340,7 @@
         </ul>
         <a href="https://github.com/shafayat1004/agent-os" target="_blank" rel="noopener">
           <br>
-          <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="agent-os on GitHub" width="77" height="77" loading="lazy">
-        </a>
+          <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="agent-os on GitHub" width="77" height="77" loading="lazy"><span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
     </section>
 
@@ -436,17 +348,169 @@
     <section class="card project">
       <div class="card-header">
         <h3>Dorbar Dekchi Tracker <span style="font-size: 0.7em; color: #666;">(2026)</span></h3>
+        <div class="btn-group">
+          <button class="btn" type="button" data-bs-target="#project-dorbar" data-bs-slide="prev" aria-label="Previous slide"><img src="static/images/previous.svg" alt="" width="32" height="32"></button>
+          <button class="btn" type="button" data-bs-target="#project-dorbar" data-bs-slide="next" aria-label="Next slide"><img src="static/images/next.svg" alt="" width="32" height="32"></button>
+        </div>
       </div>
       <hr>
       <div class="card-content">
-        <ul>
-          <li>Freelance work for a traditional institution. Logistics platform built in 15 days</li>
-          <li>Tracked 800 reusable food pots across multiple fast-paced and chaotic distribution cycles, ultimately feeding ~450,000 people</li>
-          <li>React PWA with Firebase real-time dashboards shown on Google TV displays</li>
-          <li>GCP storage for delivery receipts, and volunteer-facing web forms to update container status and delivery routes</li>
-        </ul>
-        <div class="text-center">
-          <a href="https://www.linkedin.com/posts/shafayat1004_this-january-i-had-the-privilege-of-being-activity-7425896349579112448-I5ml?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABcMFFoBFtz72UBrhuxfmkKeWEy5pQ-8BYY" target="_blank" rel="noopener">Project Writeup</a>
+        <div id="project-dorbar" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal1">
+                <img class="img-container d-block w-100" src="static/images/dorbar-photo-1-thumb.webp" width="500" height="282" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Volunteers carrying numbered dekchi pots between rows of cooking fires">
+              </button>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal2">
+                <img class="img-container d-block w-100" src="static/images/dorbar-photo-2-thumb.webp" width="500" height="282" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Hundreds of numbered dekchi pots lined up on the kitchen floor">
+              </button>
+            </div>
+            <div class="carousel-item phone-shots">
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal3">
+                <img class="img-container d-block w-100" src="static/images/dorbar-phone-scanner-thumb.webp" width="360" height="781" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Phone scanner in Bengali: scan a pot's QR code or type its number">
+              </button>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal4">
+                <img class="img-container d-block w-100" src="static/images/dorbar-phone-dashboard-thumb.webp" width="360" height="781" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on a phone: pot counts per camp, coloured by how much food has arrived">
+              </button>
+            </div>
+            <div class="carousel-item">
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal5">
+                <img class="img-container d-block w-100" src="static/images/dorbar-dashboard-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on the TV screens: totals and every camp's pot count">
+              </button>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal6">
+                <img class="img-container d-block w-100" src="static/images/dorbar-map-editor-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Map editor: the camps drawn on the venue map">
+              </button>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal7">
+                <img class="img-container d-block w-100" src="static/images/dorbar-admin-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Admin panel in Bengali: camps grouped by distribution area">
+              </button>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal8">
+                <img class="img-container d-block w-100" src="static/images/dorbar-tv-thumb.webp" width="500" height="301" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Google TV sign-in: the TV shows a pairing code to enter on a phone">
+              </button>
+            </div>
+            <div class="carousel-item">
+              <ul>
+                <li>Freelance work for a traditional institution. Logistics platform built in 15 days</li>
+                <li>Tracked 800 reusable food pots across multiple fast-paced and chaotic distribution cycles, ultimately feeding ~450,000 people</li>
+                <li>React PWA with Firebase real-time dashboards shown on Google TV displays</li>
+                <li>GCP storage for delivery receipts, and volunteer-facing web forms to update container status and delivery routes</li>
+              </ul>
+              <div class="text-center">
+                <a class="card-link" href="https://www.linkedin.com/posts/shafayat1004_this-january-i-had-the-privilege-of-being-activity-7425896349579112448-I5ml?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABcMFFoBFtz72UBrhuxfmkKeWEy5pQ-8BYY" target="_blank" rel="noopener">Project Writeup <span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal fade fullscreen-image-modal" id="dorbarModal1" tabindex="-1" aria-labelledby="dorbarModal1Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="dorbarModal1Label">Dorbar Dekchi Tracker - The kitchen</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="zoom-hint">Double-tap or pinch to zoom</div>
+                      <img src="static/images/dorbar-photo-1.webp" class="d-block w-100" width="800" height="450" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Volunteers carrying numbered dekchi pots between rows of cooking fires">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade fullscreen-image-modal" id="dorbarModal2" tabindex="-1" aria-labelledby="dorbarModal2Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="dorbarModal2Label">Dorbar Dekchi Tracker - 800 pots, each with a number</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="zoom-hint">Double-tap or pinch to zoom</div>
+                      <img src="static/images/dorbar-photo-2.webp" class="d-block w-100" width="800" height="450" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Hundreds of numbered dekchi pots lined up on the kitchen floor">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade fullscreen-image-modal" id="dorbarModal3" tabindex="-1" aria-labelledby="dorbarModal3Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="dorbarModal3Label">Dorbar Dekchi Tracker - Volunteer's scanner</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="zoom-hint">Double-tap or pinch to zoom</div>
+                      <img src="static/images/dorbar-phone-scanner.webp" class="d-block w-100" width="1179" height="2556" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Phone scanner in Bengali: scan a pot's QR code or type its number">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade fullscreen-image-modal" id="dorbarModal4" tabindex="-1" aria-labelledby="dorbarModal4Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="dorbarModal4Label">Dorbar Dekchi Tracker - Live dashboard on a phone</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="zoom-hint">Double-tap or pinch to zoom</div>
+                      <img src="static/images/dorbar-phone-dashboard.webp" class="d-block w-100" width="1179" height="2556" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on a phone: pot counts per camp, coloured by how much food has arrived">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade fullscreen-image-modal" id="dorbarModal5" tabindex="-1" aria-labelledby="dorbarModal5Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="dorbarModal5Label">Dorbar Dekchi Tracker - Live dashboard on the TV screens</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="zoom-hint">Double-tap or pinch to zoom</div>
+                      <img src="static/images/dorbar-dashboard.webp" class="d-block w-100" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on the TV screens: totals and every camp's pot count">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade fullscreen-image-modal" id="dorbarModal6" tabindex="-1" aria-labelledby="dorbarModal6Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="dorbarModal6Label">Dorbar Dekchi Tracker - Map editor</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="zoom-hint">Double-tap or pinch to zoom</div>
+                      <img src="static/images/dorbar-map-editor.webp" class="d-block w-100" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Map editor: the camps drawn on the venue map">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade fullscreen-image-modal" id="dorbarModal7" tabindex="-1" aria-labelledby="dorbarModal7Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="dorbarModal7Label">Dorbar Dekchi Tracker - Admin panel</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="zoom-hint">Double-tap or pinch to zoom</div>
+                      <img src="static/images/dorbar-admin.webp" class="d-block w-100" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Admin panel in Bengali: camps grouped by distribution area">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade fullscreen-image-modal" id="dorbarModal8" tabindex="-1" aria-labelledby="dorbarModal8Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="dorbarModal8Label">Dorbar Dekchi Tracker - Pairing a TV display</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="zoom-hint">Double-tap or pinch to zoom</div>
+                      <img src="static/images/dorbar-tv.webp" class="d-block w-100" width="800" height="481" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Google TV sign-in: the TV shows a pairing code to enter on a phone">
+                    </div>
+                </div>
+            </div>
         </div>
       </div>
     </section>
@@ -462,7 +526,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <div id="project-bgp" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-bgp" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal1">
@@ -488,12 +552,11 @@
                 <li>Updated every 4 hours, with a history slider to see what changed. Because understanding infrastructure shouldn't require reading RFCs</li>
               </ul>
               <div class="text-center">
-                <a href="https://www.shafayat.bd/bgp-bangladesh/">Open the live site</a>
+                <a class="card-link" href="https://www.shafayat.bd/bgp-bangladesh/" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
               </div>
               <a href="https://github.com/Shafayat1004/bgp-bangladesh" target="_blank" rel="noopener">
               <br>
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="bgp-bangladesh on GitHub" width="77" height="77" loading="lazy">
-              </a>
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="bgp-bangladesh on GitHub" width="77" height="77" loading="lazy"><span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
           </div>
         </div>
@@ -661,7 +724,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <div id="project-1" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-1" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/Lt4quiaEBFU" title="IOT Based Greenhouse Hydroponics System" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -686,8 +749,7 @@
               
               <a href="https://github.com/shafayat1004/IOT-Based-Greenhouse-Hydroponics-System" target="_blank" rel="noopener">
               <br>  
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="IOT-Based-Greenhouse-Hydroponics-System on GitHub" width="77" height="77" loading="lazy">
-              </a>
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="IOT-Based-Greenhouse-Hydroponics-System on GitHub" width="77" height="77" loading="lazy"><span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
           </div>
         </div>
@@ -742,7 +804,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <div id="project-2" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-2" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <iframe loading="lazy" src="https://www.youtube.com/embed/olExNtIXbC8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -763,8 +825,7 @@
               Dewan Wakil Ahmed
               <a href="https://github.com/shafayat1004/Student-Enrollment-Analysis-System" target="_blank" rel="noopener">
               <br>  
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Student-Enrollment-Analysis-System on GitHub" width="77" height="77" loading="lazy">
-              </a>
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Student-Enrollment-Analysis-System on GitHub" width="77" height="77" loading="lazy"><span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
           </div>
         </div>
@@ -781,7 +842,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <div id="project-band" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-band" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/zyG38ALUM24" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -798,8 +859,7 @@
               Suhaila Mohammed
               <a href="https://github.com/treeDweller98/Website-For-A-Band" target="_blank" rel="noopener">
               <br>
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Website-For-A-Band on GitHub" width="77" height="77" loading="lazy">
-              </a>
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Website-For-A-Band on GitHub" width="77" height="77" loading="lazy"><span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
           </div>
         </div>
@@ -816,7 +876,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <div id="project-peer" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-peer" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reportModal">
@@ -846,8 +906,7 @@
               Mir Shafayat Ahmed
               <a href="https://github.com/treeDweller98/peer-support-thing" target="_blank" rel="noopener">
               <br>
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="peer-support-thing on GitHub" width="77" height="77" loading="lazy">
-              </a>
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="peer-support-thing on GitHub" width="77" height="77" loading="lazy"><span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
           </div>
         </div>
@@ -920,7 +979,7 @@
       </div>
       <hr>
       <div class="card-content">
-        <div id="project-weather" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-weather" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/2Pd79YzlmBg" title="Weather Forecast Website using PHP/OpenWeatherMap" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -933,8 +992,7 @@
               </ul>
               <a href="https://github.com/shafayat1004/Weather-Forecast-Website" target="_blank" rel="noopener">
               <br>
-              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Weather-Forecast-Website on GitHub" width="77" height="77" loading="lazy">
-              </a>
+              <img class="githublink mx-auto d-block" src="static/images/github.svg" alt="Weather-Forecast-Website on GitHub" width="77" height="77" loading="lazy"><span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
           </div>
         </div>
@@ -983,6 +1041,7 @@
 <script src="bootstrap.js"></script>
 <script src="main.js"></script>
 <script src="static/js/zoomable-modal.js"></script>
+<script src="static/js/image-gallery.js"></script>
 </body>
 
 </html>
