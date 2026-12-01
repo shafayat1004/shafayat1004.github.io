@@ -23,7 +23,7 @@
         img.alt = pic.alt;
         img.setAttribute('width', pic.width);
         img.setAttribute('height', pic.height);
-        g.count.textContent = (i + 1) + ' / ' + g.pictures.length;
+        g.count.textContent = (i + 1) + ' of ' + g.pictures.length;
         // the next and previous pictures load now, so a step shows at once
         [i + 1, i - 1].forEach(function(k) {
             new Image().src = g.pictures[(k + g.pictures.length) % g.pictures.length].src;
@@ -36,24 +36,30 @@
         show(modal, (g.index + d + g.pictures.length) % g.pictures.length);
     }
 
+    const CHEVRON = {
+        prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+        next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+    };
+
     function button(cls, label, icon) {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'gallery-nav ' + cls;
         b.setAttribute('aria-label', label);
-        b.innerHTML = '<img src="static/images/' + icon + '.svg" alt="" width="32" height="32">';
+        b.innerHTML = CHEVRON[icon];
         return b;
     }
 
     function setup(modal, list, own) {
         const pictures = list.map(picture);
-        const count = document.createElement('p');
+        const count = document.createElement('span');
         count.className = 'gallery-count';
         count.setAttribute('aria-live', 'polite');
-        modal.querySelector('.modal-title').after(count);
-        const prev = button('gallery-prev', 'Previous image', 'previous');
+        modal.querySelector('.viewer-sub').prepend(count);
+        const prev = button('gallery-prev', 'Previous image', 'prev');
         const next = button('gallery-next', 'Next image', 'next');
-        modal.querySelector('.modal-body').append(prev, next);
+        modal.querySelector('.modal-header').prepend(prev);
+        modal.querySelector('.modal-header').append(next);
         modal._gallery = { pictures: pictures, own: own, index: own, count: count };
 
         prev.addEventListener('click', function() { step(modal, -1); });

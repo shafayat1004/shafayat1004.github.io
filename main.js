@@ -29,14 +29,68 @@ new ResizeObserver(fitCards).observe(document.querySelector(".nameplate"));
 const skillSlides = document.querySelectorAll(".skills-card .slide");
 const skillCount = document.querySelector(".skills-card .count");
 let skillAt = 0;
+function stepSkills(d) {
+    skillSlides[skillAt].classList.remove("on");
+    skillAt = (skillAt + d + skillSlides.length) % skillSlides.length;
+    skillSlides[skillAt].classList.add("on");
+    skillCount.textContent = (skillAt + 1) + " of " + skillSlides.length;
+}
 document.querySelectorAll("[data-skills-step]").forEach(button => {
-    button.addEventListener("click", () => {
-        skillSlides[skillAt].classList.remove("on");
-        skillAt = (skillAt + Number(button.dataset.skillsStep) + skillSlides.length) % skillSlides.length;
-        skillSlides[skillAt].classList.add("on");
-        skillCount.textContent = (skillAt + 1) + " of " + skillSlides.length;
-    });
+    button.addEventListener("click", () => stepSkills(Number(button.dataset.skillsStep)));
 });
+// a sideways swipe on the card steps too (an up-down one still scrolls the page)
+const skillsBody = document.querySelector(".skills-card .card-content");
+let swipeX = null, swipeY = 0;
+skillsBody.addEventListener("touchstart", e => {
+    swipeX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    swipeY = e.touches.length === 1 ? e.touches[0].clientY : 0;
+}, { passive: true });
+skillsBody.addEventListener("touchend", e => {
+    if (swipeX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - swipeX, dy = e.changedTouches[0].clientY - swipeY;
+    swipeX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dy) < 40) stepSkills(dx < 0 ? 1 : -1);
+});
+
+// Pictures fill their card: a slide of pictures takes the number of columns that shows them largest in the room
+// its card has (two landscape photos stack, five screenshots go two across, two phone screens sit side by side).
+// On a phone the room is most of the screen's height. Measured again whenever a card changes size (load, fonts,
+// rotation, a tab showing its cards).
+const GAP = 10;
+function fitPictures(box) {
+    const phone = window.matchMedia("(max-width: 760px)").matches;
+    const cs = getComputedStyle(box);
+    const room = phone ? window.innerHeight * 0.62
+        : box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    box.querySelectorAll(".carousel-item").forEach(slide => {
+        const pics = [...slide.children];
+        if (!pics.length || !pics.every(el => el.matches('button[data-bs-toggle="modal"]'))) return;
+        const width = slide.clientWidth;
+        if (!width || room <= 0) return;
+        const ratios = pics.map(b => {
+            const img = b.querySelector("img");
+            return Number(img.getAttribute("width")) / Number(img.getAttribute("height")) || 16 / 10;
+        });
+        let best = null;
+        for (let cols = 1; cols <= pics.length; cols++) {
+            const rows = Math.ceil(pics.length / cols);
+            const gaps = GAP * (rows - 1);
+            let w = (width - GAP * (cols - 1)) / cols;
+            let h = gaps;
+            for (let r = 0; r < rows; r++) h += Math.max(...ratios.slice(r * cols, r * cols + cols).map(a => w / a));
+            if (h > room) w *= (room - gaps) / (h - gaps);    // too tall: shrink until the grid fits the room
+            const area = ratios.reduce((sum, a) => sum + w * w / a, 0);
+            if (w > 0 && (!best || area > best.area * 1.01)) best = { cols, w, area };
+        }
+        if (!best) return;
+        slide.style.setProperty("--fit-cols", "repeat(" + best.cols + ", " + Math.floor(best.w) + "px)");
+        slide.classList.add("fit");
+    });
+}
+// fitted in the next frame: a fit changes sizes, which inside the observer's own callback is a resize loop
+const pictureBoxes = new ResizeObserver(entries => requestAnimationFrame(() => entries.forEach(({ target }) => fitPictures(target))));
+document.querySelectorAll(".card .carousel").forEach(c => pictureBoxes.observe(c.closest(".card-content")));
+window.addEventListener("resize", () => document.querySelectorAll(".card .carousel").forEach(c => fitPictures(c.closest(".card-content"))));
 
 function printResumeFromIframe() {
     const frame = document.getElementById("cv-iframe");
