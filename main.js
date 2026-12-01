@@ -54,18 +54,19 @@ skillsBody.addEventListener("touchend", e => {
 
 // Pictures fill their card: a slide of pictures takes the number of columns that shows them largest in the room
 // its card has (two landscape photos stack, five screenshots go two across, two phone screens sit side by side).
-// On a phone the room is most of the screen's height. Measured again whenever a card changes size (load, fonts,
-// rotation, a tab showing its cards).
+// On a phone the room is a square as wide as the slide: four screenshots go 2 x 2, not a column four screens tall.
+// It depends on the width only, so a phone showing or hiding its address bar while scrolling changes nothing.
+// Measured again whenever a card changes size (load, fonts, rotation, a tab showing its cards).
 const GAP = 10;
 function fitPictures(box) {
     const phone = window.matchMedia("(max-width: 760px)").matches;
     const cs = getComputedStyle(box);
-    const room = phone ? window.innerHeight * 0.62
-        : box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const height = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     box.querySelectorAll(".carousel-item").forEach(slide => {
         const pics = [...slide.children];
         if (!pics.length || !pics.every(el => el.matches('button[data-bs-toggle="modal"]'))) return;
         const width = slide.clientWidth;
+        const room = phone ? width : height;
         if (!width || room <= 0) return;
         const ratios = pics.map(b => {
             const img = b.querySelector("img");
@@ -87,10 +88,17 @@ function fitPictures(box) {
         slide.classList.add("fit");
     });
 }
-// fitted in the next frame: a fit changes sizes, which inside the observer's own callback is a resize loop
-const pictureBoxes = new ResizeObserver(entries => requestAnimationFrame(() => entries.forEach(({ target }) => fitPictures(target))));
+// fitted in the next frame: a fit changes sizes, which inside the observer's own callback is a resize loop.
+// On a phone a card's height follows its pictures, so only a new width means a new fit there.
+const fittedWidth = new WeakMap();
+function refit(box) {
+    if (window.matchMedia("(max-width: 760px)").matches && fittedWidth.get(box) === box.clientWidth) return;
+    fittedWidth.set(box, box.clientWidth);
+    fitPictures(box);
+}
+const pictureBoxes = new ResizeObserver(entries => requestAnimationFrame(() => entries.forEach(({ target }) => refit(target))));
 document.querySelectorAll(".card .carousel").forEach(c => pictureBoxes.observe(c.closest(".card-content")));
-window.addEventListener("resize", () => document.querySelectorAll(".card .carousel").forEach(c => fitPictures(c.closest(".card-content"))));
+window.addEventListener("resize", () => document.querySelectorAll(".card .carousel").forEach(c => refit(c.closest(".card-content"))));
 
 function printResumeFromIframe() {
     const frame = document.getElementById("cv-iframe");
