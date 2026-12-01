@@ -1,6 +1,6 @@
 # Mir Shafayat Ahmed
 
-> Personal site and portfolio of Mir Shafayat Ahmed, a software engineer in Bangladesh. Project sites live under this domain.
+> Personal site and portfolio of Mir Shafayat Ahmed, a DevOps engineer (software development, site reliability, network and physical infrastructure). Project sites live under this domain.
 
 ## Projects
 
