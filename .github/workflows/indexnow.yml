@@ -1,0 +1,44 @@
+name: IndexNow
+
+# After GitHub Pages has published a push to main, tell Bing (and the other
+# IndexNow engines) to recrawl the portfolio's pages. Run it by hand with
+# scope "all" after a project site under www.shafayat.bd changed.
+on:
+  push:
+    branches: [main]
+    paths-ignore: [".github/**", ".idea/**", "README*"]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "site = this repo's sitemap.xml, all = every sitemap in robots.txt"
+        type: choice
+        options: [site, all]
+        default: site
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the Pages build of this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            b=$(gh api "repos/${{ github.repository }}/pages/builds/latest" --jq '.commit + " " + .status')
+            echo "$i: $b"
+            case "$b" in
+              "${{ github.sha }} built") exit 0 ;;
+              "${{ github.sha }} errored") echo "Pages build failed"; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "Pages build not done after 10 minutes"; exit 1
+      - name: Submit to IndexNow
+        run: python3 .github/indexnow.py "${{ inputs.scope || 'site' }}"

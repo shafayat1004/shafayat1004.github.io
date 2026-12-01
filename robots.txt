@@ -3,3 +3,5 @@ Allow: /
 
 Sitemap: https://www.shafayat.bd/sitemap.xml
 Sitemap: https://www.shafayat.bd/bgp-bangladesh/sitemap.xml
+Sitemap: https://www.shafayat.bd/study/CKA/sitemap.xml
+Sitemap: https://www.shafayat.bd/My-Notes/sitemap.xml
