@@ -7,33 +7,33 @@
   <title>Page not found | Mir Shafayat Ahmed</title>
   <meta name="description" content="This page does not exist on www.shafayat.bd. Go to Mir Shafayat Ahmed's portfolio, resume or blog.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#5c6b4f">
+  <meta name="theme-color" content="#14453a">
   <link rel="stylesheet" href="/static/css/bootstrap.css">
-  <link rel="stylesheet" href="/static/css/my.css">
+  <link rel="stylesheet" href="/static/css/site.css">
   <style>
-    body { background: var(--bg) url("/static/images/ocean-poster.webp") center / cover fixed; }
+    body { background: var(--ground) url("/static/images/ocean-poster.webp") center / cover fixed; padding-bottom: 0; }
     main { display: grid; place-items: center; min-height: 100vh; padding: 1rem; }
-    .card.not-found { max-width: 32rem; background-color: var(--card-bg); }
-    .not-found ul { display: flex; flex-wrap: wrap; gap: 1ch; padding: 0; list-style: none; }
-    .not-found a { display: inline-flex; align-items: center; min-height: 44px; }
+    .card.not-found { max-width: 32rem; }
+    .not-found ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .not-found li::marker { content: none; }
+    .not-found .card-link { margin: 0; }
   </style>
 </head>
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <main id="main" tabindex="-1">
-    <section class="card not-found">
-      <div class="card-header">
-        <h1 class="h3">Page not found</h1>
+    <section class="card sand not-found">
+      <div class="card-head">
+        <div><p class="eyebrow">www.shafayat.bd</p><h1 class="h3">Page not found</h1></div>
       </div>
-      <hr>
       <div class="card-content">
         <p>There is no page at this address. It may have moved, or the link has a typo.</p>
         <ul>
-          <li><a class="btn btn-outline-primary" href="/">Portfolio</a></li>
-          <li><a class="btn btn-outline-primary" href="/static/resume.html">Resume</a></li>
-          <li><a class="btn btn-outline-primary" href="https://blog.shafayat.bd/" target="_blank" rel="noopener">Blog<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-          <li><a class="btn btn-outline-primary" href="/bgp-bangladesh/">BGP Bangladesh</a></li>
+          <li><a class="card-link" href="/">Portfolio</a></li>
+          <li><a class="card-link" href="/static/resume.html">Resume</a></li>
+          <li><a class="card-link" href="https://blog.shafayat.bd/" target="_blank" rel="noopener">Blog<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a class="card-link" href="/bgp-bangladesh/">BGP Bangladesh</a></li>
         </ul>
       </div>
     </section>
