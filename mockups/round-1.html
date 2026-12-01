@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio look: three directions</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #e8e1cf; --panel: #f1ebda; --panel-2: #dcd4bf; --ink: #2b3129; --ink-2: #4e5346; --ink-3: #565b4b;
+    --line: #a9a88c; --accent: #14453a; --accent-soft: #cfdbd0; --warn: #6f5416; --warn-soft: #e9ddbb; --hot-ink: #8a4527; --hot-soft: #efdbca;
+    --serif: "Newsreader", Georgia, serif; --sans: "Libre Franklin", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ground: #121917; --panel: #1a2320; --panel-2: #232e2a; --ink: #e8e1cf; --ink-2: #cac6ac; --ink-3: #b3ad8d;
+      --line: #5f6b64; --accent: #8fc4ac; --accent-soft: #1f3d35; --warn: #d9b766; --warn-soft: #3a3220; --hot-ink: #e39d80; --hot-soft: #3b2a22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--serif); }
+  a { color: var(--accent); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 4px double var(--line); padding: 40px 0 24px; }
+  h1, h2 { font-weight: 500; line-height: 1.2; margin: 0 0 8px; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.875rem; }
+  .eyebrow { font: 600 .8125rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 4px; }
+  .lede { max-width: 52rem; color: var(--ink-2); margin: 0; }
+  .shared { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .box { background: var(--panel); border: 2px solid var(--line); border-radius: 5px; padding: 14px 18px; }
+  .box h3 { font: 600 .9375rem var(--sans); margin: 0 0 6px; }
+  .box ul { margin: 0; padding-left: 1.1em; font-size: 1rem; }
+  section.dir { padding: 40px 0 8px; border-bottom: 2px solid var(--line); }
+  .dir-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; }
+  .open { display: flex; gap: 8px; flex-wrap: wrap; font: 600 .875rem var(--sans); }
+  .open a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 2px solid var(--accent); border-radius: 3px; text-decoration: none; }
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 20px; }
+  .notes .kept { border-color: #798b77; }
+  .notes .bends { background: var(--hot-soft); border-color: #a65b48; }
+  .notes .house { background: var(--accent-soft); border-color: #798b77; }
+  .frames { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; padding-bottom: 32px; }
+  figure { margin: 0; }
+  figcaption { font: 600 .875rem var(--sans); color: var(--ink-3); margin-bottom: 6px; }
+  .frame { overflow: hidden; border: 2px solid var(--line); border-radius: 5px; background: var(--panel-2); }
+  .frame iframe { border: 0; transform-origin: 0 0; display: block; }
+  .desk { width: 640px; height: 430px; }
+  .desk iframe { width: 1280px; height: 860px; transform: scale(.5); }
+  .phone { width: 234px; height: 506px; }
+  .phone iframe { width: 390px; height: 844px; transform: scale(.6); }
+  footer { padding: 24px 0 48px; color: var(--ink-3); font: 400 .9375rem var(--sans); }
+  @media (max-width: 900px) { .notes { grid-template-columns: 1fr; } .dir-head { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">www.shafayat.bd · mockups, 2 December 2026</p>
+    <h1>Three ways to merge the 2022 site with the house style</h1>
+    <p class="lede">Each direction is the same page (Personal and Projects tabs, phone and desktop, light and dark) dressed three ways: from mostly house style with the old site's touches, to mostly the old site with house rules underneath. The frames are live: tabs, the skills arrows and the moon button work. Nothing on the live site has changed.</p>
+    <div class="shared">
+      <div class="box"><h3>In all three (house rules)</h3><ul>
+        <li>Newsreader for reading, Libre Franklin for labels; nothing bolder than 600</li>
+        <li>Colours only from the house tokens; links green, not blue; brand icons in ink</li>
+        <li>44 px controls, eyebrow labels, 2 px rules under card heads</li>
+      </ul></div>
+      <div class="box"><h3>In all three (from 2022)</h3><ul>
+        <li>The illustrated tab icons, the beach, the grain, the custom cursor</li>
+        <li>Cards in different tints, "Let's get in touch!", the bottom tab bar on phones</li>
+        <li>A footer line: hand-coded since 2 January 2022</li>
+      </ul></div>
+      <div class="box"><h3>Dark mode (new house night tokens)</h3><ul>
+        <li>Same roles as the light tokens: night-green paper, sand ink, mint green, the 2022 gold for "here"</li>
+        <li>Every text pair at 4.6:1 or better (most 7 to 13:1)</li>
+        <li>The house style is light only today: this would add a dark set to tokens.json</li>
+      </ul></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="dir" id="a">
+    <div class="dir-head">
+      <div><p class="eyebrow">Direction A · house first</p><h2>Broadsheet by the sea</h2>
+      <p class="lede">The house broadsheet: sand paper, ruled cards, no shadows. The beach becomes a masthead band behind the name instead of the whole page; the old card tints live on as coloured card heads.</p></div>
+      <div class="open"><a href="mockup.html?d=a">Open light</a><a href="mockup.html?d=a&amp;theme=dark">Open dark</a></div>
+    </div>
+    <div class="notes">
+      <div class="box kept"><h3>Kept from 2022</h3><ul><li>Beach (masthead only), icons, cursor</li><li>Tinted card heads (sage, sand, clay, sea)</li></ul></div>
+      <div class="box house"><h3>House look</h3><ul><li>Paper page, double rules above and below</li><li>Flat cards, no shadows, square arrows</li><li>Name and one-line pitch up front</li></ul></div>
+      <div class="box bends"><h3>Bends</h3><ul><li>Nothing: fully within the house style (plus the dark set)</li><li>Loses the "floating over the sea" feeling</li></ul></div>
+    </div>
+    <div class="frames">
+      <figure><figcaption>Desktop · light · Personal</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction A, desktop, light" src="mockup.html?d=a"></iframe></div></figure>
+      <figure><figcaption>Desktop · dark · Projects</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction A, desktop, dark" src="mockup.html?d=a&amp;theme=dark&amp;tab=projects"></iframe></div></figure>
+      <figure><figcaption>Phone · light · Projects</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction A, phone, light" src="mockup.html?d=a&amp;tab=projects"></iframe></div></figure>
+      <figure><figcaption>Phone · dark · Personal</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction A, phone, dark" src="mockup.html?d=a&amp;theme=dark"></iframe></div></figure>
+    </div>
+  </section>
+
+  <section class="dir" id="b">
+    <div class="dir-head">
+      <div><p class="eyebrow">Direction B · balanced</p><h2>Postcard</h2>
+      <p class="lede">Today's layout, house materials. The blurred beach still fills the page; the grain navbar turns house green with your name in it; cards are solid house tints with well-defined borders instead of glass and shadows.</p></div>
+      <div class="open"><a href="mockup.html?d=b">Open light</a><a href="mockup.html?d=b&amp;theme=dark">Open dark</a></div>
+    </div>
+    <div class="notes">
+      <div class="box kept"><h3>Kept from 2022</h3><ul><li>Full-page beach, floating grain navbar</li><li>Icon tiles, tinted cards, filled arrows</li><li>Gold "here" mark in dark mode</li></ul></div>
+      <div class="box house"><h3>House look</h3><ul><li>House green replaces the olive</li><li>Solid cards, borders not shadows, radius 5</li><li>Terracotta marks the open tab</li></ul></div>
+      <div class="box bends"><h3>Bends</h3><ul><li>A photo behind the page (house pages are plain paper)</li><li>One shadow, on the floating navbar only (allowed for floating things)</li></ul></div>
+    </div>
+    <div class="frames">
+      <figure><figcaption>Desktop · light · Personal</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction B, desktop, light" src="mockup.html?d=b"></iframe></div></figure>
+      <figure><figcaption>Desktop · dark · Projects</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction B, desktop, dark" src="mockup.html?d=b&amp;theme=dark&amp;tab=projects"></iframe></div></figure>
+      <figure><figcaption>Phone · light · Projects</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction B, phone, light" src="mockup.html?d=b&amp;tab=projects"></iframe></div></figure>
+      <figure><figcaption>Phone · dark · Personal</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction B, phone, dark" src="mockup.html?d=b&amp;theme=dark"></iframe></div></figure>
+    </div>
+  </section>
+
+  <section class="dir" id="c">
+    <div class="dir-head">
+      <div><p class="eyebrow">Direction C · original first</p><h2>First edition, tidied</h2>
+      <p class="lede">The 2022 site almost as you made it: olive grain navbar with its hard drop shadow, see-through tinted cards, round arrows. Underneath, the house rules: its fonts and weights, token colours, contrast, 44 px targets.</p></div>
+      <div class="open"><a href="mockup.html?d=c">Open light</a><a href="mockup.html?d=c&amp;theme=dark">Open dark</a></div>
+    </div>
+    <div class="notes">
+      <div class="box kept"><h3>Kept from 2022</h3><ul><li>The olive navbar, its shadow and 12 px corners</li><li>Translucent cards with soft shadows, round arrows</li><li>Teal night and gold in dark mode</li></ul></div>
+      <div class="box house"><h3>House look</h3><ul><li>Newsreader and Libre Franklin, weights at most 600</li><li>Card tints snapped to house fills</li><li>Green links, ink brand icons</li></ul></div>
+      <div class="box bends"><h3>Bends</h3><ul><li>Needs one new token: olive #5c6b4f</li><li>Shadows on cards, rounder corners, round buttons</li></ul></div>
+    </div>
+    <div class="frames">
+      <figure><figcaption>Desktop · light · Personal</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction C, desktop, light" src="mockup.html?d=c"></iframe></div></figure>
+      <figure><figcaption>Desktop · dark · Projects</figcaption><div class="frame desk"><iframe loading="lazy" title="Direction C, desktop, dark" src="mockup.html?d=c&amp;theme=dark&amp;tab=projects"></iframe></div></figure>
+      <figure><figcaption>Phone · light · Projects</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction C, phone, light" src="mockup.html?d=c&amp;tab=projects"></iframe></div></figure>
+      <figure><figcaption>Phone · dark · Personal</figcaption><div class="frame phone"><iframe loading="lazy" title="Direction C, phone, dark" src="mockup.html?d=c&amp;theme=dark"></iframe></div></figure>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Pick one (or mix: say "B with A's masthead"). The live site changes only after you choose.</footer>
+</body>
+</html>
