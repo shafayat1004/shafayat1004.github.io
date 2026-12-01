@@ -222,6 +222,19 @@
             font-size: 10.65pt;
         }
 
+        /* Certifications */
+        .cert {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 0.1em 0;
+        }
+
+        .cert-meta {
+            color: var(--google-gray);
+            white-space: nowrap;
+        }
+
         /* Languages */
         .languages {
             color: var(--text-color);
@@ -290,7 +303,8 @@
 
             .job-header,
             .project-header,
-            .school-info {
+            .school-info,
+            .cert {
                 flex-direction: column;
             }
 
@@ -316,7 +330,6 @@
         <div class="contact-info">
             <div class="contact-row">
                 <i class="fas fa-map-marker-alt"></i>Dhaka, Bangladesh &nbsp;&nbsp;
-                <i class="fas fa-phone"></i><a href="tel:+88017REDACTED" target="_blank" rel="noopener noreferrer">+88017REDACTED</a> &nbsp;&nbsp;
                 <i class="fas fa-envelope"></i><a href="mailto:shafayat1004@live.com" target="_blank" rel="noopener noreferrer">shafayat1004@live.com</a>
             </div>
             <div class="contact-row">
@@ -329,7 +342,7 @@
     <section>
         <h2>Professional Summary</h2>
         <p class="summary">
-            Bringing in experience in Software Development, DevOps, Site Reliability and Physical Infra across 3+ years. Currently Senior DevOps Engineer at Enosis Solutions, where I gate releases for core client applications, take on-call for incident response, and own observability across 70+ services on Azure, AWS, and GCP. Before that, three years at Chaldal PLC: led PCI DSS compliance to completion, and built and ran the payment infrastructure, handling 5,000+ daily transactions and 140+ Kubernetes deployments across 4 physical datacenters in Bangladesh and Singapore. Comfortable in distributed systems, microservice architectures, secure coding, network infrastructure and agentic workflows. A curious generalist at heart — give me an interesting problem I don't understand, and I'll dig deep until I solve it.
+            Bringing in experience from Software Development, DevOps, Site Reliability and Physical Infra across 3+ years. Currently Senior DevOps Engineer at Enosis Solutions, where I gate releases for core client applications, take on-call for incident response, and own observability across 70+ services, mostly on Azure with some AWS and GCP. Before that, three years at Chaldal PLC: led PCI DSS compliance to completion, and built and ran the payment infrastructure, handling 5,000+ daily transactions and 140+ Kubernetes deployments across 4 physical datacenters in Bangladesh and Singapore. Comfortable in distributed systems, microservice architectures, secure coding, network infrastructure and agentic workflows. A curious generalist at heart — give me an interesting problem I don't understand, and I'll dig deep until I solve it.
         </p>
     </section>
 
@@ -338,31 +351,31 @@
         <table class="skills-table">
             <tr>
                 <td>Cloud & Platforms:</td>
-                <td>Azure (primary), AWS, GCP, Kubernetes (GKE), Docker, SQL Server</td>
+                <td>Azure (primary), Linux, Kubernetes; familiar with AWS, GCP, SQL Server</td>
             </tr>
             <tr>
                 <td>Observability:</td>
-                <td>Datadog (monitors, dashboards, SLOs, APM, logs, RUM), Azure Monitor, Log Analytics / KQL, App Insights, CheckMk</td>
+                <td>Datadog, Azure Monitor, Log Analytics / KQL, App Insights</td>
             </tr>
             <tr>
                 <td>Automation & CI/CD:</td>
-                <td>Azure DevOps pipelines and service hooks, Git, Ansible, Azure CLI, AI/MCP-assisted ops workflows, agent skill authoring</td>
+                <td>Azure DevOps, Git, Ansible, PR automation, AI/MCP-assisted ops workflows</td>
             </tr>
             <tr>
                 <td>Languages:</td>
-                <td>F#, C#, Python, PowerShell, SQL</td>
+                <td>F#, C#, Python, SQL</td>
             </tr>
             <tr>
                 <td>Frameworks:</td>
-                <td>.NET, Orleans (actor model), REST APIs, gRPC, Microservices architecture</td>
+                <td>.NET, Microservices</td>
             </tr>
             <tr>
                 <td>Payment Systems:</td>
                 <td>Payment gateways (Braintree, bKash, Nagad, Portpos), 3D Secure, PCI DSS compliance</td>
             </tr>
             <tr>
-                <td>Networking:</td>
-                <td>Mikrotik, Wireguard, OpenVPN, Active Directory, SIEM</td>
+                <td>Networking & Admin:</td>
+                <td>Mikrotik, Active Directory, SIEM</td>
             </tr>
         </table>
     </section>
@@ -378,9 +391,9 @@
             <div class="job-title">Senior DevOps Engineer - Site Reliability, US B2B SaaS client (14,500 customer locations, 175,000 users)</div>
             <ul>
                 <li>Gate releases for the client's core applications: track what each engineer plans to ship, review the tickets, and hold or clear changes based on risk</li>
-                <li>Carry on-call from first triage through root cause, then run RCA sessions with engineers and engineering management that target the process gap, not just the incident. One case: proved the load tests missed most user hot paths, the cause of repeat slowness incidents, then delivered dashboards and recommendations to close it</li>
-                <li>Own Datadog observability across 70+ services in 8 product families on Azure, AWS, and GCP, mostly Azure: build and tune monitors, dashboards, and SLOs, and handle resource diagnostics and configuration review</li>
-                <li>Automate and AI-assist ops work: Azure DevOps pipelines and service hooks that update Linear tickets on ship, fleet scripts such as a tenant-wide Datadog agent upgrade, MCP triage workflows across the Azure, Datadog, and ticketing stack, and reusable agent skills encoding our triage flows, monitor standards, and script safety checks for consistent, verifiable output</li>
+                <li>Carry on-call and first triage. Find root cause with relevant engineers, then run RCA sessions with engineering management that target the process gap and incident. One case: proved the load tests missed most user hot paths, the cause of repeat slowness incidents, then delivered dashboards and recommendations to close it</li>
+                <li>Own Datadog observability across 70+ services in 8 product families on Azure (Primary), AWS, and GCP: build and tune monitors, dashboards, and SLOs, and handle resource diagnostics and configuration review</li>
+                <li>Automate and AI-assist Ops work: Azure DevOps pipelines and service hooks that update Linear tickets on ship, fleet scripts such as a tenant-wide Datadog agent upgrade, MCP triage workflows across the Azure, Datadog, and ticketing stack, and reusable agent skills encoding our triage flows, monitor standards, and script safety checks for consistent, verifiable output</li>
             </ul>
         </div>
 
@@ -447,13 +460,29 @@
     </section>
 
     <section>
+        <h2>Certifications</h2>
+        <div class="cert">
+            <span>HIPAA HITECH Privacy for Business Associates (HC-101-BA-01)</span>
+            <span class="cert-meta">MA7128002062026033313SH &nbsp;&nbsp; June 2026</span>
+        </div>
+        <div class="cert">
+            <span>OWASP&reg; Top 10 Security Threats (SKF100), The Linux Foundation</span>
+            <span class="cert-meta">LF-4eejlzax18 &nbsp;&nbsp; May 2026</span>
+        </div>
+        <div class="cert">
+            <span>Security Awareness: Be a Strong Link (S-131-SL-03)</span>
+            <span class="cert-meta">MA7128002062026073654SH &nbsp;&nbsp; June 2026</span>
+        </div>
+    </section>
+
+    <section>
         <h2>Languages</h2>
         <p class="languages">Bengali (native), English (IELTS 8), Hindi (basic conversation)</p>
     </section>
 
     <section>
         <h2>Interests</h2>
-        <p>Homelab enthusiast: Proxmox + Kubernetes + MikroTik setup for experiments, digital sovereignty, and fun.</p>
+        <p>Homelab enthusiast: Proxmox, k3s, and a VLAN-segmented MikroTik network with WAN failover, all as code (OpenTofu, Ansible, SOPS). Runs self-hosted apps behind Cloudflare Tunnels and a personal AI assistant on local models, monitored with Grafana and backed up with restic. For experiments, digital sovereignty, and fun.</p>
     </section>
 
 
