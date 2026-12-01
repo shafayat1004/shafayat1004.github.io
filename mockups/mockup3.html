@@ -363,25 +363,23 @@ li::marker { color: var(--terracotta); }
   // Each slide: column widths of its little bento, then its category panels.
   var S = [
     { cols: "1.55fr 1fr", groups: [
-      ["Cloud and platforms", [["microsoftazure", "Azure", "0078D4", 3], ["kubernetes", "Kubernetes", "326CE5", 3], ["docker", "Docker", "2496ED", 3], ["linux", "Linux", "FCC624", 3], ["microsoftsqlserver", "SQL Server", "CC2927", 2], ["amazonwebservices", "AWS", "232F3E", 1], ["googlecloud", "Google Cloud", "4285F4", 1]]],
-      ["Observability", [["datadog", "Datadog", "632CA6", 3], ["checkmk", "Checkmk", "15D1A0", 2]]]] },
+      ["Cloud and platforms", [["microsoftazure", "Azure", "0078D4", 3], ["kubernetes", "Kubernetes", "326CE5", 3], ["docker", "Docker", "2496ED", 3], ["linux", "Linux", "FCC624", 3], ["microsoftsqlserver", "SQL Server", "CC2927", 2], ["proxmox", "Proxmox", "E57000", 2], ["k3s", "k3s", "FFC61C", 2], ["amazonwebservices", "AWS", "232F3E", 1], ["googlecloud", "Google Cloud", "4285F4", 1]]],
+      ["Observability", [["datadog", "Datadog", "632CA6", 3], ["checkmk", "Checkmk", "15D1A0", 2], ["grafana", "Grafana", "F46800", 2]]]] },
     { cols: "1fr 1.25fr", groups: [
-      ["Automation and CI/CD", [["azuredevops", "Azure DevOps", "0078D7", 3], ["githubactions", "GitHub Actions", "2088FF", 3], ["ansible", "Ansible", "EE0000", 2]]],
+      ["Automation and CI/CD", [["azuredevops", "Azure DevOps", "0078D7", 3], ["githubactions", "GitHub Actions", "2088FF", 3], ["ansible", "Ansible", "EE0000", 2], ["opentofu", "OpenTofu", "FFDA18", 2]]],
       ["Languages and frameworks", [["fsharp", "F#", "378BBA", 3], ["csharp", "C#", "512BD4", 2], ["dotnet", ".NET", "512BD4", 2], ["powershell", "PowerShell", "5391FE", 2], ["python", "Python", "3776AB", 2]]]] },
-    { cols: "1fr 1.25fr", groups: [
-      ["Networking and admin", [["mikrotik", "MikroTik", "293239", 3], ["wireguard", "WireGuard", "88171A", 2], ["openvpn", "OpenVPN", "EA7E20", 2], ["junipernetworks", "Juniper", "84B135", 1]]],
-      ["Homelab", [["proxmox", "Proxmox", "E57000", 2], ["k3s", "k3s", "FFC61C", 2], ["opentofu", "OpenTofu", "FFDA18", 2], ["grafana", "Grafana", "F46800", 2], ["cloudflare", "Cloudflare", "F38020", 2]]]] },
-    { cols: "1.25fr 1fr", html:
-      '<div class="group"><h4>Payment systems</h4><ul class="chips"><li>Braintree</li><li>bKash</li><li>Nagad</li><li>PortPos</li><li>EKPAY</li><li>3D Secure</li><li>PCI DSS</li></ul></div>'
-      + '<div class="group"><h4>Human languages</h4><ul class="chips"><li>Bengali (native)</li><li>English (IELTS 8.0)</li></ul></div>'
-      + '<div class="group wide"><h4>Certifications</h4><p class="cert">OWASP® Top 10 Security Threats (SKF100), The Linux Foundation, May 2026</p><p class="cert">HIPAA HITECH Privacy for Business Associates (HC-101-BA-01), June 2026</p><p class="cert">Security Awareness: Be a Strong Link (S-131-SL-03), June 2026</p></div>' }
+    { cols: "1.3fr 1fr", groups: [
+      ["Networking and admin", [["mikrotik", "MikroTik", "293239", 3], ["wireguard", "WireGuard", "88171A", 2], ["openvpn", "OpenVPN", "EA7E20", 2], ["cloudflare", "Cloudflare", "F38020", 2], ["junipernetworks", "Juniper", "84B135", 1], ["securityonion", "Security Onion", "4E5346", 1]]]], html:
+      '<div class="group"><h4>Payment systems</h4><ul class="chips"><li>Braintree</li><li>bKash</li><li>Nagad</li><li>PortPos</li><li>EKPAY</li><li>3D Secure</li><li>PCI DSS</li></ul></div>' },
+    { cols: "1.6fr 1fr", html:
+      '<div class="group"><h4>Certifications</h4><p class="cert">OWASP® Top 10 Security Threats (SKF100), The Linux Foundation, May 2026</p><p class="cert">HIPAA HITECH Privacy for Business Associates (HC-101-BA-01), June 2026</p><p class="cert">Security Awareness: Be a Strong Link (S-131-SL-03), June 2026</p></div>'
+      + '<div class="group"><h4>Human languages</h4><ul class="chips"><li>Bengali (native)</li><li>English (IELTS 8.0)</li></ul></div>' }
   ];
   var words = { 3: "daily", 2: "solid", 1: "familiar" };
   var box = document.querySelector("[data-skills]"), count = document.querySelector(".count"), out = "";
   S.forEach(function (slide, i) {
     out += '<div class="slide cluster' + (i ? "" : " on") + '"' + (i ? ' aria-hidden="true"' : "") + ' style="--cols:' + slide.cols + '">';
-    if (slide.html) out += slide.html;
-    else slide.groups.forEach(function (g) {
+    (slide.groups || []).forEach(function (g) {
       out += '<div class="group"><h4>' + g[0] + "</h4>";
       [3, 2, 1].forEach(function (l) {
         var items = g[1].filter(function (s) { return s[3] === l; });
@@ -392,9 +390,9 @@ li::marker { color: var(--terracotta); }
         });
         out += "</ul>";
       });
-      out += (g[2] ? '<p class="also">' + g[2] + "</p>" : "") + "</div>";
+      out += "</div>";
     });
-    out += "</div>";
+    out += (slide.html || "") + "</div>";
   });
   box.innerHTML = out;
   var slides = box.querySelectorAll(".slide"), at = 0;
