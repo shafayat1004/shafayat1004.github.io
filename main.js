@@ -10,9 +10,12 @@ function navbarMod() {
 }
 
 let navbar = document.querySelector(".navbar");
-let isMobile = window.matchMedia("only screen and (max-width: 760px)").matches;
-// console.log(navbar);
+// Phones, also on their side: the bar sits at the bottom, so opening the menu covers the page
+// instead of pushing it down
+const mobileQuery = window.matchMedia("only screen and (max-width: 760px), only screen and (max-height: 500px) and (orientation: landscape)");
+let isMobile = mobileQuery.matches;
 navbarMod();
+mobileQuery.addEventListener("change", e => { isMobile = e.matches; navbarMod(); });
 
 let navbarBrand = document.querySelector(".navbar-brand");
 let navPills = document.querySelectorAll(".nav-link");
@@ -23,12 +26,26 @@ navPills.forEach(navPill => {
 });
 
 function collapseNavbar() {
-    // Collapse the navbar on mobile when a link is clicked
+    // Collapse the navbar on mobile when a link is clicked; through Bootstrap, so the toggler's aria-expanded follows
     let navbarCollapse = document.querySelector(".navbar-collapse");
     if (navbarCollapse.classList.contains("show")) {
-        navbarCollapse.classList.remove("show");
+        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
     }
 }
+
+// Safari does not focus a button on click: keep focus on the menu button while its menu is open
+document.querySelector(".navbar-collapse").addEventListener("shown.bs.collapse", () => {
+    if (document.activeElement === document.body) document.querySelector(".navbar-toggler").focus({ preventScroll: true });
+});
+
+// Escape closes the open menu and puts focus back on its button
+document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    let navbarCollapse = document.querySelector(".navbar-collapse");
+    if (!navbarCollapse.classList.contains("show")) return;
+    collapseNavbar();
+    document.querySelector(".navbar-toggler").focus();
+});
 
 function changeNavbarBrand() {
     let activePill = document.querySelector(".nav-link.active");
@@ -102,15 +119,43 @@ function applyTheme(theme) {
     const icon = document.getElementById("toggle-icon");
     if (icon) icon.textContent = theme === "dark" ? "☀️" : "🌙";
     darkToggle.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    darkToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
 }
 
-const saved = localStorage.getItem("theme");
-if (saved) {
-    applyTheme(saved);
-}
+// localStorage can throw (private windows, blocked site data): the page works without it
+let saved = null;
+try { saved = localStorage.getItem("theme"); } catch (e) {}
+applyTheme(saved || "light");
 
 darkToggle.addEventListener("click", () => {
     const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
     applyTheme(next);
-    localStorage.setItem("theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
 });
+
+// Background video: the poster shows at first paint; the video loads only after the page has,
+// a smaller file on phones, and not at all with reduced motion or Data Saver on
+function startBackgroundVideo() {
+    const video = document.getElementById("myVideo");
+    if (!video) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reducedMotion || saveData) return;
+    const small = window.matchMedia("(max-width: 760px)").matches;
+    video.src = small ? video.dataset.srcSmall : video.dataset.src;
+    video.play().catch(() => {});
+}
+
+// Reduced motion: carousels stay put and move only with their arrows (WCAG 2.2.2)
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.bootstrap) {
+    document.querySelectorAll(".carousel").forEach(el => {
+        el.removeAttribute("data-bs-ride");
+        bootstrap.Carousel.getOrCreateInstance(el, { ride: false, interval: false }).pause();
+    });
+}
+
+if (document.readyState === "complete") {
+    startBackgroundVideo();
+} else {
+    window.addEventListener("load", startBackgroundVideo, { once: true });
+}
