@@ -8,7 +8,6 @@
   --border-radius-l: 12px;
   --border-radius-s: 8px;
   --bg-lighter: #8a9a6e;
-  --timeline-bg: rgba(92, 107, 79, 0.1);
   --shadows: 4px 4px 12px rgba(0, 0, 0, 0.2);
   --shadows-shorter: 2px 2px 6px rgba(0, 0, 0, 0.15);
   --border-width: 0.15rem;
@@ -24,11 +23,14 @@
   --shadows-inner-s: 1px 1px 2px inset rgba(61, 74, 53, 0.2), -1px -1px 2px inset rgba(61, 74, 53, 0.2);
   --font-color-default: #2a2622;
   --minty-glass: rgba(175, 195, 145, 0.9);
-  --video-filter: none;
+  --video-filter: saturate(1);
+  --video-blur: blur(6px);
   --nav-link-color: #3a3428;
   --nav-border-color: #3a3428;
   --nav-active-color: #4a5638;
   --card-border-color: var(--nav-bg);
+  --card-hover-ring: var(--bg-darker);
+  --card-hover-glow: rgba(92, 107, 79, 0.45);
   --scrollbar-track: var(--bg-darker);
   --scrollbar-thumb: var(--bg-lighter);
   --scrollbar-thumb-hover: var(--nav-bg);
@@ -41,7 +43,6 @@
   --nav-btn: rgba(22, 38, 48, 0.94);
   --nav-btn-hover: #1e3540;
   --bg-lighter: #2a5060;
-  --timeline-bg: rgba(30, 80, 100, 0.15);
   --shadows: 4px 4px 14px rgba(0, 0, 0, 0.5), 0 0 8px rgba(80, 180, 200, 0.06);
   --shadows-shorter: 2px 2px 8px rgba(0, 0, 0, 0.4);
   --marker-color: #e89860;
@@ -60,6 +61,8 @@
   --nav-border-color: rgba(80, 180, 200, 0.2);
   --nav-active-color: #e0c878;
   --card-border-color: rgba(220, 170, 80, 0.18);
+  --card-hover-ring: rgba(240, 190, 80, 0.55);
+  --card-hover-glow: rgba(240, 190, 80, 0.3);
   --scrollbar-track: #0a0e12;
   --scrollbar-thumb: #1e3540;
   --scrollbar-thumb-hover: #2a5060;
@@ -72,7 +75,10 @@
   height: 100%;
   object-fit: cover;
   z-index: -1;
-  filter: var(--video-filter);
+  /* a soft blur: the background reads as sea and sand, not as compressed video;
+     scaled up a little so the blurred edges stay off screen */
+  filter: var(--video-blur) var(--video-filter);
+  transform: scale(1.06);
   transition: filter 0.5s ease;
 }
 
@@ -256,25 +262,23 @@ iframe, blockquote {
     grid-auto-rows: 1fr;
   }
 }
-/* Collapsed menu (under 992 px): one grid for the tabs and the Blog link. The tabs take the grid's
-   columns (subgrid); Blog sits in the free cell after the last tab, so the six read as one block */
+/* Collapsed menu (under 992 px): the tabs fill a grid (4 across on tablets, 2 on phones; subgrid), the Blog
+   link sits centred under them at the width of one tab */
 @media (max-width: 991px) {
   .navbar-collapse.show, .navbar-collapse.collapsing {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1ch;
   }
   .navbar-collapse #myTabs {
-    grid-row: 1;
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: subgrid;
   }
   .navbar-collapse #navLinks {
-    grid-row: 1;
-    grid-column: 3;
-    align-self: end;
-    justify-self: stretch;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 3ch) / 4);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -284,7 +288,7 @@ iframe, blockquote {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .navbar-collapse #navLinks {
-    grid-column: 2;
+    width: calc((100% - 1ch) / 2);
   }
 }
 /* 400 % zoom (320 px): the menu still fits the width; phones of 360 px and up keep their icons */
@@ -402,16 +406,8 @@ iframe, blockquote {
   line-height: 1.5;
 }
 
-.timeline_content h4, .timeline_content h3 {
-  font-size: 1.2rem;
-}
-
-.timeline_content span {
-  font-size: 0.95rem;
-}
-
 /* Dark mode transitions */
-body, .navbar, .card, .nav-link, #myTabs > .nav-item, #navLinks > .nav-item, .timeline_content {
+body, .navbar, .card, .nav-link, #myTabs > .nav-item, #navLinks > .nav-item {
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -462,7 +458,7 @@ body, .navbar, .card, .nav-link, #myTabs > .nav-item, #navLinks > .nav-item, .ti
     font-size: 1.2rem;
   }
   [data-theme="dark"] #myVideo {
-    filter: brightness(0.55) saturate(0.8) hue-rotate(10deg);
+    filter: var(--video-blur) brightness(0.55) saturate(0.8) hue-rotate(10deg);
   }
 }
 
@@ -648,4 +644,34 @@ main section, main li, main a {
 }
 .dark-mode-toggle {
   min-width: 44px;
+}
+
+/* A card whose carousel moves on by itself shows that it noticed the pointer (or keyboard focus): the carousel
+   stands still meanwhile (main.js). A ring outside the border thickens it without moving anything; no
+   enlargement with reduced motion, nor while its full-screen viewer is open (a transformed card would pull the
+   fixed viewer into the card's box) */
+.card.has-motion {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card.has-motion:focus-within {
+  box-shadow: var(--shadows), var(--shadows-inner-l), 0 0 0 2px var(--card-hover-ring), 0 0 18px 2px var(--card-hover-glow);
+}
+@media (hover: hover) {
+  .card.has-motion:hover {
+    transform: scale(1.012);
+    box-shadow: var(--shadows), var(--shadows-inner-l), 0 0 0 2px var(--card-hover-ring), 0 0 18px 2px var(--card-hover-glow);
+  }
+}
+body.modal-open .card.has-motion, .card.has-motion:has(.modal.show) {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.has-motion:hover {
+    transform: none;
+  }
+}
+
+/* the open phone menu is not covered by the theme button */
+body:has(.navbar-collapse.show) .dark-mode-toggle {
+  visibility: hidden;
 }

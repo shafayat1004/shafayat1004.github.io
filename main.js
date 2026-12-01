@@ -54,9 +54,6 @@ function changeNavbarBrand() {
         case "personal-tab":
             navbarBrand.innerHTML = ("Mir Shafayat Ahmed")
             break;
-        case "education-tab":
-            navbarBrand.innerHTML = ("Education")
-            break;
         case "work-experience-tab":
             navbarBrand.innerHTML = ("Work Experience")
             break;
@@ -146,8 +143,30 @@ function startBackgroundVideo() {
     video.play().catch(() => {});
 }
 
+// A carousel stands still while the mouse is anywhere over its card (its arrows sit in the card header, outside
+// Bootstrap's own hover area, which also restarted it on the way to them), while focus is inside the card, and
+// while its full-screen viewer is open (the viewer is part of the card); it moves on again after
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".card .carousel[data-bs-ride]").forEach(el => {
+    if (el.querySelectorAll(".carousel-item").length < 2) return;  // one slide never moves
+    el.setAttribute("data-bs-pause", "false");
+    const card = el.closest(".card");
+    card.classList.add("has-motion");  // its hover look (my.css)
+    let hovered = false, focused = false;
+    const update = () => {
+        const carousel = bootstrap.Carousel.getOrCreateInstance(el);
+        if (hovered || focused || card.querySelector(".modal.show")) carousel.pause();
+        else if (!reducedMotion) carousel.cycle();
+    };
+    card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovered = true; update(); } });
+    card.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovered = false; update(); } });
+    card.addEventListener("focusin", () => { focused = true; update(); });
+    card.addEventListener("focusout", e => { if (!card.contains(e.relatedTarget)) { focused = false; update(); } });
+    card.addEventListener("hidden.bs.modal", update);
+});
+
 // Reduced motion: carousels stay put and move only with their arrows (WCAG 2.2.2)
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.bootstrap) {
+if (reducedMotion && window.bootstrap) {
     document.querySelectorAll(".carousel").forEach(el => {
         el.removeAttribute("data-bs-ride");
         bootstrap.Carousel.getOrCreateInstance(el, { ride: false, interval: false }).pause();
@@ -159,3 +178,19 @@ if (document.readyState === "complete") {
 } else {
     window.addEventListener("load", startBackgroundVideo, { once: true });
 }
+
+// A card whose content scrolls (a short screen, a long card) can be scrolled by keyboard too: it takes focus and
+// is named after its card (WCAG 2.1.1); checked again whenever its size changes
+const scrollBoxes = new ResizeObserver(entries => entries.forEach(({ target: box }) => {
+    if (box.scrollHeight > box.clientHeight + 1) {
+        const title = box.closest(".card").querySelector("h3");
+        box.tabIndex = 0;
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", (title ? title.textContent.trim() : "Card") + ", scrolls");
+    } else if (box.getAttribute("role") === "region") {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+    }
+}));
+document.querySelectorAll(".card > .card-content").forEach(box => scrollBoxes.observe(box));

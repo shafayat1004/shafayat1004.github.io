@@ -8,6 +8,6 @@
 
 ## Site
 
-- [Portfolio](https://www.shafayat.bd/): work, education, certifications, projects and contact
+- [Portfolio](https://www.shafayat.bd/): work, skills and certifications, projects and contact
 - [Resume](https://www.shafayat.bd/static/resume.html): one-page resume (also as [PDF](https://www.shafayat.bd/static/resume.pdf))
 - [Blog](https://blog.shafayat.bd/): write-ups of the homelab, network and other projects

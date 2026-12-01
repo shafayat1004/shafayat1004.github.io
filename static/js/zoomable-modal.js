@@ -26,6 +26,11 @@
             modal.addEventListener('hidden.bs.modal', function() {
                 resetZoom();
             });
+
+            // image-gallery.js shows another picture in this modal: start it unzoomed
+            modal.addEventListener('gallery:change', function() {
+                resetZoom();
+            });
         });
     }
 
@@ -61,6 +66,11 @@
 
         // Hide hint on first interaction
         const hideHintOnInteraction = () => hideHint();
+
+        // The handlers below read currentImage/modalBody, so one set per modal is enough
+        // (attaching them on every open stacked them: one double-tap toggled zoom several times)
+        if (modal.dataset.zoomReady) return;
+        modal.dataset.zoomReady = '1';
 
         // Touch events for pinch zoom
         let initialDistance = 0;
@@ -187,6 +197,7 @@
     function updateTransform() {
         if (currentImage) {
             currentImage.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
+            currentImage.dataset.scale = currentScale;
         }
     }
 
@@ -197,6 +208,7 @@
         isDragging = false;
         if (currentImage) {
             currentImage.style.transform = 'translate(0, 0) scale(1)';
+            currentImage.dataset.scale = 1;
         }
         if (modalBody) {
             modalBody.style.cursor = 'default';
