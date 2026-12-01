@@ -69,20 +69,8 @@
             if (e.key === 'ArrowRight') { e.preventDefault(); step(modal, 1); }
         });
 
-        // a one-finger sideways swipe changes the picture unless it is zoomed (then the finger pans it)
-        let x0 = null, y0 = 0;
-        const body = modal.querySelector('.modal-body');
-        body.addEventListener('touchstart', function(e) {
-            x0 = e.touches.length === 1 ? e.touches[0].clientX : null;
-            y0 = e.touches.length === 1 ? e.touches[0].clientY : 0;
-        }, { passive: true });
-        body.addEventListener('touchend', function(e) {
-            if (x0 === null || e.changedTouches.length !== 1) return;
-            const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-            const zoomed = Number(modal.querySelector('.modal-body img').dataset.scale || 1) > 1;
-            x0 = null;
-            if (!zoomed && Math.abs(dx) > 60 && Math.abs(dy) < 50) step(modal, dx < 0 ? 1 : -1);
-        });
+        // a one-finger sideways swipe on an unzoomed picture (zoomable-modal.js tells which way)
+        modal.addEventListener('viewer:swipe', function(e) { step(modal, e.detail.step); });
 
         modal.addEventListener('show.bs.modal', function() { show(modal, own); });
         modal.addEventListener('hidden.bs.modal', function() { show(modal, own); });

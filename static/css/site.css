@@ -261,13 +261,13 @@ body::before {
 .card.sand { --t: var(--t-sand); --e: var(--e-sand); }
 .card.sea { --t: var(--t-sea); --e: var(--e-sea); }
 .card-head {
-  height: var(--head-h);
+  min-height: var(--head-h);     /* taller only when the text is set bigger (a phone's font size, zoom) */
   flex: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  padding: 0 20px;
+  padding: 8px 20px;
   border-bottom: 2px solid var(--e);
 }
 .card-head h3 {
@@ -642,10 +642,12 @@ a.skill:hover {
 /* ---------------------------------------------------------------- Work and Projects: tall, capped cards */
 @media (min-width: 761px) {
   .tab-content > #work-experience.active {
-    grid-auto-rows: clamp(24rem, calc(100dvh - var(--chrome, 300px) - 24px), 34rem);
+    grid-auto-rows: clamp(24rem, calc(100vh - var(--chrome, 300px) - 24px), 34rem);
+    grid-auto-rows: clamp(24rem, calc(100svh - var(--chrome, 300px) - 24px), 34rem);
   }
   .tab-content > #projects.active {
-    grid-auto-rows: clamp(26rem, calc(100dvh - var(--chrome, 300px) - 24px), 32rem);
+    grid-auto-rows: clamp(26rem, calc(100vh - var(--chrome, 300px) - 24px), 32rem);
+    grid-auto-rows: clamp(26rem, calc(100svh - var(--chrome, 300px) - 24px), 32rem);
   }
 }
 .tab-content > #cv.active {
@@ -808,17 +810,16 @@ a.skill:hover {
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   background: var(--panel);
-  transition: transform 0.1s ease-out;
   user-select: none;
   -webkit-user-drag: none;
 }
-.modal.fullscreen-image-modal .modal-body img.zoomable {
+.modal.fullscreen-image-modal .modal-body img {
   cursor: zoom-in;
 }
-.modal.fullscreen-image-modal .modal-body.zoomable-container {
+.modal.fullscreen-image-modal .modal-body.zoomed img {
   cursor: grab;
 }
-.modal.fullscreen-image-modal .modal-body.zoomable-container:active {
+.modal.fullscreen-image-modal .modal-body.zoomed img:active {
   cursor: grabbing;
 }
 .modal.fullscreen-image-modal .modal-header {
@@ -1085,7 +1086,7 @@ main section, main li, main a, main button {
     overflow: visible;
   }
   .card-head {
-    padding: 0 14px;
+    padding: 8px 14px;
   }
   .card-content {
     padding: 12px 14px 16px;

@@ -1,217 +1,207 @@
-// Zoomable Image Modal - Handles pinch-to-zoom, pan, and double-tap zoom
+// Full-screen picture viewer: zoom and pan.
+// Touch: two fingers zoom around the spot between them (and move the picture with them), one finger pans a zoomed
+// picture, a double tap zooms in at that spot or back out, a tap beside the picture closes the viewer, a sideways
+// swipe on an unzoomed picture asks image-gallery.js for the next one ('viewer:swipe').
+// Mouse: the wheel (or a trackpad pinch) zooms at the pointer, a click on the picture zooms in or out, a drag pans,
+// a click beside the picture closes. Keys: + and - zoom, 0 resets.
+// The zoom never goes below 1 and the picture never leaves an empty edge on screen, so nothing snaps back after
+// the fingers lift.
 (function() {
-    let currentScale = 1;
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let translateX = 0;
-    let translateY = 0;
-    let currentImage = null;
-    let modalBody = null;
+    const MAX = 5;
+    const TAP_ZOOM = 2.5;
+    const TAP_MOVE = 10;       // px a finger may move and still count as a tap
+    const TAP_TIME = 300;      // ms: longest tap, and the most between the two taps of a double tap
 
-    // Initialize when DOM is ready
-    document.addEventListener('DOMContentLoaded', function() {
-        setupZoomableModals();
+    function setup(modal) {
+        const body = modal.querySelector('.modal-body');
+        const img = body && body.querySelector('img');
+        if (!img) return;
+
+        let s = 1, x = 0, y = 0;            // scale and offset of the picture from its resting place
+        const pointers = new Map();          // pointerId -> {x, y}
+        let gesture = null;                  // the touch or click now in progress
+        let pinch = null;                    // two-finger start: distance, midpoint, scale, offset
+        let pan = null;                      // one-finger/mouse start: pointer position and offset
+        let lastTap = null;                  // {time, x, y} of the last single tap, for double taps
+        let closeTimer = 0;
+
+        function rest() {
+            // where the picture sits unzoomed: its centre and size (the transform scales around the centre)
+            const r = img.getBoundingClientRect();
+            return { cx: r.left + r.width / 2 - x, cy: r.top + r.height / 2 - y, w: r.width / s, h: r.height / s };
+        }
+
+        // keep the picture on screen: smaller than the room on an axis -> stays inside it, larger -> covers it
+        function bound(r) {
+            const box = body.getBoundingClientRect();
+            const limit = (t, c, size, lo, hi) => {
+                const half = size * s / 2, a = lo + half - c, b = hi - half - c;
+                return Math.min(Math.max(t, Math.min(a, b)), Math.max(a, b));
+            };
+            x = s === 1 ? 0 : limit(x, r.cx, r.w, box.left, box.right);
+            y = s === 1 ? 0 : limit(y, r.cy, r.h, box.top, box.bottom);
+        }
+
+        function draw(animate) {
+            img.style.transition = animate ? 'transform 0.2s ease-out' : 'none';
+            img.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + s + ')';
+            img.dataset.scale = s;
+            body.classList.toggle('zoomed', s > 1);
+        }
+
+        // zoom to scale `to`, keeping the point (px, py) of the picture under the same spot on screen
+        function zoomAt(px, py, to, r, animate) {
+            r = r || rest();
+            to = Math.min(MAX, Math.max(1, to));
+            x = px - r.cx - (px - r.cx - x) * to / s;
+            y = py - r.cy - (py - r.cy - y) * to / s;
+            s = to;
+            bound(r);
+            draw(animate);
+        }
+
+        function reset() {
+            s = 1; x = 0; y = 0;
+            pointers.clear();
+            gesture = pinch = pan = lastTap = null;
+            clearTimeout(closeTimer);
+            draw(false);
+        }
+
+        function onPicture(px, py) {
+            const r = img.getBoundingClientRect();
+            return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom;
+        }
+
+        function close() {
+            const m = window.bootstrap && bootstrap.Modal.getInstance(modal);
+            if (m) m.hide();
+        }
+
+        function startPinch() {
+            const [a, b] = [...pointers.values()];
+            pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2,
+                s: s, x: x, y: y, r: rest() };
+            pan = null;
+        }
+
+        function startPan(p) {
+            pan = { px: p.x, py: p.y, x: x, y: y };
+        }
+
+        body.addEventListener('pointerdown', function(e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (e.pointerType === 'mouse') body.setPointerCapture(e.pointerId);
+            if (pointers.size === 1) {
+                gesture = { x: e.clientX, y: e.clientY, time: e.timeStamp, type: e.pointerType,
+                    multi: false, moved: false, s: s };
+                startPan(pointers.get(e.pointerId));
+            } else if (pointers.size === 2) {
+                if (gesture) gesture.multi = true;
+                startPinch();
+            }
+        });
+
+        body.addEventListener('pointermove', function(e) {
+            const p = pointers.get(e.pointerId);
+            if (!p) return;
+            p.x = e.clientX; p.y = e.clientY;
+            if (gesture && Math.hypot(p.x - gesture.x, p.y - gesture.y) > TAP_MOVE) gesture.moved = true;
+            if (pinch && pointers.size >= 2) {
+                const [a, b] = [...pointers.values()];
+                const to = Math.min(MAX, Math.max(1, pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
+                const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+                // the picture point that was under the fingers' midpoint stays under it
+                s = to;
+                x = mx - pinch.r.cx - (pinch.mx - pinch.r.cx - pinch.x) * to / pinch.s;
+                y = my - pinch.r.cy - (pinch.my - pinch.r.cy - pinch.y) * to / pinch.s;
+                bound(pinch.r);
+                draw(false);
+            } else if (pan && s > 1) {
+                const r = rest();
+                x = pan.x + p.x - pan.px;
+                y = pan.y + p.y - pan.py;
+                bound(r);
+                draw(false);
+            }
+        });
+
+        function lift(e) {
+            if (!pointers.has(e.pointerId)) return;
+            const p = pointers.get(e.pointerId);
+            pointers.delete(e.pointerId);
+            if (pointers.size === 1) {
+                // one finger of a pinch lifted: the other one pans from here, without a jump
+                pinch = null;
+                startPan([...pointers.values()][0]);
+                return;
+            }
+            if (pointers.size > 0) { startPinch(); return; }
+            pinch = pan = null;
+            const g = gesture;
+            gesture = null;
+            if (!g || e.type === 'pointercancel') return;
+            if (g.multi) { lastTap = null; return; }
+            const dx = p.x - g.x, dy = p.y - g.y;
+            if (!g.moved && e.timeStamp - g.time < TAP_TIME * 2) tap(p.x, p.y, g.type, e.timeStamp);
+            else if (g.type !== 'mouse' && g.s === 1 && Math.abs(dx) > 60 && Math.abs(dy) < 50)
+                modal.dispatchEvent(new CustomEvent('viewer:swipe', { detail: { step: dx < 0 ? 1 : -1 } }));
+        }
+        body.addEventListener('pointerup', lift);
+        body.addEventListener('pointercancel', lift);
+
+        function toggle(px, py) {
+            if (s > 1) { s = 1; x = 0; y = 0; draw(true); }
+            else zoomAt(px, py, TAP_ZOOM, null, true);
+        }
+
+        function tap(px, py, type, time) {
+            const hit = onPicture(px, py);
+            if (type === 'mouse') {
+                if (hit) toggle(px, py); else close();
+                return;
+            }
+            const second = lastTap && time - lastTap.time < TAP_TIME && Math.hypot(px - lastTap.x, py - lastTap.y) < 40;
+            if (second) {
+                clearTimeout(closeTimer);
+                lastTap = null;
+                toggle(px, py);
+                return;
+            }
+            lastTap = { time: time, x: px, y: py };
+            // beside the picture: close, unless a second tap follows (then it was a double tap)
+            if (!hit) closeTimer = setTimeout(close, TAP_TIME);
+        }
+
+        body.addEventListener('wheel', function(e) {
+            e.preventDefault();
+            const lines = e.deltaMode === 1 ? 16 : 1;
+            // ctrlKey = a trackpad pinch, which reports small steps
+            zoomAt(e.clientX, e.clientY, s * Math.exp(-e.deltaY * lines * (e.ctrlKey ? 0.01 : 0.002)));
+        }, { passive: false });
+
+        modal.addEventListener('keydown', function(e) {
+            const r = body.getBoundingClientRect();
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAt(cx, cy, s * 1.5, null, true); }
+            if (e.key === '-') { e.preventDefault(); zoomAt(cx, cy, s / 1.5, null, true); }
+            if (e.key === '0') { e.preventDefault(); s = 1; x = 0; y = 0; draw(true); }
+        });
+
+        img.addEventListener('dragstart', function(e) { e.preventDefault(); });
+        modal.addEventListener('shown.bs.modal', reset);
+        modal.addEventListener('hidden.bs.modal', reset);
+        // image-gallery.js shows another picture in this modal: start it unzoomed
+        modal.addEventListener('gallery:change', reset);
+    }
+
+    // iOS Safari: a pinch in the viewer must not zoom the page behind it
+    document.addEventListener('gesturestart', function(e) {
+        if (document.querySelector('.fullscreen-image-modal.show')) e.preventDefault();
     });
 
-    function setupZoomableModals() {
-        // Find all fullscreen image modals
-        const modals = document.querySelectorAll('.fullscreen-image-modal');
-
-        modals.forEach(modal => {
-            modal.addEventListener('shown.bs.modal', function() {
-                initZoomableImage(this);
-            });
-
-            modal.addEventListener('hidden.bs.modal', function() {
-                resetZoom();
-            });
-
-            // image-gallery.js shows another picture in this modal: start it unzoomed
-            modal.addEventListener('gallery:change', function() {
-                resetZoom();
-            });
-        });
-    }
-
-    function initZoomableImage(modal) {
-        modalBody = modal.querySelector('.modal-body');
-        currentImage = modal.querySelector('.modal-body img');
-        const zoomHint = modal.querySelector('.zoom-hint');
-
-        if (!currentImage || !modalBody) return;
-
-        // Reset transform
-        resetZoom();
-
-        // Add zoomable class
-        currentImage.classList.add('zoomable');
-        modalBody.classList.add('zoomable-container');
-
-        // Hide zoom hint after 3 seconds or on first interaction
-        let hintHidden = false;
-        const hideHint = () => {
-            if (!hintHidden && zoomHint) {
-                zoomHint.style.opacity = '0';
-                zoomHint.style.transition = 'opacity 0.5s ease';
-                hintHidden = true;
-                setTimeout(() => {
-                    zoomHint.style.display = 'none';
-                }, 500);
-            }
-        };
-
-        // Auto-hide after 3 seconds
-        setTimeout(hideHint, 3000);
-
-        // Hide hint on first interaction
-        const hideHintOnInteraction = () => hideHint();
-
-        // The handlers below read currentImage/modalBody, so one set per modal is enough
-        // (attaching them on every open stacked them: one double-tap toggled zoom several times)
-        if (modal.dataset.zoomReady) return;
-        modal.dataset.zoomReady = '1';
-
-        // Touch events for pinch zoom
-        let initialDistance = 0;
-        let initialScale = 1;
-        let lastScale = 1;
-
-        modalBody.addEventListener('touchstart', function(e) {
-            hideHintOnInteraction();
-            if (e.touches.length === 2) {
-                // Pinch start
-                initialDistance = getDistance(e.touches[0], e.touches[1]);
-                initialScale = currentScale;
-            } else if (e.touches.length === 1 && currentScale > 1) {
-                // Pan start
-                isDragging = true;
-                startX = e.touches[0].clientX - translateX;
-                startY = e.touches[0].clientY - translateY;
-            }
-        }, { passive: true });
-
-        modalBody.addEventListener('touchmove', function(e) {
-            if (e.touches.length === 2) {
-                // Pinch zoom
-                e.preventDefault();
-                const currentDistance = getDistance(e.touches[0], e.touches[1]);
-                const scaleChange = currentDistance / initialDistance;
-                currentScale = Math.max(1, Math.min(5, initialScale * scaleChange));
-                lastScale = currentScale;
-                updateTransform();
-            } else if (e.touches.length === 1 && isDragging && currentScale > 1) {
-                // Pan
-                e.preventDefault();
-                translateX = e.touches[0].clientX - startX;
-                translateY = e.touches[0].clientY - startY;
-                updateTransform();
-            }
-        }, { passive: false });
-
-        modalBody.addEventListener('touchend', function(e) {
-            isDragging = false;
-            if (e.touches.length === 0) {
-                // Pinch ended
-                currentScale = lastScale;
-            }
-        });
-
-        // Double tap to zoom
-        let lastTap = 0;
-        modalBody.addEventListener('touchend', function(e) {
-            const currentTime = new Date().getTime();
-            const tapLength = currentTime - lastTap;
-            if (tapLength < 300 && tapLength > 0) {
-                // Double tap
-                if (currentScale === 1) {
-                    currentScale = 2.5;
-                } else {
-                    resetZoom();
-                }
-                updateTransform();
-            }
-            lastTap = currentTime;
-        });
-
-        // Mouse wheel zoom for desktop
-        modalBody.addEventListener('wheel', function(e) {
-            hideHintOnInteraction();
-            e.preventDefault();
-            const delta = e.deltaY > 0 ? -0.1 : 0.1;
-            currentScale = Math.max(1, Math.min(5, currentScale + delta));
-            updateTransform();
-        }, { passive: false });
-
-        // Mouse drag for desktop
-        modalBody.addEventListener('mousedown', function(e) {
-            hideHintOnInteraction();
-            if (currentScale > 1) {
-                isDragging = true;
-                startX = e.clientX - translateX;
-                startY = e.clientY - translateY;
-                modalBody.style.cursor = 'grabbing';
-            }
-        });
-
-        modalBody.addEventListener('mousemove', function(e) {
-            if (isDragging && currentScale > 1) {
-                e.preventDefault();
-                translateX = e.clientX - startX;
-                translateY = e.clientY - startY;
-                updateTransform();
-            }
-        });
-
-        modalBody.addEventListener('mouseup', function() {
-            isDragging = false;
-            modalBody.style.cursor = currentScale > 1 ? 'grab' : 'default';
-        });
-
-        modalBody.addEventListener('mouseleave', function() {
-            isDragging = false;
-            modalBody.style.cursor = currentScale > 1 ? 'grab' : 'default';
-        });
-
-        // Click to zoom on desktop
-        currentImage.addEventListener('click', function(e) {
-            hideHintOnInteraction();
-            if (!isDragging) {
-                if (currentScale === 1) {
-                    currentScale = 2.5;
-                    modalBody.style.cursor = 'grab';
-                } else {
-                    resetZoom();
-                }
-                updateTransform();
-            }
-        });
-    }
-
-    function getDistance(touch1, touch2) {
-        const dx = touch1.clientX - touch2.clientX;
-        const dy = touch1.clientY - touch2.clientY;
-        return Math.sqrt(dx * dx + dy * dy);
-    }
-
-    function updateTransform() {
-        if (currentImage) {
-            currentImage.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
-            currentImage.dataset.scale = currentScale;
-        }
-    }
-
-    function resetZoom() {
-        currentScale = 1;
-        translateX = 0;
-        translateY = 0;
-        isDragging = false;
-        if (currentImage) {
-            currentImage.style.transform = 'translate(0, 0) scale(1)';
-            currentImage.dataset.scale = 1;
-        }
-        if (modalBody) {
-            modalBody.style.cursor = 'default';
-        }
-    }
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.fullscreen-image-modal').forEach(setup);
+    });
 })();
