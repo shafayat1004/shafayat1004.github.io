@@ -71,6 +71,8 @@ li::marker { color: var(--terracotta); }
 .tab[aria-selected="true"] { background: var(--ground); border-color: var(--terracotta); box-shadow: inset 0 -3px 0 var(--terracotta); }
 .tab .short { display: none; }
 .tab .nt { font-weight: 400; color: var(--ink-3); }
+.tab { position: relative; }
+.tab .ext { display: none; }
 
 /* cards */
 .pane { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
@@ -110,9 +112,11 @@ li::marker { color: var(--terracotta); }
 .group h4 { font: 600 .9375rem var(--sans); color: var(--ink-2); margin: 0 0 8px; }
 .skills { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .skills:last-child { margin-bottom: 0; }
-.skill { margin: 0; display: flex; align-items: center; border-radius: var(--r-sm); font: 600 .875rem/1.15 var(--sans); white-space: nowrap; }
+.skills > li { margin: 0; display: flex; }
+.skill { margin: 0; display: flex; align-items: center; color: var(--ink); text-decoration: none; border-radius: var(--r-sm); font: 600 .875rem/1.15 var(--sans); white-space: nowrap; }
+a.skill:hover { border-color: var(--accent); border-style: solid; background: var(--field); }
 .skill .ico { flex: none; background: var(--brand); -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
-.k3 .skill { flex-direction: column; justify-content: center; gap: 5px; width: 5.25rem; height: 5.5rem; padding: 4px; background: var(--paper-light); border: 1px solid var(--line); font-size: .9375rem; line-height: 1.1; white-space: normal; text-align: center; }
+.k3 .skill { flex-direction: column; justify-content: center; gap: 5px; width: 5.75rem; height: 5.5rem; padding: 4px 2px; background: var(--paper-light); border: 1px solid var(--line); font-size: .875rem; line-height: 1.1; white-space: normal; text-align: center; }
 .k3 .ico { width: 40px; height: 40px; }
 .k2 .skill { gap: 7px; height: 2.25rem; padding: 0 11px 0 9px; background: var(--paper-light); border: 1px solid var(--line-soft); }
 .k2 .ico { width: 20px; height: 20px; }
@@ -173,13 +177,15 @@ li::marker { color: var(--terracotta); }
   .tab img { width: 30px; height: 30px; }
   .tab .long, .tab .nt { display: none; }
   .tab .short { display: inline; }
+  /* leaves the site: a small green corner badge */
+  .tab .ext { display: grid; place-items: center; position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: var(--r-sm); background: var(--accent); color: #f5f0e2; }
+  .tab .ext svg { width: 11px; height: 11px; }
   .pane { grid-template-columns: minmax(0, 1fr); }
   .card-body { overflow: visible; }
   .card-head { padding: 0 14px; }
   .card-body { padding: 12px 14px 16px; }
   .card-head h3 { font-size: 1.25rem; }
   .cluster { grid-template-columns: minmax(0, 1fr); }
-  .k3 .skill { width: 5.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .card.moving:hover { transform: none; } * { transition: none !important; } }
 </style>
@@ -200,7 +206,7 @@ li::marker { color: var(--terracotta); }
       <li role="presentation"><button class="tab" role="tab" id="t-work" aria-controls="work" aria-selected="false" tabindex="-1"><img src="../static/images/work.png" alt=""><span class="long">Work experience</span><span class="short">Work</span></button></li>
       <li role="presentation"><button class="tab" role="tab" id="t-projects" aria-controls="projects" aria-selected="false" tabindex="-1"><img src="../static/images/project.png" alt=""><span class="long">Projects</span><span class="short">Projects</span></button></li>
       <li role="presentation"><button class="tab" role="tab" id="t-resume" aria-controls="work" aria-selected="false" tabindex="-1"><img src="../static/images/cv.png" alt=""><span class="long">Resume</span><span class="short">Resume</span></button></li>
-      <li><a class="tab" href="https://blog.shafayat.bd/" target="_blank" rel="noopener"><img src="../static/images/blog.png" alt=""><span class="long">Blog <span class="nt" aria-hidden="true">↗</span></span><span class="short">Blog</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><a class="tab" href="https://blog.shafayat.bd/" target="_blank" rel="noopener"><img src="../static/images/blog.png" alt=""><span class="long">Blog <span class="nt" aria-hidden="true">↗</span></span><span class="short">Blog</span><span class="ext" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5"/></svg></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
     </ul>
   </nav>
 
@@ -365,20 +371,37 @@ li::marker { color: var(--terracotta); }
   // FAMILIARITY LEVELS ARE GUESSES from the resume wording: correct them here.
   // Each slide: column widths of its little bento, then its category panels.
   var S = [
-    { cols: "2fr 1fr", groups: [
+    { cols: "2.65fr 1fr", groups: [
       ["Cloud and platforms", [["microsoftazure", "Azure", "0078D4", 3], ["kubernetes", "Kubernetes", "326CE5", 3], ["docker", "Docker", "2496ED", 3], ["linux", "Linux", "FCC624", 3], ["proxmox", "Proxmox", "E57000", 3], ["microsoftsqlserver", "SQL Server", "CC2927", 2], ["k3s", "k3s", "FFC61C", 2], ["amazonwebservices", "AWS", "232F3E", 1], ["googlecloud", "Google Cloud", "4285F4", 1]]],
       ["Observability", [["datadog", "Datadog", "632CA6", 3], ["checkmk", "Checkmk", "15D1A0", 2], ["grafana", "Grafana", "F46800", 2]]]] },
     { cols: "1fr 1.25fr", groups: [
       ["Automation and CI/CD", [["azuredevops", "Azure DevOps", "0078D7", 3], ["githubactions", "GitHub Actions", "2088FF", 3], ["ansible", "Ansible", "EE0000", 2], ["opentofu", "OpenTofu", "FFDA18", 2]]],
       ["Languages and frameworks", [["fsharp", "F#", "378BBA", 3], ["csharp", "C#", "512BD4", 2], ["dotnet", ".NET", "512BD4", 2], ["python", "Python", "3776AB", 2], ["gnubash", "Bash", "4EAA25", 2], ["powershell", "PowerShell", "5391FE", 1]]]] },
     { cols: "1.3fr 1fr", groups: [
-      ["Networking and admin", [["mikrotik", "MikroTik", "293239", 3], ["wireguard", "WireGuard", "88171A", 2], ["openvpn", "OpenVPN", "EA7E20", 2], ["cloudflare", "Cloudflare", "F38020", 2], ["junipernetworks", "Juniper", "84B135", 1], ["securityonion", "Security Onion", "4E5346", 1]]],
+      ["Networking and admin", [["mikrotik", "MikroTik", "293239", 3], ["wireguard", "WireGuard", "88171A", 2], ["openvpn", "OpenVPN", "EA7E20", 2], ["cloudflare", "Cloudflare", "F38020", 2], ["microsoft", "Active Directory", "5E5E5E", 2], ["junipernetworks", "Juniper", "84B135", 1], ["securityonion", "Security Onion", "4E5346", 1]]],
       // no familiarity levels here: one row of logo chips
       ["Payment systems", [["braintree", "Braintree", "2B3129"], ["pay-bkash.png", "bKash", "img"], ["pay-nagad.png", "Nagad", "img"], ["pay-portpos.png", "PortPos", "img"], ["pay-ekpay.png", "EKPAY", "img"], ["pay-3dsecure", "3D Secure", "14453A"], ["pay-pcidss", "PCI DSS", "14453A"]]]] },
     { cols: "1fr 1.6fr", groups: [
       ["Human languages", [["flag-bd.svg", "Bengali (native)", "flag"], ["flag-gb.svg", "English (IELTS 8.0)", "flag"]]]], html:
       '<div class="group"><h4>Certifications</h4><p class="cert">OWASP® Top 10 Security Threats (SKF100), The Linux Foundation, May 2026</p><p class="cert">HIPAA HITECH Privacy for Business Associates (HC-101-BA-01), June 2026</p><p class="cert">Security Awareness: Be a Strong Link (S-131-SL-03), June 2026</p></div>' }
   ];
+  // every tool, service and platform links to its own site (new tab)
+  var URLS = {
+    "Azure": "https://azure.microsoft.com/", "Kubernetes": "https://kubernetes.io/", "Docker": "https://www.docker.com/",
+    "Linux": "https://www.kernel.org/", "Proxmox": "https://www.proxmox.com/", "SQL Server": "https://www.microsoft.com/sql-server",
+    "k3s": "https://k3s.io/", "AWS": "https://aws.amazon.com/", "Google Cloud": "https://cloud.google.com/",
+    "Datadog": "https://www.datadoghq.com/", "Checkmk": "https://checkmk.com/", "Grafana": "https://grafana.com/",
+    "Azure DevOps": "https://azure.microsoft.com/products/devops", "GitHub Actions": "https://github.com/features/actions",
+    "Ansible": "https://www.ansible.com/", "OpenTofu": "https://opentofu.org/", "F#": "https://fsharp.org/",
+    "C#": "https://learn.microsoft.com/dotnet/csharp/", ".NET": "https://dotnet.microsoft.com/", "Python": "https://www.python.org/",
+    "Bash": "https://www.gnu.org/software/bash/", "PowerShell": "https://learn.microsoft.com/powershell/",
+    "MikroTik": "https://mikrotik.com/", "WireGuard": "https://www.wireguard.com/", "OpenVPN": "https://openvpn.net/",
+    "Cloudflare": "https://www.cloudflare.com/", "Active Directory": "https://learn.microsoft.com/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview",
+    "Juniper": "https://www.juniper.net/", "Security Onion": "https://securityonionsolutions.com/",
+    "Braintree": "https://www.braintreepayments.com/", "bKash": "https://www.bkash.com/", "Nagad": "https://nagad.com.bd/",
+    "PortPos": "https://portpos.com/", "EKPAY": "https://ekpay.gov.bd/", "3D Secure": "https://www.emvco.com/emv-technologies/3-d-secure/",
+    "PCI DSS": "https://www.pcisecuritystandards.org/"
+  };
   var words = { 3: "daily", 2: "solid", 1: "familiar" };
   var box = document.querySelector("[data-skills]"), count = document.querySelector(".count"), out = "";
   S.forEach(function (slide, i) {
@@ -394,7 +417,9 @@ li::marker { color: var(--terracotta); }
           var icon = s[2] === "img" ? '<img class="ico" src="icons/' + s[0] + '" alt="">'
             : s[2] === "flag" ? '<img class="ico flag" src="icons/' + s[0] + '" alt="">'
             : '<span class="ico" style="--i:url(icons/' + s[0] + ".svg);--brand:#" + s[2] + '"></span>';
-          out += '<li class="skill">' + icon + s[1] + "</li>";
+          var href = URLS[s[1]];
+          out += href ? '<li><a class="skill" href="' + href + '" target="_blank" rel="noopener">' + icon + s[1] + '<span class="visually-hidden"> (opens in a new tab)</span></a></li>'
+                      : '<li><span class="skill">' + icon + s[1] + "</span></li>";
         });
         out += "</ul>";
       });
