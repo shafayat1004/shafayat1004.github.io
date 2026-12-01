@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" class="d-b" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mir Shafayat Ahmed | Senior DevOps Engineer (mockup)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<script>
+  // Mockup switches: ?d=a|b|c (direction), ?theme=light|dark, ?tab=personal|projects
+  (function () {
+    var q = new URLSearchParams(location.search), h = document.documentElement;
+    if (/^[abc]$/.test(q.get("d") || "")) h.className = "d-" + q.get("d");
+    if (q.get("theme") === "dark") h.dataset.theme = "dark";
+  })();
+</script>
+<style>
+/* ---------------------------------------------------------------- tokens */
+/* Light = the house tokens (house-style/tokens.json). Dark = proposed night set, same roles. */
+:root {
+  --ground: #e8e1cf; --panel: #f1ebda; --panel-2: #dcd4bf; --field: #f5f0e2; --reverse: #f5f0e2;
+  --paper-light: #faf6ea;
+  --ink: #2b3129; --ink-2: #4e5346; --ink-3: #565b4b;
+  --line: #a9a88c; --line-soft: #cac6ac;
+  --accent: #14453a; --accent-soft: #cfdbd0; --accent-ink: #0f3b31;
+  --warn: #6f5416; --warn-soft: #e9ddbb; --hot-ink: #8a4527;
+  --terracotta: #b5654d; --clay-soft: #e8d1c1; --moss-soft: #e1e5d4; --mineral: #d5e2df;
+  --moss-line: #798b77; --clay-line: #a65b48;
+  --olive: #5c6b4f;            /* C only: the 2022 navbar green, proposed as a new illustration token */
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --r: 5px; --r-sm: 3px; --ctl: 44px; --gap: 16px;
+  --sea-filter: blur(10px) saturate(1.05);
+  --veil: rgba(232, 225, 207, 0.28);
+  --tile-active-mark: var(--terracotta);
+  --tint-bio: var(--moss-soft); --tint-skills: var(--warn-soft); --tint-contact: var(--clay-soft); --tint-cool: var(--mineral);
+  --edge-bio: var(--moss-line); --edge-skills: var(--line); --edge-contact: var(--clay-line); --edge-cool: var(--moss-line);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --ground: #121917; --panel: #1a2320; --panel-2: #232e2a; --field: #1e2825; --reverse: #121917;
+  --paper-light: #202a27;
+  --ink: #e8e1cf; --ink-2: #cac6ac; --ink-3: #b3ad8d;
+  --line: #5f6b64; --line-soft: #34403b;
+  --accent: #8fc4ac; --accent-soft: #1f3d35; --accent-ink: #cfe3d6;
+  --warn: #d9b766; --warn-soft: #3a3220; --hot-ink: #e39d80;
+  --terracotta: #d9907a; --clay-soft: #3b2a22; --moss-soft: #1f2f28; --mineral: #1c3130;
+  --moss-line: #5d7a6c; --clay-line: #8a5a48;
+  --olive: #26352c;
+  --sea-filter: blur(10px) brightness(0.42) saturate(0.8) hue-rotate(10deg);
+  --veil: rgba(10, 16, 15, 0.25);
+  --tile-active-mark: var(--warn);   /* the 2022 dark mode's gold */
+  --edge-skills: #8a7440;
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- base (all directions) */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--ground); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--serif);
+  cursor: url("../static/images/cursor.png"), default;  /* the 2022 cursor stays */
+  transition: background-color .3s, color .3s;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; margin: 0; }
+p { margin: 0 0 .8em; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--panel); color: var(--ink); padding: 10px 14px; border: 2px solid var(--accent); border-radius: var(--r-sm); font: 600 15px var(--sans); }
+.skip:focus { top: 12px; }
+.eyebrow { font: 600 .8125rem/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 4px; }
+.sans { font-family: var(--sans); }
+
+/* the beach (the real site keeps the video; mockups use its poster) */
+.sea { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+.sea::before { content: ""; position: absolute; inset: -30px; background: url("../static/images/ocean-poster.webp") center/cover; filter: var(--sea-filter); }
+.sea::after { content: ""; position: absolute; inset: 0; background: var(--veil); }
+
+/* layout */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gap); }
+main { padding: 8px 0 48px; }
+.pane { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; align-items: stretch; }
+.pane[hidden] { display: none; }
+#personal { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+#personal .c-contact { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+#personal .c-contact .card-head { border-bottom: 0; border-right: 2px solid var(--edge, var(--line)); align-self: stretch; display: flex; align-items: center; padding: 16px 28px; }
+.d-a #personal .c-contact .card-head { border-radius: 3px 0 0 3px; }
+.d-c #personal .c-contact .card-head { margin: 16px 0 16px 16px; padding: 4px 28px 4px 4px; border-bottom: 0; border-right: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+#personal .c-contact .card-body { padding: 16px 20px; }
+#personal .c-contact .contact { justify-content: flex-start; }
+
+/* tabs (the 2022 illustrated icons stay) */
+.tabs { list-style: none; display: flex; gap: 10px; margin: 0; padding: 0; justify-content: center; }
+.tab {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 16px 6px 8px;
+  font: 600 .9375rem/1.2 var(--sans); color: var(--ink); text-decoration: none;
+  background: var(--paper-light); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.tab img { width: 40px; height: 40px; }
+.tab:hover { background: var(--field); border-color: var(--ink-3); }
+.tab[aria-selected="true"] { background: var(--ground); border-color: var(--ink-2); box-shadow: inset 0 -3px 0 var(--tile-active-mark); }
+.tab .short { display: none; }
+.tab .nt { font-weight: 400; color: var(--ink-3); }
+
+/* cards */
+.card { background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); display: flex; flex-direction: column; min-width: 0; }
+.card-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 16px 20px 12px; border-bottom: 2px solid var(--line); }
+.card-head h3 { font-size: 1.5rem; }
+.card-body { padding: 16px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+.year { font: 400 .9375rem var(--sans); color: var(--ink-3); margin-left: 6px; }
+.arrows { display: flex; gap: 8px; }
+.arrow { width: var(--ctl); height: var(--ctl); display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--field); color: var(--ink); cursor: pointer; padding: 0; }
+.arrow svg { width: 22px; height: 22px; }
+.arrow:hover { border-color: var(--ink-3); }
+.slide h4 { font: 500 1.1875rem/1.3 var(--serif); margin: 0 0 4px; }
+.slide p { color: var(--ink-2); }
+.slide[hidden] { display: none; }
+.count { margin-top: auto; padding-top: 8px; font: 400 .875rem var(--sans); color: var(--ink-3); }
+.contact { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: auto 0; }
+.contact a { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; color: var(--ink); text-decoration: none; font: 600 .9375rem var(--sans); background: var(--field); border: 1px solid var(--line); border-radius: var(--r); }
+.contact a:hover { border-color: var(--ink-2); }
+.contact svg, .contact .gh { width: 28px; height: 28px; flex: none; }
+.gh { background: currentColor; -webkit-mask: url("../static/images/github.svg") center/contain no-repeat; mask: url("../static/images/github.svg") center/contain no-repeat; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.shots.phones { grid-template-columns: repeat(2, minmax(0, 9rem)); justify-content: center; }
+.shot { border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--panel-2); padding: 0; cursor: zoom-in; display: block; }
+.shot img { display: block; width: 100%; height: auto; }
+.shots.phones .shot img { aspect-ratio: 360/781; object-fit: cover; }
+.card ul { margin: 0 0 12px; padding-left: 1.2em; }
+.card li { margin-bottom: 4px; }
+.card li::marker { color: var(--terracotta); }
+.card-link { align-self: center; margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: var(--ctl); padding: 0 18px; font: 600 .9375rem var(--sans); color: var(--accent); text-decoration: none; border: 2px solid var(--accent); border-radius: var(--r-sm); background: transparent; }
+.card-link:hover { background: var(--accent-soft); }
+.theme-btn { position: fixed; right: 20px; bottom: 20px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; z-index: 20; }
+.theme-btn svg { width: 24px; height: 24px; }
+.theme-btn .sun, [data-theme="dark"] .theme-btn .moon { display: none; }
+[data-theme="dark"] .theme-btn .sun { display: block; }
+footer { padding: 24px 0 40px; text-align: center; font: 400 .9375rem/1.5 var(--sans); color: var(--ink-3); }
+footer p { margin: 0; }
+
+/* hover: the site's existing "paused" signal, kept in every direction */
+.card.moving { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.card.moving:hover { transform: scale(1.01); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+@media (prefers-reduced-motion: reduce) { .card.moving:hover { transform: none; } * { transition: none !important; } }
+
+/* ================================================================ A: house broadsheet (house first) */
+.d-a .sea { display: none; }
+.d-a .mast { position: relative; overflow: hidden; border-bottom: 4px double var(--line); }
+.d-a .mast::before { content: ""; position: absolute; inset: -30px; background: url("../static/images/ocean-poster.webp") center 60%/cover; filter: var(--sea-filter); z-index: -1; }
+.d-a .mast .wrap { padding-top: 56px; padding-bottom: 28px; }
+.d-a .nameplate { display: inline-block; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: 16px 24px 14px; max-width: 34rem; }
+.d-a .nameplate h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.d-a .nameplate .lede { margin: 6px 0 0; color: var(--ink-2); }
+.d-a .bar { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); }
+.d-a .bar .wrap { padding-top: 10px; padding-bottom: 10px; }
+.d-a .tabs { justify-content: flex-start; }
+.d-a .tab { background: var(--panel); }
+.d-a .tab[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.d-a main { padding-top: 24px; }
+.d-a .card-head { background: var(--tint, var(--panel)); border-radius: 3px 3px 0 0; border-bottom-color: var(--edge, var(--line)); }
+.d-a .c-bio { --tint: var(--tint-bio); --edge: var(--edge-bio); }
+.d-a .c-skills { --tint: var(--tint-skills); --edge: var(--edge-skills); }
+.d-a .c-contact { --tint: var(--tint-contact); --edge: var(--edge-contact); }
+.d-a .c-cool { --tint: var(--tint-cool); --edge: var(--edge-cool); }
+.d-a footer { border-top: 4px double var(--line); margin-top: 8px; }
+.d-a .brand { display: none; }
+
+/* ================================================================ B: postcard (balanced) */
+.d-b .mast { display: none; }
+.d-b .bar { position: sticky; top: 16px; z-index: 10; margin: 16px auto 24px; max-width: 1180px; }
+.d-b .bar .wrap { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 10px 14px; background: var(--accent); border: 1px solid var(--accent-ink); border-radius: var(--r); box-shadow: 0 8px 20px rgba(15, 30, 25, .28); }
+[data-theme="dark"] .d-b .bar .wrap, [data-theme="dark"].d-b .bar .wrap { background: #0f2621; border-color: #2c4a40; box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
+.d-b .bar .wrap::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: url("../static/images/grain.png"); opacity: .22; mix-blend-mode: multiply; pointer-events: none; }
+[data-theme="dark"].d-b .bar .wrap::before { mix-blend-mode: screen; opacity: .08; }
+.d-b .brand { position: relative; color: #f5f0e2; font: 500 1.375rem/1.1 var(--serif); white-space: nowrap; padding-left: 6px; }
+.d-b .tabs { justify-content: flex-end; }
+.d-b .brand small { display: block; font: 600 .75rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #cfdbd0; margin-top: 3px; }
+.d-b .tabs { position: relative; }
+.d-b .card { border-color: var(--edge, var(--line)); background: var(--tint, var(--panel)); }
+.d-b .card-head { border-bottom-color: var(--edge, var(--line)); }
+.d-b .c-bio { --tint: var(--tint-bio); --edge: var(--edge-bio); }
+.d-b .c-skills { --tint: var(--tint-skills); --edge: var(--edge-skills); }
+.d-b .c-contact { --tint: var(--tint-contact); --edge: var(--edge-contact); }
+.d-b .c-cool { --edge: var(--edge-cool); }
+.d-b .arrow { background: var(--accent); border-color: var(--accent-ink); color: var(--reverse); }
+.d-b .theme-btn { background: var(--accent); color: var(--reverse); border-color: var(--accent-ink); }
+.d-b footer p { display: inline-block; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 14px; }
+
+/* ================================================================ C: first edition, tidied (original first) */
+.d-c .mast { display: none; }
+.d-c { --veil: rgba(232, 225, 207, 0.12); --sea-filter: blur(6px); }
+[data-theme="dark"].d-c { --veil: rgba(10, 16, 15, 0.1); --sea-filter: blur(6px) brightness(0.45) saturate(0.8) hue-rotate(10deg); }
+.d-c .bar { position: sticky; top: 16px; z-index: 10; margin: 16px; }
+.d-c .bar .wrap { max-width: none; position: relative; padding: 10px; background: var(--olive); border: 1px solid #3a3428; border-radius: 12px; box-shadow: 5px 5px 8px #3d4a35; }
+[data-theme="dark"].d-c .bar .wrap { border-color: #2f4a44; box-shadow: 5px 5px 10px rgba(0, 0, 0, .6); }
+.d-c .bar .wrap::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: url("../static/images/grain.png"); opacity: .2; pointer-events: none; }
+.d-c .tabs { position: relative; }
+.d-c .tab { border-radius: 8px; background: rgba(250, 246, 234, .94); border-color: #3a3428; }
+.d-c .tab[aria-selected="true"] { background: var(--ground); box-shadow: 4px 4px 8px #3d4a35, inset 0 -3px 0 var(--tile-active-mark); }
+[data-theme="dark"].d-c .tab { background: rgba(26, 35, 32, .95); border-color: #2f4a44; }
+[data-theme="dark"].d-c .tab[aria-selected="true"] { background: var(--ground); box-shadow: 4px 4px 8px rgba(0,0,0,.5), inset 0 -3px 0 var(--tile-active-mark); }
+.d-c .card { border-color: var(--olive); border-radius: 8px; background: color-mix(in srgb, var(--tint, var(--panel)) 93%, transparent); box-shadow: 4px 4px 12px rgba(0, 0, 0, .2); }
+[data-theme="dark"].d-c .card { border-color: rgba(217, 183, 102, .3); box-shadow: 4px 4px 14px rgba(0, 0, 0, .5); }
+.d-c .card-head { border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); margin: 0 16px; padding: 18px 4px 12px; }
+.d-c .card-head h3 { font-weight: 600; }
+.d-c .c-bio { --tint: var(--tint-bio); }
+.d-c .c-skills { --tint: var(--tint-skills); }
+.d-c .c-contact { --tint: var(--tint-contact); }
+.d-c .c-cool { --tint: var(--tint-cool); }
+.d-c .arrow { border-radius: 50%; background: var(--olive); border-color: transparent; color: var(--reverse); }
+[data-theme="dark"].d-c .arrow { background: #2f4a44; color: var(--ink); }
+.d-c .theme-btn { border-radius: 50%; background: var(--olive); color: #f5f0e2; border-color: transparent; }
+.d-c .brand { display: none; }
+.d-c footer p { display: inline-block; background: color-mix(in srgb, var(--panel) 90%, transparent); border-radius: 8px; padding: 8px 14px; }
+[data-theme="dark"].d-c .card a { color: var(--warn); }
+[data-theme="dark"].d-c .card-link { border-color: var(--warn); }
+
+/* ---------------------------------------------------------------- phone: the tab bar moves to the bottom (as in 2022) */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); font-size: 1.0625rem; }
+  .bar { position: fixed !important; top: auto !important; left: 0; right: 0; bottom: 0; margin: 0 !important; z-index: 30; }
+  .bar .wrap { padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important; border-radius: 0 !important; display: block !important; max-width: none; }
+  .d-a .bar { border-top: 1px solid var(--line); border-bottom: 0; }
+  .d-b .bar .wrap, .d-c .bar .wrap { border-width: 1px 0 0 !important; box-shadow: 0 -6px 16px rgba(15, 30, 25, .25) !important; }
+  .brand { display: none; }
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .tab { flex-direction: column; gap: 2px; min-height: 64px; padding: 6px 2px; justify-content: center; font-size: .875rem; }
+  .tab img { width: 30px; height: 30px; }
+  .tab .long { display: none; }
+  .tab .short { display: inline; }
+  .tab .nt { display: none; }
+  .d-b .mast, .d-c .mast { display: block; }
+  .d-b .mast .wrap, .d-c .mast .wrap { padding-top: 20px; padding-bottom: 12px; }
+  .d-b .nameplate, .d-c .nameplate { background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: 12px 16px; }
+  .d-c .nameplate { border-radius: 8px; border-color: var(--olive); box-shadow: 4px 4px 12px rgba(0,0,0,.2); }
+  .d-b .nameplate { background: var(--accent); border-color: var(--accent-ink); color: #f5f0e2; }
+  [data-theme="dark"].d-b .nameplate { background: #0f2621; border-color: #2c4a40; }
+  .d-b .nameplate .eyebrow { color: #cfdbd0; }
+  .mast h1 { font-size: 1.75rem; }
+  .mast .lede { display: none; }
+  .d-a .mast .wrap { padding-top: 32px; padding-bottom: 16px; }
+  .pane, #personal { gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  #personal .c-contact { flex-direction: column; align-items: stretch; }
+  #personal .c-contact .card-head { border-right: 0 !important; border-bottom: 2px solid var(--edge, var(--line)); padding: 12px 14px 10px; margin: 0; border-radius: 3px 3px 0 0; }
+  .d-c #personal .c-contact .card-head { margin: 0 16px; padding: 14px 4px 10px; border-bottom-width: 1px; }
+  #personal .c-contact .contact { justify-content: center; }
+  .nameplate { margin-right: 56px; }
+  .card-head { padding: 12px 14px 10px; }
+  .card-body { padding: 12px 14px 16px; }
+  .card-head h3 { font-size: 1.3125rem; }
+  .theme-btn { position: absolute; top: 20px; bottom: auto; right: 12px; width: 48px; height: 48px; }
+  .d-a .theme-btn { top: 32px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sea" aria-hidden="true"></div>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="nameplate">
+      <p class="eyebrow">Senior DevOps Engineer · Chittagong</p>
+      <h1>Mir Shafayat Ahmed</h1>
+      <p class="lede">I keep 70+ services healthy on Azure by day and run a homelab built entirely as code by night.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+  <div class="wrap">
+    <span class="brand">Mir Shafayat Ahmed<small>Senior DevOps Engineer</small></span>
+    <ul class="tabs" role="tablist">
+      <li role="presentation"><button class="tab" role="tab" id="t-personal" aria-controls="personal" aria-selected="true"><img src="../static/images/person.png" alt=""><span class="long">Personal</span><span class="short">About</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="t-work" aria-controls="work" aria-selected="false" tabindex="-1"><img src="../static/images/work.png" alt=""><span class="long">Work experience</span><span class="short">Work</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="t-projects" aria-controls="projects" aria-selected="false" tabindex="-1"><img src="../static/images/project.png" alt=""><span class="long">Projects</span><span class="short">Projects</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="t-resume" aria-controls="work" aria-selected="false" tabindex="-1"><img src="../static/images/cv.png" alt=""><span class="long">Resume</span><span class="short">Resume</span></button></li>
+      <li><a class="tab" href="https://blog.shafayat.bd/" target="_blank" rel="noopener"><img src="../static/images/blog.png" alt=""><span class="long">Blog <span class="nt" aria-hidden="true">↗</span></span><span class="short">Blog</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1 class="visually-hidden">Mir Shafayat Ahmed</h1>
+
+    <section class="pane" id="personal" role="tabpanel" aria-labelledby="t-personal">
+      <h2 class="visually-hidden">Personal</h2>
+      <article class="card c-bio">
+        <div class="card-head"><div><p class="eyebrow">About</p><h3>Hello, I'm Shafayat</h3></div></div>
+        <div class="card-body">
+          <p>Senior DevOps Engineer at Enosis Solutions: I gate releases for core client applications, take on-call for incident response, and own observability across 70+ services, mostly on Azure.</p>
+          <p>Before that, three years at Chaldal PLC: led PCI DSS compliance to completion and ran the payment infrastructure, 5,000+ daily transactions across 4 datacenters in Bangladesh and Singapore.</p>
+          <p>Outside work, a homelab: Proxmox, k3s and a VLAN-segmented MikroTik network with WAN failover, all as code. I write about it on <a href="https://blog.shafayat.bd/" target="_blank" rel="noopener">my blog<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        </div>
+      </article>
+
+      <article class="card c-skills moving">
+        <div class="card-head">
+          <div><p class="eyebrow">Toolkit</p><h3>Skills</h3></div>
+          <div class="arrows">
+            <button class="arrow" type="button" data-step="-1" aria-label="Previous skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="arrow" type="button" data-step="1" aria-label="Next skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="slide"><h4>Cloud and platforms</h4><p>Azure (primary), Linux, Kubernetes (GKE), Docker, SQL Server; familiar with AWS, GCP</p><h4>Observability</h4><p>Datadog (monitors, dashboards, SLOs, APM, logs, RUM), Azure Monitor, Log Analytics / KQL, App Insights, CheckMk</p></div>
+          <div class="slide" hidden><h4>Automation and CI/CD</h4><p>Azure DevOps pipelines and service hooks, Git, Ansible, Azure CLI, AI/MCP-assisted ops workflows</p><h4>Languages</h4><p>F#, C#, Python, PowerShell, SQL</p></div>
+          <div class="slide" hidden><h4>Certifications</h4><p>OWASP® Top 10 Security Threats (SKF100), The Linux Foundation, May 2026</p><p>HIPAA HITECH Privacy for Business Associates (HC-101-BA-01), June 2026</p></div>
+          <p class="count" aria-live="polite">1 of 3</p>
+        </div>
+      </article>
+
+      <article class="card c-contact">
+        <div class="card-head"><div><p class="eyebrow">Contact</p><h3>Let's get in touch!</h3></div></div>
+        <div class="card-body">
+          <div class="contact">
+            <a href="https://www.linkedin.com/in/shafayat1004/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.6c0-2 1.2-3.1 2.6-3.1S17 11.4 17 13.4V17"/></svg>LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="https://github.com/shafayat1004" target="_blank" rel="noopener"><span class="gh" aria-hidden="true"></span>GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.8 6.6 12 13l8.2-6.4"/></svg>Email</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="pane" id="projects" role="tabpanel" aria-labelledby="t-projects" hidden>
+      <h2 class="visually-hidden">Projects</h2>
+      <article class="card c-cool moving">
+        <div class="card-head"><div><p class="eyebrow">Open data · 2026</p><h3>BGP Bangladesh</h3></div></div>
+        <div class="card-body">
+          <div class="shots">
+            <button class="shot" type="button" aria-label="Open Layered view full screen"><img src="../static/images/bgp-bangladesh-1-thumb.webp" width="900" height="563" alt=""></button>
+            <button class="shot" type="button" aria-label="Open Gateway ranking full screen"><img src="../static/images/bgp-bangladesh-3-thumb.webp" width="900" height="563" alt=""></button>
+          </div>
+          <ul>
+            <li>How Bangladesh's 1,600 networks reach the world, from public routing data</li>
+            <li>Layered view, network graph, gateway ranking and country origins</li>
+          </ul>
+          <a class="card-link" href="#">Open the live site <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="card c-bio moving">
+        <div class="card-head"><div><p class="eyebrow">Freelance · 2026</p><h3>Dorbar Dekchi Tracker</h3></div></div>
+        <div class="card-body">
+          <div class="shots phones">
+            <button class="shot" type="button" aria-label="Open the volunteer's scanner full screen"><img src="../static/images/dorbar-phone-scanner-thumb.webp" width="360" height="781" alt=""></button>
+            <button class="shot" type="button" aria-label="Open the live dashboard full screen"><img src="../static/images/dorbar-phone-dashboard-thumb.webp" width="360" height="781" alt=""></button>
+          </div>
+          <a class="card-link" href="#">Project write-up <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="card c-contact moving">
+        <div class="card-head"><div><p class="eyebrow">Chaldal · 2025</p><h3>Card Vault: PCI DSS compliance</h3></div></div>
+        <div class="card-body">
+          <ul>
+            <li>Implemented secure vault service for PCI DSS compliance with secret-sharing mechanisms</li>
+            <li>Coordinated with auditors on network infrastructure and software architecture</li>
+            <li>Set up mTLS, tokenization, public key encryption and network segmentation</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="pane" id="work" role="tabpanel" hidden>
+      <h2 class="visually-hidden">Work experience</h2>
+      <article class="card"><div class="card-head"><div><p class="eyebrow">Enosis Solutions</p><h3>Senior DevOps Engineer</h3></div></div><div class="card-body"><p>Not mocked up: same card as the others.</p></div></article>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><p>Hand-coded since 2 January 2022. Still hand-maintained: no framework, no template.</p></div>
+</footer>
+
+<button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<script>
+  // tabs
+  var tabs = document.querySelectorAll('[role="tab"]');
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.id === "t-" + id;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll(".pane").forEach(function (p) { p.hidden = p.id !== (id === "resume" ? "work" : id); });
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.id.slice(2)); }); });
+  var q = new URLSearchParams(location.search);
+  if (q.get("tab")) show(q.get("tab"));
+  // skills slides
+  var slides = document.querySelectorAll(".c-skills .slide"), at = 0, count = document.querySelector(".count");
+  document.querySelectorAll("[data-step]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      slides[at].hidden = true; at = (at + +b.dataset.step + slides.length) % slides.length; slides[at].hidden = false;
+      count.textContent = (at + 1) + " of " + slides.length;
+    });
+  });
+  // theme
+  var tb = document.querySelector(".theme-btn"), h = document.documentElement;
+  function sync() { tb.setAttribute("aria-pressed", h.dataset.theme === "dark"); }
+  tb.addEventListener("click", function () { h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; sync(); });
+  sync();
+</script>
+</body>
+</html>
