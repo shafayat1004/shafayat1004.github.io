@@ -396,7 +396,7 @@ void main() {
         gl.uniform2f(cover.u.uTexSize, texW, texH);
         gl.uniform2f(cover.u.uOut, w, h);
         gl.uniform2f(cover.u.uView, viewW * dpr / DOWN, viewH * dpr / DOWN);
-        gl.uniform1f(cover.u.uOff, margin * dpr / DOWN);
+        gl.uniform1f(cover.u.uOff, (margin + lead) * dpr / DOWN);
         gl.uniform1f(cover.u.uZoom, ZOOM);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.useProgram(blur.p);
@@ -450,7 +450,7 @@ void main() {
         bgx = bg.getContext("2d", { alpha: false });
     }
     function copyBeach(fbo) {
-        const off = Math.round(margin * dpr / DOWN), vh = Math.min(Math.round(viewH * dpr / DOWN), fbo.h - off);
+        const off = Math.round((margin + lead) * dpr / DOWN), vh = Math.min(Math.round(viewH * dpr / DOWN), fbo.h - off);
         const w = fbo.w;
         if (vh <= 0) return;
         if (bg.width !== w || bg.height !== vh) {
@@ -545,7 +545,19 @@ void main() {
         return n;
     }
 
+    // touch: the browser scrolls the page itself, a frame ahead of this drawing. The glass is fixed to the page so it
+    // keeps up, but the beach inside it is fitted to the screen as it was when drawn: in a fling it rode along with
+    // the card for a frame, then snapped back. So the beach is fitted to where the screen will be when this frame
+    // shows, assuming the scroll keeps its last step (?lead=0 off, 2 = two frames ahead)
+    const LEAD = Number(new URLSearchParams(location.search).get("lead") ?? 1);
+    let lead = 0, lastSY = null, sy = 0;
+
     function frame() {
+        if (TOUCH) {
+            sy = scrollY;
+            lead = lastSY === null ? 0 : Math.max(-0.8 * margin, Math.min(0.8 * margin, (sy - lastSY) * LEAD));
+            lastSY = sy;
+        }
         resize();
         loopIfDue();
         if (playing.readyState >= 3 && !playing.paused && !playing.seeking
@@ -579,7 +591,7 @@ void main() {
             gl.uniform1f(U.uMouseOn, mouse.on);
             gl.uniform1f(U.uClear, TOUCH ? 1 : 0);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
-            if (TOUCH) canvas.style.transform = `translateY(${scrollY - margin}px)`;   // with the frame just drawn
+            if (TOUCH) canvas.style.transform = `translateY(${sy - margin}px)`;   // with the frame just drawn
         }
         requestAnimationFrame(frame);
     }
