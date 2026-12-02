@@ -185,6 +185,14 @@
     rgba(10, 44, 36, 0.6) 0%, rgba(30, 90, 74, 0.3) 16%, rgba(214, 238, 228, 0.36) 34%,
     rgba(250, 254, 252, 0.66) 50%, rgba(214, 238, 228, 0.36) 66%, rgba(30, 90, 74, 0.3) 84%, rgba(10, 44, 36, 0.6) 100%);
 }
+/* on the dark green contact glass the rod is cream (a green one would vanish there) */
+.glass-on .contact-card {
+  --rod-shape: linear-gradient(90deg,
+    rgba(245, 240, 226, 0.22) 0%, rgba(245, 240, 226, 0.12) 18%, rgba(245, 240, 226, 0.3) 36%,
+    rgba(255, 252, 240, 0.6) 50%, rgba(245, 240, 226, 0.3) 64%, rgba(245, 240, 226, 0.12) 82%, rgba(245, 240, 226, 0.22) 100%);
+  --rod: var(--rod-caps), var(--rod-shape);
+  --rod-hover: var(--rod-caps), var(--rod-shape);
+}
 @supports selector(::-webkit-scrollbar) {
   .glass-on .card-content {
     scrollbar-width: auto;
@@ -214,6 +222,9 @@
 @supports not selector(::-webkit-scrollbar) {
   .glass-on .card-content {
     scrollbar-color: rgba(30, 88, 72, 0.6) transparent;
+  }
+  .glass-on .contact-card .card-content {
+    scrollbar-color: rgba(245, 240, 226, 0.45) transparent;
   }
 }
 
