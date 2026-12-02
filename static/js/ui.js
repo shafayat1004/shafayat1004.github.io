@@ -98,9 +98,10 @@
             target._strip = true;
             const view = target.defaultView || (target.ownerDocument && target.ownerDocument.defaultView);
             const frame = view && view.frameElement;
-            const point = t => {
-                const r = frame ? frame.getBoundingClientRect() : { left: 0, top: 0 };
-                return [t.clientX + r.left, t.clientY + r.top];
+            const point = t => {        // a frame may be scaled (the resume's A4 sheet): its points too
+                if (!frame) return [t.clientX, t.clientY];
+                const r = frame.getBoundingClientRect(), k = r.width / (frame.offsetWidth || r.width || 1);
+                return [r.left + t.clientX * k, r.top + t.clientY * k];
             };
             target.addEventListener("touchstart", e => {
                 touch = null;

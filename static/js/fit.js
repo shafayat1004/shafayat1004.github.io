@@ -230,81 +230,82 @@
 
     // the resume: a document in a frame, paged at its block tops (never through a line); its own scrolling off, a
     // cover in its paper colour hides what lies below the page's last whole block
-    // the resume: a frame showing its own document (static/resume.html), paged by moving the document under the
-    // frame; below a page's last line the rest is covered (#fit-fold). The sheet is white paper on screen (a
-    // texture; the cover wears the same paper, lined up with the sheet's, so it does not show); printing still
-    // prints the whole resume on plain white. A second copy of the frame shows the next page, so the two pages
-    // slide on the strip (ui.js) like any card's pages; the copies swap places after each move.
-    const PAPER = "#fbfaf6 url('" + new URL("static/images/paper-white.png", document.baseURI).href + "') 0 0 / 128px 128px";
+    // the resume: a fixed A4 sheet (the user, 2026-12-03: "only the resume should be fixed set as a4 size"), the one
+    // card that does not reflow to its screen. Each page is a whole sheet, 210 x 297 mm with the print margins
+    // (0.5 in) and the print type sizes, scaled down to fit the card; the paper (a white texture) is the sheet's.
+    // Inside the margins a frame shows the resume's own document (static/resume.html) set 698 px wide (A4 less the
+    // margins), moved under the frame to the page's first line and cut after its last (the frame is that tall).
+    // A second sheet shows the next page, so the pages slide on the strip (ui.js) like any card's pages; the two
+    // swap after each move. Printing still prints static/resume.html as it is (its own @page).
+    const A4 = { w: 794, h: 1123, m: 48 }, TEXT_H = A4.h - 2 * A4.m;
+    const SHEET_CSS = "@media screen {\n" +
+        "html, body { background: transparent !important; }\n" +
+        "body { padding: 0; max-width: none; font-size: 9.75pt; line-height: 1.25; }\n" +
+        "section { margin-bottom: 0.5em; } h2 { font-size: 10.65pt; margin-bottom: 0.25em; }\n" +
+        ".header { margin-bottom: 0.5em; } .name { font-size: 19.05pt; } li { margin-bottom: 0.08em; }\n" +
+        ".skip-link { display: none; } }\n" +
+        "@media print { html { overflow: visible !important; padding-bottom: 0 !important; } }";
     function dress(f, sheet) {
         const doc = f.contentDocument;
         if (!doc || !doc.body) return;
         if (!doc.getElementById("fit-style")) {
             const style = doc.createElement("style");
             style.id = "fit-style";
-            style.textContent = "@media screen { html { background: " + PAPER + "; } body { background: transparent !important; } }\n" +
-                "@media print { html { overflow: visible !important; padding-bottom: 0 !important; } #fit-fold { display: none !important; } }";
+            style.textContent = SHEET_CSS;
             doc.head.appendChild(style);
         }
         doc.documentElement.style.overflow = "hidden";
         doc.documentElement.style.touchAction = "pan-y";
         // room after the end, so the last page can start where it should (not where scrolling stops)
-        doc.documentElement.style.paddingBottom = sheet.H + "px";
-        if (!doc.getElementById("fit-fold")) {
-            const cover = doc.createElement("div");
-            cover.id = "fit-fold";
-            cover.style.cssText = "position:fixed;left:0;right:0;bottom:0;pointer-events:none;background:" + PAPER;
-            doc.body.appendChild(cover);
-        }
+        doc.documentElement.style.paddingBottom = TEXT_H + "px";
         sheet.strip.listen(doc);
     }
-    function setPage(sheet, f, i) {
-        const doc = f.contentDocument, p = sheet.pages[i];
+    const frameOf = el => el.querySelector("iframe");
+    function setPage(sheet, el, i) {
+        const f = frameOf(el), doc = f.contentDocument, p = sheet.pages[i];
         if (!doc || !doc.body || !p) return;
+        f.style.height = (p[1] - p[0]) + "px";        // cut after the page's last line
         doc.defaultView.scrollTo(0, p[0]);
-        const cover = doc.getElementById("fit-fold");
-        if (cover) {
-            cover.style.top = (p[1] - p[0]) + "px";
-            cover.style.backgroundPosition = "0 " + -p[1] + "px";     // the sheet's paper, continued
-        }
-        f._page = i;
+        el._page = i;
     }
-    function sheetOf(card, holder, frame) {
+    function sheetOf(card, holder) {
         if (card._sheet) return card._sheet;
-        const twin = frame.cloneNode(false);
-        twin.removeAttribute("id");
-        twin.removeAttribute("loading");
+        const first = holder.querySelector(".sheet"), twin = first.cloneNode(true), tf = frameOf(twin);
+        tf.removeAttribute("id");
+        tf.removeAttribute("loading");
         twin.classList.remove("shown");
-        twin.setAttribute("aria-hidden", "true");
-        twin.tabIndex = -1;
-        const sheet = card._sheet = { frames: [frame, twin], shown: 0, at: 0, pages: [[0, 0]], H: 0 };
-        const ready = f => f.contentDocument && f.contentDocument.readyState === "complete" && f.contentDocument.body?.children.length;
+        tf.setAttribute("aria-hidden", "true");
+        tf.tabIndex = -1;
+        const sheet = card._sheet = { els: [first, twin], shown: 0, at: 0, pages: [[0, 0]] };
+        const ready = el => { const d = frameOf(el).contentDocument; return d && d.readyState === "complete" && d.body?.children.length; };
+        const mark = () => sheet.els.forEach((el, k) => {
+            const on = k === sheet.shown, f = frameOf(el);
+            el.classList.toggle("shown", on);
+            if (on) f.removeAttribute("aria-hidden"); else f.setAttribute("aria-hidden", "true");
+            f.tabIndex = on ? 0 : -1;
+        });
+        sheet.mark = mark;
         sheet.strip = window.siteUI.strip(holder, {
             count: () => sheet.pages.length,
             current: () => sheet.at,
             el: i => {
-                if (i === sheet.at) return sheet.frames[sheet.shown];
-                const spare = sheet.frames[1 - sheet.shown];
-                if (!ready(spare)) return sheet.frames[sheet.shown];       // not loaded yet: no slide, a jump
+                if (i === sheet.at) return sheet.els[sheet.shown];
+                const spare = sheet.els[1 - sheet.shown];
+                if (!ready(spare)) return sheet.els[sheet.shown];         // not loaded yet: no slide, a jump
                 setPage(sheet, spare, i);
                 return spare;
             },
             commit(i) {
-                const spare = sheet.frames[1 - sheet.shown];
+                const spare = sheet.els[1 - sheet.shown];
                 if (spare._page === i && ready(spare)) sheet.shown = 1 - sheet.shown;
-                else setPage(sheet, sheet.frames[sheet.shown], i);
+                else setPage(sheet, sheet.els[sheet.shown], i);
                 sheet.at = i;
-                sheet.frames.forEach((f, k) => {
-                    const on = k === sheet.shown;
-                    f.classList.toggle("shown", on);
-                    if (on) f.removeAttribute("aria-hidden"); else f.setAttribute("aria-hidden", "true");
-                    f.tabIndex = on ? 0 : -1;
-                });
+                mark();
                 const count = card.querySelector(".pager .count");
                 if (count) count.textContent = (i + 1) + " of " + sheet.pages.length;
             }
         });
-        twin.addEventListener("load", () => { dress(twin, sheet); setPage(sheet, twin, sheet.at); });
+        tf.addEventListener("load", () => { dress(tf, sheet); setPage(sheet, twin, sheet.at); });
         holder.appendChild(twin);
         return sheet;
     }
@@ -315,50 +316,52 @@
             if (frame && !frame._waits) { frame._waits = true; frame.addEventListener("load", () => pageFrame(card)); }
             return;
         }
-        // a frame on a hidden tab has no height (WebKit loads it there, ignoring loading="lazy"): paged when its
+        // a card on a hidden tab has no size (WebKit loads the frame there, ignoring loading="lazy"): paged when its
         // tab shows (fit() runs then)
-        if (frame.clientHeight < 40) return;
-        const sheet = sheetOf(card, holder, frame);
+        if (holder.clientHeight < 40) return;
+        // the sheet as large as the card allows, whole
+        holder.style.setProperty("--s", Math.min(holder.clientWidth / A4.w, holder.clientHeight / A4.h).toFixed(4));
+        const sheet = sheetOf(card, holder);
         sheet.strip.settle();
         card.querySelector(".pager")?.remove();
-        doc.documentElement.style.overflow = "hidden";
+        dress(frame, sheet);
         doc.documentElement.style.paddingBottom = "";        // measured without the room left after the end
-        const H = frame.clientHeight, full = doc.documentElement.scrollHeight;
-        sheet.H = H;
-        let pages = [[0, full]];
-        if (full > H + 1) {
-            // where a page may begin: the top of a line (from the text's own line boxes) or of an element, never
-            // inside a line
-            doc.defaultView.scrollTo(0, 0);
-            const range = doc.createRange(), all = [];
-            const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
-            while (walk.nextNode()) {
-                if (!walk.currentNode.textContent.trim()) continue;
-                range.selectNodeContents(walk.currentNode);
-                for (const r of range.getClientRects()) all.push(Math.floor(r.top));
-            }
-            doc.body.querySelectorAll("*").forEach(e => { if (e.id !== "fit-fold") all.push(Math.floor(e.getBoundingClientRect().top)); });
-            const tops = [...new Set(all)].sort((a, b) => a - b);
-            // a heading never ends a page: the page ends above it, so it opens the next one with its text
-            const heads = [...doc.body.querySelectorAll("h1, h2, h3, h4")].map(h => {
-                const r = h.getBoundingClientRect();
-                return [Math.floor(r.top), Math.ceil(r.bottom)];
-            });
-            pages = [];
-            for (let start = 0; start < full - 1;) {
-                const fits = tops.filter(t => t > start && t <= start + H);
-                let end = start + H >= full ? full : (fits.length ? fits[fits.length - 1] : start + H);
-                const orphan = heads.find(([top, bottom]) => top > start && top < end && end - bottom < 30);
-                if (orphan && end < full) end = orphan[0];
-                end = Math.max(end, start + 1);          // every page moves on
-                pages.push([start, end]);
-                start = end;
-            }
+        doc.defaultView.scrollTo(0, 0);
+        const full = doc.documentElement.scrollHeight;
+        // where a page may end: the top of a line (from the text's own line boxes) or of an element, never inside a
+        // line; a section marked page-break starts a sheet, as in print
+        const range = doc.createRange(), all = [];
+        const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+            if (!walk.currentNode.textContent.trim()) continue;
+            range.selectNodeContents(walk.currentNode);
+            for (const r of range.getClientRects()) all.push(Math.floor(r.top));
+        }
+        doc.body.querySelectorAll("*").forEach(e => all.push(Math.floor(e.getBoundingClientRect().top)));
+        const tops = [...new Set(all)].sort((a, b) => a - b);
+        const forced = [...doc.querySelectorAll(".page-break")].map(e => Math.floor(e.getBoundingClientRect().top));
+        // a heading never ends a page: the page ends above it, so it opens the next one with its text
+        const heads = [...doc.body.querySelectorAll("h1, h2, h3, h4")].map(h => {
+            const r = h.getBoundingClientRect();
+            return [Math.floor(r.top), Math.ceil(r.bottom)];
+        });
+        const pages = [];
+        for (let start = 0; start < full - 1;) {
+            const fits = tops.filter(t => t > start && t <= start + TEXT_H);
+            let end = start + TEXT_H >= full ? full : (fits.length ? fits[fits.length - 1] : start + TEXT_H);
+            const orphan = heads.find(([top, bottom]) => top > start && top < end && end - bottom < 30);
+            if (orphan && end < full) end = orphan[0];
+            const brk = forced.find(t => t > start && t < end);
+            if (brk !== undefined) end = brk;
+            end = Math.max(end, start + 1);              // every page moves on
+            pages.push([start, end]);
+            start = end;
         }
         sheet.pages = pages;
         sheet.at = 0;
-        sheet.frames.forEach(f => { dress(f, sheet); setPage(sheet, f, 0); });
-        sheet.strip.settle();
+        sheet.shown = 0;
+        sheet.els.forEach(el => { dress(frameOf(el), sheet); setPage(sheet, el, 0); });
+        sheet.mark();
         if (pages.length > 1) {
             // the page arrows, together in the middle of the resume's bar (print and the PDF at its ends)
             const id = "pages-" + (++pageCount);
@@ -370,13 +373,6 @@
             pager.querySelector('[data-slide="prev"]').addEventListener("click", () => sheet.strip.step(-1));
             pager.querySelector('[data-slide="next"]').addEventListener("click", () => sheet.strip.step(1));
         }
-        // page 1, in the original copy
-        sheet.shown = 0;
-        sheet.frames.forEach((f, k) => {
-            f.classList.toggle("shown", k === 0);
-            if (k === 0) f.removeAttribute("aria-hidden"); else f.setAttribute("aria-hidden", "true");
-            f.tabIndex = k === 0 ? 0 : -1;
-        });
     }
 
     // the skills card: a slide (two or three categories side by side) taller than the room becomes one slide per

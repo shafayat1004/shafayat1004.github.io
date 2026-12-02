@@ -221,26 +221,47 @@
 .carousel.pages {
   flex: 1;
 }
-/* the resume's frame is exactly the card's room (it was 85 % of the screen, taller than the card); fit.js pages it.
-   Two copies of it share one grid cell: the one shown, and the next page, ready to slide in beside it */
+/* the resume: one fixed A4 sheet (794 x 1123 px, 0.5 in margins), scaled by fit.js (--s) to fit the card whole and
+   centred in it; white paper. Its frame (the resume's own document) sits inside the margins at 698 px, scaled with
+   the sheet, as tall as the page's text. Two sheets share one grid cell: the one shown and the next page, ready to
+   slide in beside it */
 .frames {
   flex: 1;
   min-height: 0;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  --s: 0.5;
 }
-.frames > iframe,
-.frames > #cv-iframe {          /* site.css gives the frame 85 % of the screen: here it is the card's room */
+.sheet {
   grid-area: 1 / 1;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
+  position: relative;
+  width: calc(794px * var(--s));
+  height: calc(1123px * var(--s));
   visibility: hidden;
-  border: 1px solid var(--line);
-  background: #fbfaf6;
+  background: #fbfaf6 url("../images/paper-white.png") 0 0 / calc(256px * var(--s)) repeat;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(40, 35, 20, 0.22), 0 4px 14px rgba(40, 35, 20, 0.16);
 }
-.frames > iframe.shown {
+.sheet.shown {
   visibility: visible;
+}
+.sheet > iframe,
+.sheet > #cv-iframe {           /* site.css gives the frame 85 % of the screen and a border */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 698px;
+  height: 1027px;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transform-origin: 0 0;
+  transform: translate(calc(48px * var(--s)), calc(48px * var(--s))) scale(var(--s));
+}
+.glass-on .card .sheet > iframe {
+  border-radius: 0;
 }
 /* the resume's bar: print at the start, the PDF at the end, the page arrows together in the middle; all three
    as the same deep-green glass slabs (glass.js draws every .arrow), the two ends with a word beside their icon */

@@ -983,12 +983,15 @@
         <div><p class="eyebrow">View, print or save as PDF</p><h3>Resume</h3></div>
       </div>
       <div class="card-content">
+        <!-- an A4 sheet, scaled to the card (fit.js) -->
         <div class="frames">
-          <iframe loading="lazy" class="shown"
-            id="cv-iframe"
-            src="static/resume.html"
-            title="Mir Shafayat Ahmed Resume"
-          ></iframe>
+          <div class="sheet shown">
+            <iframe loading="lazy"
+              id="cv-iframe"
+              src="static/resume.html"
+              title="Mir Shafayat Ahmed Resume"
+            ></iframe>
+          </div>
         </div>
       </div>
       <!-- the resume's bar: print at one end, the PDF at the other, the page arrows (fit.js) together in the middle -->
