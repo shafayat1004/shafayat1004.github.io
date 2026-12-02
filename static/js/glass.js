@@ -12,7 +12,21 @@
     canvas.setAttribute("aria-hidden", "true");
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, premultipliedAlpha: false });
     if (!gl || !video) return;
-    document.body.prepend(canvas);
+    // touch screens (iOS Safari above all) scroll the page on their own fast path, ahead of any script: a canvas
+    // fixed to the screen then shows each card's glass where the card was a moment ago. There the canvas scrolls
+    // with the page instead (moved to the current scroll at every draw, a margin taller than the screen, inside a
+    // holder that clips it to the page), so the glass stays on its card; only the blurred beach can lag, unseen.
+    // The bar, fixed to the screen there, is CSS glass (glass.css .touch-glass)
+    const TOUCH = matchMedia("(hover: none)").matches;
+    if (TOUCH) {
+        const holder = document.createElement("div");
+        holder.className = "glass-holder";
+        holder.append(canvas);
+        document.body.prepend(holder);
+        document.documentElement.classList.add("touch-glass");
+    } else {
+        document.body.prepend(canvas);
+    }
     document.documentElement.classList.add("glass-on");
 
     // the page's scrollbar as a glass rod over the beach (glass.css hides the browser's own one); drag to scroll
@@ -393,10 +407,16 @@ void main() {
     document.documentElement.addEventListener("pointerleave", () => { mouse.want = 0; });
     addEventListener("blur", () => { mouse.want = 0; });
 
+    let margin = 0;                                        // touch: canvas rows above and below the screen
     function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 1.5);   // mostly blur: 1.5x is plenty, and cheaper
-        const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
-        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        dpr = Math.min(window.devicePixelRatio || 1, TOUCH ? 1.25 : 1.5);   // mostly blur: plenty, and cheaper
+        margin = TOUCH ? Math.round(innerHeight * 0.35) : 0;
+        const cssW = document.documentElement.clientWidth, cssH = innerHeight + 2 * margin;
+        const w = Math.round(cssW * dpr), h = Math.round(cssH * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w; canvas.height = h;
+            if (TOUCH) { canvas.style.width = cssW + "px"; canvas.style.height = cssH + "px"; }
+        }
     }
 
     function collect() {
@@ -405,16 +425,16 @@ void main() {
         // the cards when scrolled, always last, and its tabs on it
         const bar = document.querySelector(".bar");
         const els = [...document.querySelectorAll(".nameplate, .tab-pane.active .card, .tab-pane.active .card-head .arrow"),
-                     bar, ...bar.querySelectorAll(".tab")];
+                     ...(TOUCH ? [] : [bar, ...bar.querySelectorAll(".tab")])];
         const br = bar.getBoundingClientRect();
         let over = false;
         for (const el of els) {
             if (n >= MAX) break;
             const r = el.getBoundingClientRect();
-            if (r.width < 2 || r.bottom < -60 || r.top > innerHeight + 60) continue;
+            if (r.width < 2 || r.bottom < -margin - 60 || r.top > innerHeight + margin + 60) continue;
             if (!bar.contains(el) && r.top < br.bottom && r.bottom > br.top && r.left < br.right && r.right > br.left) over = true;
             const k = KINDS[kindOf(el)];
-            rects.set([r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr], n * 4);
+            rects.set([r.left * dpr, (r.top + margin) * dpr, r.width * dpr, r.height * dpr], n * 4);
             tints.set([...k.tint, k.density], n * 4);
             milks.set([...k.milkColor, k.milk], n * 4);
             // hover eases in and out so the glint and the lift move rather than jump
@@ -432,7 +452,7 @@ void main() {
                     ax = ax * (1 - mouse.on) + dx / d * tilt * mouse.on;
                     ay = ay * (1 - mouse.on) + dy / d * tilt * mouse.on;
                 }
-                const len = Math.hypot(ax, ay) || 1, k = 0.5 + 0.5 * Math.min(len, 1);
+                const len = Math.hypot(ax, ay) || 1, k = 0.7 + 0.5 * Math.min(len, 1);
                 const ex = (ax / len * k).toFixed(1), ey = (ay / len * k).toFixed(1);
                 if (el.dataset.ex !== ex || el.dataset.ey !== ey) {
                     el.dataset.ex = ex; el.dataset.ey = ey;
@@ -448,7 +468,7 @@ void main() {
         // out as they slide under it (a mask on main), so the bar shows only glass (not while a viewer is open)
         const main = document.getElementById("main");
         let mask = "";
-        if (over && !document.body.classList.contains("modal-open")) {
+        if (over && !TOUCH && !document.body.classList.contains("modal-open")) {
             const mr = main.getBoundingClientRect(), t = br.top - mr.top, b = br.bottom - mr.top;
             mask = `linear-gradient(to bottom, #000 ${t - 10}px, transparent ${t + 2}px, transparent ${b - 2}px, #000 ${b + 10}px)`;
         }
@@ -482,9 +502,10 @@ void main() {
             gl.uniform4fv(U.uMilk, milks);
             gl.uniform4fv(U.uMisc, misc);
             mouse.on += (mouse.want - mouse.on) * 0.12;
-            gl.uniform2f(U.uMouse, mouse.x * dpr, mouse.y * dpr);
+            gl.uniform2f(U.uMouse, mouse.x * dpr, (mouse.y + margin) * dpr);
             gl.uniform1f(U.uMouseOn, mouse.on);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
+            if (TOUCH) canvas.style.transform = `translateY(${scrollY - margin}px)`;   // with the frame just drawn
         }
         requestAnimationFrame(frame);
     }
