@@ -95,7 +95,7 @@ if (document.fonts) document.fonts.ready.then(fitEtchings);
     // with the page instead (moved to the current scroll at every draw, a margin taller than the screen, inside a
     // holder that clips it to the page), so the glass stays on its card; only the blurred beach can lag, unseen.
     // The bar, fixed to the screen there, is CSS glass (glass.css .touch-glass)
-    const TOUCH = matchMedia("(hover: none)").matches;
+    const TOUCH = window.device ? device.touch : matchMedia("(hover: none)").matches;
     if (TOUCH) {
         const holder = document.createElement("div");
         holder.className = "glass-holder";
@@ -571,8 +571,34 @@ void main() {
     const lvh = document.createElement("div");
     lvh.style.cssText = "position:fixed;top:0;height:100lvh;width:0;visibility:hidden;pointer-events:none";
     if (TOUCH) document.body.append(lvh);
+    // how many canvas pixels per CSS pixel: the glass is mostly blur, so less than the screen's own density is
+    // plenty. A fast device gets 1.5 (touch 1.25), a slow one 1; never more than 6 M pixels (a 4K or ultrawide
+    // screen), and a device that measures slow (below) drops to 0.75
+    let slowest = false;
+    function renderScale() {
+        const perf = window.device ? device.perf : "high";
+        let s = Math.min(window.devicePixelRatio || 1, perf === "low" ? (slowest ? 0.75 : 1) : (TOUCH ? 1.25 : 1.5));
+        const area = root.clientWidth * (innerHeight * (TOUCH ? 1.7 : 1));
+        if (area * s * s > 6e6) s = Math.sqrt(6e6 / area);
+        return s;
+    }
+    // frame times, measured while the beach moves: two seconds averaging over 24 ms (under ~42 frames a second)
+    // marks the device slow; slow and still over 30 ms drops the glass resolution once more
+    let tLast = 0, tSum = 0, tN = 0;
+    function measure(now) {
+        const dt = now - tLast;
+        tLast = now;
+        if (dt <= 0 || dt > 250) return;          // a hidden tab, a pause: not a frame time
+        tSum += dt; tN++;
+        if (tSum < 2000) return;
+        const avg = tSum / tN;
+        tSum = tN = 0;
+        if (!window.device) return;
+        if (device.perf === "high" && avg > 24) device.setPerf("low");
+        else if (device.perf === "low" && !slowest && avg > 30) slowest = true;
+    }
     function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, TOUCH ? 1.25 : 1.5);   // mostly blur: plenty, and cheaper
+        dpr = renderScale();
         viewW = root.clientWidth;
         viewH = TOUCH ? (lvh.offsetHeight || innerHeight) : innerHeight;
         margin = TOUCH ? Math.round(viewH * 0.35) : 0;
@@ -654,11 +680,13 @@ void main() {
     // shows, assuming the scroll keeps its last step (?lead=0 off, 2 = two frames ahead)
     // Measured on the phones: Firefox on Android shows the page a frame behind the drawing (1), Safari on iOS keeps
     // them together (0; every iOS browser is Safari underneath)
-    const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const IOS = window.device ? device.os === "ios"
+        : /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const LEAD = Number(new URLSearchParams(location.search).get("lead") ?? (IOS ? 0 : 1));
     let lead = 0, lastSY = null, sy = 0;
 
-    function frame() {
+    function frame(now) {
+        measure(now || performance.now());
         if (TOUCH) {
             sy = scrollY;
             lead = lastSY === null ? 0 : Math.max(-0.8 * margin, Math.min(0.8 * margin, (sy - lastSY) * LEAD));

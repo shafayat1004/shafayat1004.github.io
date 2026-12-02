@@ -147,7 +147,7 @@ function startBackgroundVideo() {
     if (!video) return;
     const saveData = navigator.connection && navigator.connection.saveData;
     if (reducedMotion || saveData) return;
-    const small = window.matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
+    const small = window.device ? device.form === "phone" : window.matchMedia("(max-width: 760px)").matches;
     video.src = small ? video.dataset.srcSmall : video.dataset.src;
     video.play().catch(() => {});
 }
