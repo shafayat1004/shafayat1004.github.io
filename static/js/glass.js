@@ -32,8 +32,8 @@ in vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 
     const fs = `#version 300 es
 precision highp float;
-uniform sampler2D uTex;
-uniform vec2 uTexSize, uRes;
+uniform sampler2D uTex;     // the beach, cover-fitted and Gaussian-blurred, in screen space (blur passes below)
+uniform vec2 uRes;
 uniform float uDpr;
 uniform int uCount;
 uniform vec4 uRect[${MAX}];   // x, y, w, h in device px from the top left
@@ -47,17 +47,16 @@ float sdRR(vec2 p, vec2 c, vec2 b, float r) {
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
-// the beach, cover-fitted to the window, blurred by blurDev device px (mip level + a golden-angle disk)
-vec3 beach(vec2 p, float blurDev) {
-    float scale = max(uRes.x / uTexSize.x, uRes.y / uTexSize.y);
-    vec2 uv = (p - uRes * 0.5) / (uTexSize * scale) + 0.5;
-    float rTex = blurDev / scale;
-    float lod = max(log2(max(rTex, 1.0)) - 1.0, 0.0);
+// the blurred beach at p; r > 0 frosts it further with a golden-angle disk (smooth: the source is already soft)
+vec3 beach(vec2 p, float r) {
+    vec2 px = 1.0 / uRes;
+    vec2 uv = vec2(p.x, uRes.y - p.y) * px;
+    if (r < 0.5) return texture(uTex, uv).rgb;
     vec3 c = vec3(0.0);
     for (int i = 0; i < 12; i++) {
         float a = float(i) * 2.39996;
-        float r = sqrt((float(i) + 0.5) / 12.0) * rTex;
-        c += textureLod(uTex, uv + vec2(cos(a), sin(a)) * r / uTexSize, lod).rgb;
+        float rr = sqrt((float(i) + 0.5) / 12.0) * r;
+        c += texture(uTex, uv + vec2(cos(a), sin(a)) * rr * px).rgb;
     }
     return c / 12.0;
 }
@@ -68,7 +67,7 @@ void main() {
     vec3 L = normalize(vec3(-0.45, -0.75, 0.55));       // the sun, top left (y grows downward)
 
     // the open beach: blurred like the live site, a thin sand veil, the slabs' soft shadows
-    vec3 col = mix(beach(p, 8.0 * D), vec3(0.91, 0.88, 0.81), 0.10);
+    vec3 col = mix(beach(p, 0.0), vec3(0.91, 0.88, 0.81), 0.10);
     float shade = 1.0;
     int hit = -1; float hd = 1e9;
     for (int i = 0; i < ${MAX}; i++) {
@@ -109,7 +108,7 @@ void main() {
         // refraction per channel: crown glass dispersion, exaggerated a touch so it reads on screen
         vec3 I = vec3(0.0, 0.0, -1.0);
         vec3 etas = vec3(1.0 / 1.49, 1.0 / 1.52, 1.0 / 1.56);
-        float frost = mix(7.0, 15.0, 1.0 - exp(-x / (1.6 * W))) * D;
+        float frost = mix(4.0, 12.0, 1.0 - exp(-x / (1.6 * W))) * D;
         vec3 seen;
         for (int k = 0; k < 3; k++) {
             vec3 r = refract(I, n, etas[k]);
@@ -142,6 +141,41 @@ void main() {
     o = vec4(col, 1.0);
 }`;
 
+    // pass 1: the video, cover-fitted to the window, into a quarter-size buffer (mip level = no aliasing)
+    const fsCover = `#version 300 es
+precision highp float;
+uniform sampler2D uTex;
+uniform vec2 uTexSize, uOut;
+out vec4 o;
+void main() {
+    vec2 q = vec2(gl_FragCoord.x, uOut.y - gl_FragCoord.y);
+    float scale = max(uOut.x / uTexSize.x, uOut.y / uTexSize.y);
+    vec2 uv = (q - uOut * 0.5) / (uTexSize * scale) + 0.5;
+    o = vec4(textureLod(uTex, uv, max(log2(1.0 / scale), 0.0)).rgb, 1.0);
+}`;
+    // passes 2 and 3: a true Gaussian, once across and once down (what CSS blur() does)
+    const fsBlur = `#version 300 es
+precision highp float;
+uniform sampler2D uSrc;
+uniform vec2 uDir;
+uniform float uSigma;
+out vec4 o;
+void main() {
+    vec2 size = vec2(textureSize(uSrc, 0));
+    vec2 uv = gl_FragCoord.xy / size;
+    int reach = int(ceil(3.0 * uSigma));
+    vec3 c = vec3(0.0); float ws = 0.0;
+    for (int i = -40; i <= 40; i++) {
+        if (i < -reach || i > reach) continue;
+        float x = float(i), w = exp(-x * x / (2.0 * uSigma * uSigma));
+        c += w * texture(uSrc, uv + uDir * x / size).rgb;
+        ws += w;
+    }
+    o = vec4(c / ws, 1.0);
+}`;
+    const BLUR_CSS_PX = 14;     // Gaussian sigma of the open beach (the live site's CSS is blur(8px))
+    const DOWN = 4;             // the blur buffers are a quarter of the canvas: plenty for a blur this wide
+
     function compile(type, src) {
         const s = gl.createShader(type);
         gl.shaderSource(s, src);
@@ -149,22 +183,27 @@ void main() {
         if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
         return s;
     }
-    const prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-    gl.useProgram(prog);
-    const U = {};
-    ["uTex", "uTexSize", "uRes", "uDpr", "uCount", "uRect", "uTint", "uMilk", "uMisc"]
-        .forEach(n => U[n] = gl.getUniformLocation(prog, n));
+    function program(fsrc, names) {
+        const p = gl.createProgram();
+        gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+        gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fsrc));
+        gl.bindAttribLocation(p, 0, "a");
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        const u = {};
+        names.forEach(n => u[n] = gl.getUniformLocation(p, n));
+        return { p, u };
+    }
+    const main = program(fs, ["uTex", "uRes", "uDpr", "uCount", "uRect", "uTint", "uMilk", "uMisc"]);
+    const cover = program(fsCover, ["uTex", "uTexSize", "uOut"]);
+    const blur = program(fsBlur, ["uSrc", "uDir", "uSigma"]);
+    const U = main.u;
 
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const aLoc = gl.getAttribLocation(prog, "a");
-    gl.enableVertexAttribArray(aLoc);
-    gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -172,7 +211,6 @@ void main() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.uniform1i(U.uTex, 0);
     let texW = 0, texH = 0;
     function upload(src, w, h) {
         gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -184,6 +222,48 @@ void main() {
     const poster = new Image();
     poster.onload = () => { if (!texW) upload(poster, poster.naturalWidth, poster.naturalHeight); };
     poster.src = video.getAttribute("poster");
+
+    // two quarter-size buffers to ping-pong the blur through; rebuilt when the window changes size
+    const fbos = [0, 1].map(() => ({ fb: gl.createFramebuffer(), tex: gl.createTexture(), w: 0, h: 0 }));
+    function sizeFbos() {
+        const w = Math.max(1, Math.ceil(canvas.width / DOWN)), h = Math.max(1, Math.ceil(canvas.height / DOWN));
+        for (const f of fbos) {
+            if (f.w === w && f.h === h) continue;
+            gl.bindTexture(gl.TEXTURE_2D, f.tex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, f.fb);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, f.tex, 0);
+            f.w = w; f.h = h;
+        }
+        return [w, h];
+    }
+    function blurBeach() {
+        const [w, h] = sizeFbos();
+        gl.viewport(0, 0, w, h);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.useProgram(cover.p);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[0].fb);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.uniform1i(cover.u.uTex, 0);
+        gl.uniform2f(cover.u.uTexSize, texW, texH);
+        gl.uniform2f(cover.u.uOut, w, h);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.useProgram(blur.p);
+        gl.uniform1i(blur.u.uSrc, 0);
+        gl.uniform1f(blur.u.uSigma, Math.min(BLUR_CSS_PX * dpr / DOWN, 13));
+        [[0, 1, [1, 0]], [1, 0, [0, 1]]].forEach(([src, dst, dir]) => {
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[dst].fb);
+            gl.bindTexture(gl.TEXTURE_2D, fbos[src].tex);
+            gl.uniform2f(blur.u.uDir, dir[0], dir[1]);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+        });
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        return fbos[0].tex;
+    }
 
     const rects = new Float32Array(MAX * 4), tints = new Float32Array(MAX * 4),
           milks = new Float32Array(MAX * 4), misc = new Float32Array(MAX * 4);
@@ -223,8 +303,11 @@ void main() {
         if (video.readyState >= 2 && !video.paused) upload(video, video.videoWidth, video.videoHeight);
         if (texW) {
             const n = collect();
+            const blurred = blurBeach();
             gl.viewport(0, 0, canvas.width, canvas.height);
-            gl.uniform2f(U.uTexSize, texW, texH);
+            gl.useProgram(main.p);
+            gl.bindTexture(gl.TEXTURE_2D, blurred);
+            gl.uniform1i(U.uTex, 0);
             gl.uniform2f(U.uRes, canvas.width, canvas.height);
             gl.uniform1f(U.uDpr, dpr);
             gl.uniform1i(U.uCount, n);
