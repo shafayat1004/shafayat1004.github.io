@@ -710,11 +710,12 @@ a.skill:hover {
 }
 
 /* ---------------------------------------------------------------- carousels inside cards (ui.js)
-   The slides share one grid cell, so a card never changes height. Changing slide, the old one fades out, then the
-   new one fades in (never one over the other); a hidden slide is out of reach of Tab and screen readers. */
+   The slides share one grid cell, so a card never changes height. Changing slide, the current one slides out and
+   the next one slides in beside it, together, like one strip (ui.js moves them; a finger drags them); a hidden
+   slide is out of reach of Tab and screen readers. */
 .carousel {
   position: relative;
-  touch-action: pan-y;      /* a sideways swipe steps the slides (ui.js), up and down still scroll the page */
+  touch-action: pan-y;      /* a sideways swipe pulls the slides (ui.js), up and down still scroll the page */
 }
 .carousel-inner {
   position: relative;
@@ -726,20 +727,18 @@ a.skill:hover {
   position: relative;
   grid-area: 1 / 1;
   visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease, visibility 0s 0.3s;
 }
 .carousel-item.active {
   z-index: 1;
   visibility: visible;
-  opacity: 1;
-  transition: opacity 0.3s ease 0.3s, visibility 0s 0.3s;
 }
-@media (prefers-reduced-motion: reduce) {
-  .carousel-item,
-  .carousel-item.active {
-    transition: none;
-  }
+/* on the strip: the two slides in motion are both shown; the box clips them to the card */
+.in-strip {
+  visibility: visible !important;
+  will-change: transform;
+}
+.strip-moving {
+  overflow: hidden;
 }
 /* a slide shorter than the tallest one sits in the middle of the space */
 .carousel-inner > .carousel-item {
@@ -795,7 +794,7 @@ a.skill:hover {
   margin: 0;
 }
 .skills-card .card-content {
-  touch-action: pan-y;      /* a sideways swipe is ours (main.js), up and down still scroll the page */
+  touch-action: pan-y;      /* a sideways swipe pulls the slides (main.js, ui.js), up and down still scroll the page */
 }
 /* videos: 16:9, the card's width */
 .card iframe {

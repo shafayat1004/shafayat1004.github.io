@@ -221,10 +221,90 @@
 .carousel.pages {
   flex: 1;
 }
-/* the resume's frame is exactly the card's room (it was 85 % of the screen, taller than the card); fit.js pages it */
-#cv-iframe {
+/* the resume's frame is exactly the card's room (it was 85 % of the screen, taller than the card); fit.js pages it.
+   Two copies of it share one grid cell: the one shown, and the next page, ready to slide in beside it */
+.frames {
   flex: 1;
   min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.frames > iframe,
+.frames > #cv-iframe {          /* site.css gives the frame 85 % of the screen: here it is the card's room */
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  visibility: hidden;
+  border: 1px solid var(--line);
+  background: #fbfaf6;
+}
+.frames > iframe.shown {
+  visibility: visible;
+}
+/* the resume's bar: print at the start, the PDF at the end, the page arrows together in the middle; all three
+   as the same deep-green glass slabs (glass.js draws every .arrow), the two ends with a word beside their icon */
+.card-foot.resume-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.resume-foot > #cv-print-btn {
+  grid-column: 1;
+  justify-self: start;
+}
+.resume-foot > #cv-download-btn {
+  grid-column: 3;
+  justify-self: end;
+}
+.resume-foot > .pager {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.arrow.labelled {
+  width: auto;
+  display: inline-flex;
+  gap: 8px;
+  padding: 0 16px 0 12px;
+  font: 600 0.9375rem/1 var(--sans);
+  white-space: nowrap;
+}
+.arrow.labelled svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.glass-on .arrow.labelled span {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+/* the head is an ordinary head now (its buttons moved to the bar): the picture sits in its top right corner */
+.card.resume .card-head {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+@media (max-width: 760px) {
+  .card.resume .card-head {
+    height: auto;
+    padding: 8px 14px;
+  }
+  .arrow.labelled {
+    padding: 0 12px 0 10px;
+  }
+  .arrow.labelled .long {
+    display: none;
+  }
+}
+/* a narrow phone: the three groups did not fit side by side with words; the ends keep their icon (printer,
+   download tray) and their names as aria-label */
+@media (max-width: 439px) {
+  .arrow.labelled {
+    width: var(--ctl);
+    padding: 0;
+    justify-content: center;
+  }
+  .arrow.labelled span {
+    display: none;
+  }
 }
 /* a phone card grows with its content, a frame has none: the resume card takes the whole room there */
 .card.resume {
@@ -586,43 +666,44 @@
   }
 }
 
-/* a phone on its side, inside each card: a thin head across the top (eyebrow and title on one line, the picture
-   at its right as tall as the head) and the page bar as a strip down the card's right edge (‹ count ›, stacked),
-   so the text keeps almost the card's full height */
+/* a phone on its side, inside each card: a thin head across the whole top, end to end (eyebrow and title on one
+   line, the picture at its right as tall as the head, in the same corner as on a card without pages) and under it
+   the page bar as a strip down the card's right edge (‹ count ›, stacked), so the text keeps almost the card's
+   full height */
 @media (max-height: 500px) and (orientation: landscape) {
-  .card:not(.resume) {
+  .card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto minmax(0, 1fr);
   }
-  .card:not(.resume) > .card-head {
-    grid-column: 1;
+  .card > .card-head {
+    grid-column: 1 / -1;
     grid-row: 1;
     min-height: 2.75rem;
     padding: 4px 14px;
   }
-  .card:not(.resume) > .card-head > div:not(.etching) {
+  .card > .card-head > div:not(.etching) {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: 12px;
   }
-  .card:not(.resume) > .card-head .eyebrow {
+  .card > .card-head .eyebrow {
     margin: 0;
   }
-  .card:not(.resume) > .card-content {
+  .card > .card-content {
     grid-column: 1;
     grid-row: 2;
   }
-  .card:not(.resume) > .card-foot {
+  .card > .card-foot {
     grid-column: 2;
-    grid-row: 1 / -1;
+    grid-row: 2;
     flex-direction: column;
     padding: 8px 6px;
     border-top: 0;
     border-left: 2px solid var(--e);
   }
-  .glass-on .card:not(.resume) > .card-foot {
+  .glass-on .card > .card-foot {
     border-top: 0;
     border-left: 1px solid rgba(30, 45, 35, 0.2);
     box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.6);
@@ -630,5 +711,26 @@
   .card-foot .count {
     min-width: 0;
     font-size: 0.75rem;
+  }
+}
+
+/* a phone on its side: the resume's bar is a strip down the right too (print at the top, the PDF at the bottom,
+   the page arrows between), its slabs with icons only (their names stay as aria-label) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .card-foot.resume-foot {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .resume-foot > .pager {
+    flex-direction: column;
+  }
+  .arrow.labelled {
+    width: var(--ctl);
+    padding: 0;
+    justify-content: center;
+  }
+  .arrow.labelled span {
+    display: none;
   }
 }

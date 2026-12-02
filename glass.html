@@ -981,17 +981,20 @@
       <div class="card-head">
         <span class="etching" aria-hidden="true" data-art="resume" data-ratio="1.74" data-cratio="1.182"></span>
         <div><p class="eyebrow">View, print or save as PDF</p><h3>Resume</h3></div>
-        <div class="resume-actions" role="group" aria-label="Resume actions">
-          <button class="card-link" type="button" id="cv-print-btn">Print</button>
-          <button class="card-link" type="button" id="cv-download-btn">Download PDF</button>
-        </div>
       </div>
       <div class="card-content">
-        <iframe loading="lazy"
-          id="cv-iframe"
-          src="static/resume.html"
-          title="Mir Shafayat Ahmed Resume"
-        ></iframe>
+        <div class="frames">
+          <iframe loading="lazy" class="shown"
+            id="cv-iframe"
+            src="static/resume.html"
+            title="Mir Shafayat Ahmed Resume"
+          ></iframe>
+        </div>
+      </div>
+      <!-- the resume's bar: print at one end, the PDF at the other, the page arrows (fit.js) together in the middle -->
+      <div class="card-foot resume-foot" role="group" aria-label="Resume actions">
+        <button class="arrow labelled" type="button" id="cv-print-btn" aria-label="Print the resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><path d="M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-5A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 14h10v7H7z"/></svg><span>Print</span></button>
+        <button class="arrow labelled" type="button" id="cv-download-btn" aria-label="Download the resume as a PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg><span><span class="long">Download </span>PDF</span></button>
       </div>
     </section>
   </div>
