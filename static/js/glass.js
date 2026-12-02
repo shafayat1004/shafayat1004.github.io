@@ -57,10 +57,10 @@
     // Tints = the colour the glass passes at its base thickness, density = how strongly it absorbs,
     // milk = how much frost scatters (keeps the ink readable), milkColor = the colour of that frost.
     const KINDS = {
-        sage:  { tint: [0.80, 0.90, 0.78], density: 1.0, milk: 0.50, milkColor: [0.93, 0.96, 0.90] },
-        sand:  { tint: [0.98, 0.86, 0.62], density: 1.0, milk: 0.50, milkColor: [0.99, 0.95, 0.85] },
-        sea:   { tint: [0.70, 0.88, 0.88], density: 1.0, milk: 0.50, milkColor: [0.90, 0.96, 0.95] },
-        paper: { tint: [0.93, 0.92, 0.87], density: 0.8, milk: 0.55, milkColor: [0.97, 0.96, 0.92] },
+        sage:  { tint: [0.80, 0.90, 0.78], density: 1.0, milk: 0.66, milkColor: [0.93, 0.96, 0.90] },
+        sand:  { tint: [0.98, 0.86, 0.62], density: 1.0, milk: 0.66, milkColor: [0.99, 0.95, 0.85] },
+        sea:   { tint: [0.70, 0.88, 0.88], density: 1.0, milk: 0.66, milkColor: [0.90, 0.96, 0.95] },
+        paper: { tint: [0.93, 0.92, 0.87], density: 0.8, milk: 0.68, milkColor: [0.97, 0.96, 0.92] },
         green: { tint: [0.30, 0.62, 0.50], density: 1.3, milk: 0.42, milkColor: [0.08, 0.30, 0.24] },
         tab:   { tint: [0.95, 0.93, 0.87], density: 0.6, milk: 0.62, milkColor: [0.98, 0.96, 0.91] },
         tabOn: { tint: [0.99, 0.88, 0.68], density: 0.8, milk: 0.62, milkColor: [0.99, 0.94, 0.84] },
@@ -165,7 +165,7 @@ vec3 glassAt(int i, vec2 p, float d) {
     vec4 T = uTint[i], M = uMilk[i];
     float path = thick / (2.2 * W) / max(n.z, 0.3);
     vec3 glass = seen * pow(T.rgb, vec3(T.a * path));
-    glass = mix(glass, M.rgb, M.a * (0.8 + 0.2 * h));
+    glass = mix(glass, M.rgb, M.a * (0.55 + 0.45 * h));   // denser frost inside (text), clearer bevel
     glass += 0.05 * (1.0 - clamp((p.y - R.y) / max(R.w, 1.0), 0.0, 1.0)) * (0.6 + 0.4 * M.a);
 
     // Fresnel reflection of a pale sky; glint and rim light on the bevel that faces the light

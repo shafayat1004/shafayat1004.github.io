@@ -49,13 +49,16 @@
   box-shadow: 0 1px 0 rgba(237, 199, 103, 0.28);
 }
 
-/* etched lettering that keeps its contrast: dark ink gets only a faint lit lip below (no shaded edge, which
-   thickened and softened it), light ink a dark lip below (adds contrast); small text stays crisp */
+/* contrast first: card text a shade darker than the house ink, no etching on body text (a lit lip softened the
+   small letters); titles keep a faint lit lip below, light ink on the green glass a dark lip (adds contrast) */
+.glass-on .card,
+.glass-on .nameplate {
+  --ink: #1d221b;
+  --ink-2: #353a2f;
+  --ink-3: #3b4035;
+}
 .glass-on .card h3,
-.glass-on .nameplate h1,
-.glass-on .nameplate .lede,
-.glass-on .card-content p,
-.glass-on .card-content li {
+.glass-on .nameplate h1 {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 .glass-on .card.contact-card h3,
