@@ -260,7 +260,8 @@
             const style = doc.createElement("style");
             style.id = "fit-style";
             style.textContent = "@media screen {\nhtml, body { background: transparent !important; }\n" +
-                // a phone browser may enlarge text on its own (Safari, Firefox's font inflation): never in a sheet
+                // a phone browser enlarges text on its own in a page wider than the screen (iPhone Safari's text
+                // autosizing made the sheet 3 pages on an iPhone, 2026-12-03; Firefox's font inflation): never here
                 "html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -moz-text-size-adjust: none; }\n" + printRules(doc) + "\n}\n" +
                 "@media print { html { overflow: visible !important; padding-bottom: 0 !important; } }";
             doc.head.appendChild(style);
