@@ -5,7 +5,7 @@
 // and samples the blurred beach there; the glass absorbs by thickness (Beer-Lambert), scatters a little (frost),
 // reflects the sky by Fresnel and catches a specular glint. Without WebGL2 the page keeps its normal look.
 (function () {
-    const MAX = 24;
+    const MAX = 40;
     const video = document.getElementById("myVideo");
     const canvas = document.createElement("canvas");
     canvas.id = "glass";
@@ -23,8 +23,9 @@
         sea:   { tint: [0.70, 0.88, 0.88], density: 1.0, milk: 0.50, milkColor: [0.90, 0.96, 0.95] },
         paper: { tint: [0.93, 0.92, 0.87], density: 0.8, milk: 0.55, milkColor: [0.97, 0.96, 0.92] },
         green: { tint: [0.30, 0.62, 0.50], density: 1.3, milk: 0.42, milkColor: [0.08, 0.30, 0.24] },
+        arrow: { tint: [0.34, 0.66, 0.54], density: 1.2, milk: 0.40, milkColor: [0.10, 0.34, 0.28] },
     };
-    const kindOf = el => el.classList.contains("contact-card") || el.classList.contains("bar") ? "green"
+    const kindOf = el => el.classList.contains("arrow") ? "arrow" : el.classList.contains("contact-card") || el.classList.contains("bar") ? "green"
         : ["sage", "sand", "sea"].find(k => el.classList.contains(k)) || "paper";
 
     const vs = `#version 300 es
@@ -33,6 +34,7 @@ in vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
     const fs = `#version 300 es
 precision highp float;
 uniform sampler2D uTex;     // the beach, cover-fitted and Gaussian-blurred, in screen space (blur passes below)
+uniform sampler2D uFrost;   // the same, blurred again: what the frosted glass shows
 uniform vec2 uRes;
 uniform float uDpr;
 uniform int uCount;
@@ -40,6 +42,8 @@ uniform vec4 uRect[${MAX}];   // x, y, w, h in device px from the top left
 uniform vec4 uTint[${MAX}];   // rgb, density
 uniform vec4 uMilk[${MAX}];   // rgb, amount
 uniform vec4 uMisc[${MAX}];   // radius, hover 0..1, -, -
+uniform vec2 uMouse;         // the pointer, device px from the top left
+uniform float uMouseOn;      // 0 = no pointer (touch, left the window), 1 = pointer in play
 out vec4 o;
 
 float sdRR(vec2 p, vec2 c, vec2 b, float r) {
@@ -47,97 +51,126 @@ float sdRR(vec2 p, vec2 c, vec2 b, float r) {
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
-// the blurred beach at p; r > 0 frosts it further with a golden-angle disk (smooth: the source is already soft)
-vec3 beach(vec2 p, float r) {
-    vec2 px = 1.0 / uRes;
-    vec2 uv = vec2(p.x, uRes.y - p.y) * px;
-    if (r < 0.5) return texture(uTex, uv).rgb;
-    vec3 c = vec3(0.0);
-    for (int i = 0; i < 12; i++) {
-        float a = float(i) * 2.39996;
-        float rr = sqrt((float(i) + 0.5) / 12.0) * r;
-        c += texture(uTex, uv + vec2(cos(a), sin(a)) * rr * px).rgb;
+// the blurred beach at p; f = 0..1 blends toward the frosted copy (both made by the blur passes below)
+vec3 beach(vec2 p, float f) {
+    vec2 uv = vec2(p.x, uRes.y - p.y) / uRes;
+    vec3 a = texture(uTex, uv).rgb;
+    return f <= 0.0 ? a : mix(a, texture(uFrost, uv).rgb, f);
+}
+
+// the light: the pointer, hovering above the glass (the sun from the top left when there is no pointer)
+vec3 lightDir(vec2 p) {
+    vec3 sun = normalize(vec3(-0.45, -0.75, 0.55));
+    vec3 cur = normalize(vec3(uMouse - p, 220.0 * uDpr));
+    return normalize(mix(sun, cur, uMouseOn));
+}
+// its light on the beach: a wide warm pool and a small bright core
+vec3 glow(vec2 q, float core) {
+    if (uMouseOn <= 0.0) return vec3(0.0);
+    vec2 d = q - uMouse;
+    float r2 = dot(d, d), D = uDpr;
+    return uMouseOn * vec3(1.0, 0.95, 0.82) *
+        (0.14 * exp(-r2 / (2.0 * pow(130.0 * D, 2.0))) + core * exp(-r2 / (2.0 * pow(16.0 * D, 2.0))));
+}
+
+float sdOf(int i, vec2 p) {
+    vec4 R = uRect[i];
+    return sdRR(p, R.xy + R.zw * 0.5, R.zw * 0.5, uMisc[i].x);
+}
+
+// one slab of glass seen at p (d = p's signed distance to its outline)
+vec3 glassAt(int i, vec2 p, float d) {
+    float D = uDpr;
+    vec4 R = uRect[i];
+    vec2 c = R.xy + R.zw * 0.5, b = R.zw * 0.5;
+    float rad = uMisc[i].x, hover = uMisc[i].y;
+
+    // bevel: the surface rises as h(x) = 1 - exp(-x / W), x px in from the edge, so its slope fades out
+    // smoothly instead of stopping at a set width; small slabs (the arrows) get a narrower, thinner bevel
+    // the bevel follows a rounder copy of the outline (corner radius at least 4 W): on the real one the
+    // slope direction flips along each corner's diagonal, which drew a crease the light picked out
+    float W = min(12.0 * D, min(b.x, b.y) * 0.4);
+    float rs = min(max(rad, 4.0 * W), min(b.x, b.y));
+    float x = max(-sdRR(p, c, b, rs), 0.0);
+    float H = 2.4 * W;
+    float fall = exp(-x / W);
+    float h = 1.0 - fall;
+    float slope = H / W * fall;
+    vec2 e = vec2(0.5, 0.0);
+    vec2 g = vec2(sdRR(p + e.xy, c, b, rs) - sdRR(p - e.xy, c, b, rs),
+                  sdRR(p + e.yx, c, b, rs) - sdRR(p - e.yx, c, b, rs));
+    float gl = length(g);                             // 0 on a card's centre lines: no slope there anyway
+    g = gl > 1e-4 ? g / gl : vec2(0.0);               // points outward
+    vec3 n = normalize(vec3(g * slope, 1.0));
+    float thick = 2.2 * W + H * h;
+
+    // refraction per channel: crown glass dispersion, exaggerated so it reads on screen; the pointer's
+    // light on the beach is bent the same way, so its glow slides around the edges as it moves
+    vec3 I = vec3(0.0, 0.0, -1.0);
+    vec3 etas = vec3(1.0 / 1.48, 1.0 / 1.52, 1.0 / 1.57);
+    float frost = 0.35 + 0.65 * (1.0 - exp(-x / (1.6 * W)));
+    vec3 seen;
+    for (int k = 0; k < 3; k++) {
+        vec3 r = refract(I, n, etas[k]);
+        vec2 off = r.xy / max(-r.z, 0.2) * thick * 3.2;
+        seen[k] = beach(p + off, frost)[k] + glow(p + off, 0.45)[k];
     }
-    return c / 12.0;
+
+    // absorption through the path length, then the frost's own scattered light
+    vec4 T = uTint[i], M = uMilk[i];
+    float path = thick / (2.2 * W) / max(n.z, 0.3);
+    vec3 glass = seen * pow(T.rgb, vec3(T.a * path));
+    glass = mix(glass, M.rgb, M.a * (0.8 + 0.2 * h));
+    glass += 0.05 * (1.0 - clamp((p.y - R.y) / max(R.w, 1.0), 0.0, 1.0)) * (0.6 + 0.4 * M.a);
+
+    // Fresnel reflection of a pale sky; glint and rim light on the bevel that faces the light
+    vec3 L = lightDir(p);
+    float F = 0.04 + 0.96 * pow(1.0 - n.z, 5.0);
+    glass = mix(glass, vec3(1.0, 0.99, 0.95), F * 0.8);
+    vec3 Hv = normalize(L + vec3(0.0, 0.0, 1.0));
+    float spec = pow(max(dot(n, Hv), 0.0), 14.0) * exp(-x / (2.0 * W));
+    glass += spec * (0.22 + 0.12 * hover + 0.30 * uMouseOn) * vec3(1.0, 0.97, 0.88);
+    float lit = dot(g, normalize(L.xy + 1e-5));
+    // every bevel that faces the light glows along its whole length, strongest at the very edge
+    glass += pow(max(lit, 0.0), 1.5) * fall * (0.10 + 0.22 * uMouseOn) * vec3(1.0, 0.97, 0.88);
+    float rim = exp(-max(-d, 0.0) / (1.2 * D));
+    glass += rim * max(lit, 0.0) * (0.35 + 0.3 * uMouseOn) * vec3(1.0, 0.98, 0.92);
+    glass *= 1.0 - rim * max(-lit, 0.0) * 0.3;
+    return glass;
+}
+
+// a slab's soft contact shadow, thrown away from the light
+float shadowOf(int i, vec2 p) {
+    float D = uDpr;
+    vec4 R = uRect[i];
+    vec2 c = R.xy + R.zw * 0.5;
+    float lift = 1.0 + uMisc[i].y;
+    vec2 away = mix(vec2(0.0, 1.0), normalize(c - uMouse + 1e-3), uMouseOn);
+    float ds = sdRR(p - away * 3.5 * D * lift, c, R.zw * 0.5, uMisc[i].x);
+    return 0.22 * (1.0 - smoothstep(-2.0 * D, 12.0 * D * lift, ds));
 }
 
 void main() {
     float D = uDpr;
     vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
-    vec3 L = normalize(vec3(-0.45, -0.75, 0.55));       // the sun, top left (y grows downward)
 
-    // the open beach: blurred like the live site, a thin sand veil, the slabs' soft shadows
-    vec3 col = mix(beach(p, 0.0), vec3(0.91, 0.88, 0.81), 0.10);
-    float shade = 1.0;
-    int hit = -1; float hd = 1e9;
+    // the open beach, a thin sand veil, the pointer's warm pool of light, the slabs' shadows
+    vec3 col = mix(beach(p, 0.0), vec3(0.91, 0.88, 0.81), 0.10) + glow(p, 0.0);
+    // slabs come in page order, so one that sits on another (an arrow on its card) comes later: top = last
+    int top = -1, under = -1;
+    float dTop = 1e9, dUnder = 1e9, shade = 1.0;
     for (int i = 0; i < ${MAX}; i++) {
         if (i >= uCount) break;
-        vec4 R = uRect[i];
-        vec2 c = R.xy + R.zw * 0.5, b = R.zw * 0.5;
-        float rad = uMisc[i].x, lift = 1.0 + uMisc[i].y;
-        // a contact shadow that hugs the slab: starts at its edge, a little deeper below it
-        float ds = sdRR(p - vec2(0.0, 3.0) * D * lift, c, b, rad);
-        shade *= 1.0 - 0.22 * (1.0 - smoothstep(-2.0 * D, 12.0 * D * lift, ds));
-        float d = sdRR(p, c, b, rad);
-        if (d < hd) { hd = d; hit = i; }
+        float d = sdOf(i, p);
+        if (d < 0.75 * D) { under = top; dUnder = dTop; top = i; dTop = d; }
+        else shade *= 1.0 - shadowOf(i, p);
     }
     col *= shade;
-
-    if (hit >= 0 && hd < 1.0 * D) {
-        vec4 R = uRect[hit];
-        vec2 c = R.xy + R.zw * 0.5, b = R.zw * 0.5;
-        float rad = uMisc[hit].x, hover = uMisc[hit].y;
-        float d = min(hd, 0.0);
-
-        // bevel: the surface rises as h(x) = 1 - exp(-x / W) with x px in from the edge, so its slope fades
-        // out smoothly instead of stopping at a set width (no visible line where the bevel ends)
-        float x = -d;
-        float W = 9.0 * D;
-        float H = 14.0 * D;
-        float fall = exp(-x / W);                         // 1 at the edge, 0 deep inside
-        float h = 1.0 - fall;
-        float slope = H / W * fall;
-        vec2 e = vec2(0.5, 0.0);
-        vec2 g = vec2(sdRR(p + e.xy, c, b, rad) - sdRR(p - e.xy, c, b, rad),
-                      sdRR(p + e.yx, c, b, rad) - sdRR(p - e.yx, c, b, rad));
-        float gl = length(g);                             // 0 on a card's centre lines: no slope there anyway
-        g = gl > 1e-4 ? g / gl : vec2(0.0);               // points outward
-        vec3 n = normalize(vec3(g * slope, 1.0));
-        float thick = 26.0 * D + H * h;
-
-        // refraction per channel: crown glass dispersion, exaggerated a touch so it reads on screen
-        vec3 I = vec3(0.0, 0.0, -1.0);
-        vec3 etas = vec3(1.0 / 1.49, 1.0 / 1.52, 1.0 / 1.56);
-        float frost = mix(4.0, 12.0, 1.0 - exp(-x / (1.6 * W))) * D;
-        vec3 seen;
-        for (int k = 0; k < 3; k++) {
-            vec3 r = refract(I, n, etas[k]);
-            vec2 off = r.xy / max(-r.z, 0.2) * thick * 1.5;
-            seen[k] = beach(p + off, frost)[k];
-        }
-
-        // absorption through the path length, then the frost's own scattered light
-        vec4 T = uTint[hit], M = uMilk[hit];
-        float path = thick / (26.0 * D) / max(n.z, 0.3);
-        vec3 glass = seen * pow(T.rgb, vec3(T.a * path));
-        glass = mix(glass, M.rgb, M.a * (0.8 + 0.2 * h));
-        // a faint sheen down the face, brighter at the top
-        glass += 0.05 * (1.0 - clamp((p.y - R.y) / max(R.w, 1.0), 0.0, 1.0)) * (0.6 + 0.4 * M.a);
-
-        // Fresnel reflection of a pale sky, specular glint from the sun, rim light on the lit edges
-        float F = 0.04 + 0.96 * pow(1.0 - n.z, 5.0);
-        glass = mix(glass, vec3(1.0, 0.99, 0.95), F * 0.85);
-        vec3 Hv = normalize(L + vec3(0.0, 0.0, 1.0));
-        float spec = pow(max(dot(n, Hv), 0.0), 24.0) * exp(-x / (2.0 * W));
-        glass += spec * (0.22 + 0.18 * hover) * vec3(1.0, 0.98, 0.92);
-        float lit = dot(g, -normalize(L.xy));
-        float rim = exp(-(-d) / (1.2 * D));
-        glass += rim * (lit > 0.0 ? 0.45 * lit : 0.0) * vec3(1.0);
-        glass *= 1.0 - rim * (lit < 0.0 ? 0.35 * -lit : 0.0);
-
-        float inside = 1.0 - smoothstep(-0.75 * D, 0.75 * D, hd);
-        col = mix(col, glass, inside);
+    if (under >= 0) {
+        vec3 gu = glassAt(under, p, dUnder) * (1.0 - shadowOf(top, p));
+        col = mix(col, gu, 1.0 - smoothstep(-0.75 * D, 0.75 * D, dUnder));
     }
+    if (top >= 0) col = mix(col, glassAt(top, p, dTop), 1.0 - smoothstep(-0.75 * D, 0.75 * D, dTop));
     o = vec4(col, 1.0);
 }`;
 
@@ -174,6 +207,7 @@ void main() {
     o = vec4(c / ws, 1.0);
 }`;
     const BLUR_CSS_PX = 14;     // Gaussian sigma of the open beach (the live site's CSS is blur(8px))
+    const FROST_CSS_PX = 9;     // the frost's extra sigma on top of that
     const DOWN = 4;             // the blur buffers are a quarter of the canvas: plenty for a blur this wide
 
     function compile(type, src) {
@@ -194,7 +228,7 @@ void main() {
         names.forEach(n => u[n] = gl.getUniformLocation(p, n));
         return { p, u };
     }
-    const main = program(fs, ["uTex", "uRes", "uDpr", "uCount", "uRect", "uTint", "uMilk", "uMisc"]);
+    const main = program(fs, ["uTex", "uRes", "uDpr", "uCount", "uRect", "uTint", "uMilk", "uMisc", "uMouse", "uMouseOn", "uFrost"]);
     const cover = program(fsCover, ["uTex", "uTexSize", "uOut"]);
     const blur = program(fsBlur, ["uSrc", "uDir", "uSigma"]);
     const U = main.u;
@@ -224,7 +258,7 @@ void main() {
     poster.src = video.getAttribute("poster");
 
     // two quarter-size buffers to ping-pong the blur through; rebuilt when the window changes size
-    const fbos = [0, 1].map(() => ({ fb: gl.createFramebuffer(), tex: gl.createTexture(), w: 0, h: 0 }));
+    const fbos = [0, 1, 2].map(() => ({ fb: gl.createFramebuffer(), tex: gl.createTexture(), w: 0, h: 0 }));
     function sizeFbos() {
         const w = Math.max(1, Math.ceil(canvas.width / DOWN)), h = Math.max(1, Math.ceil(canvas.height / DOWN));
         for (const f of fbos) {
@@ -254,15 +288,19 @@ void main() {
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.useProgram(blur.p);
         gl.uniform1i(blur.u.uSrc, 0);
-        gl.uniform1f(blur.u.uSigma, Math.min(BLUR_CSS_PX * dpr / DOWN, 13));
-        [[0, 1, [1, 0]], [1, 0, [0, 1]]].forEach(([src, dst, dir]) => {
+        const pass = (src, dst, dir, sigma) => {
+            gl.uniform1f(blur.u.uSigma, Math.min(sigma * dpr / DOWN, 13));
             gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[dst].fb);
             gl.bindTexture(gl.TEXTURE_2D, fbos[src].tex);
             gl.uniform2f(blur.u.uDir, dir[0], dir[1]);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
-        });
+        };
+        pass(0, 1, [1, 0], BLUR_CSS_PX);        // the open beach: 0 -> 1 across, 1 -> 0 down
+        pass(1, 0, [0, 1], BLUR_CSS_PX);
+        pass(0, 1, [1, 0], FROST_CSS_PX);       // the frost: blurred once more into 2
+        pass(1, 2, [0, 1], FROST_CSS_PX);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        return fbos[0].tex;
+        return [fbos[0].tex, fbos[2].tex];
     }
 
     const rects = new Float32Array(MAX * 4), tints = new Float32Array(MAX * 4),
@@ -270,15 +308,24 @@ void main() {
     const hover = new WeakMap();
     let dpr = 1;
 
+    // the pointer as the light: follows a mouse or pen, fades out on touch or when it leaves the window
+    const mouse = { x: innerWidth * 0.25, y: innerHeight * 0.1, on: 0, want: 0 };
+    addEventListener("pointermove", e => {
+        if (e.pointerType === "touch") { mouse.want = 0; return; }
+        mouse.x = e.clientX; mouse.y = e.clientY; mouse.want = 1;
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => { mouse.want = 0; });
+    addEventListener("blur", () => { mouse.want = 0; });
+
     function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);   // mostly blur: 1.5x is plenty, and cheaper
         const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
         if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     }
 
     function collect() {
         let n = 0;
-        const els = document.querySelectorAll(".nameplate, .bar, .tab-pane.active .card");
+        const els = document.querySelectorAll(".nameplate, .bar, .tab-pane.active .card, .tab-pane.active .card-head .arrow");
         for (const el of els) {
             if (n >= MAX) break;
             const r = el.getBoundingClientRect();
@@ -303,11 +350,15 @@ void main() {
         if (video.readyState >= 2 && !video.paused) upload(video, video.videoWidth, video.videoHeight);
         if (texW) {
             const n = collect();
-            const blurred = blurBeach();
+            const [blurred, frosted] = blurBeach();
             gl.viewport(0, 0, canvas.width, canvas.height);
             gl.useProgram(main.p);
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, frosted);
+            gl.activeTexture(gl.TEXTURE0);
             gl.bindTexture(gl.TEXTURE_2D, blurred);
             gl.uniform1i(U.uTex, 0);
+            gl.uniform1i(U.uFrost, 1);
             gl.uniform2f(U.uRes, canvas.width, canvas.height);
             gl.uniform1f(U.uDpr, dpr);
             gl.uniform1i(U.uCount, n);
@@ -315,6 +366,9 @@ void main() {
             gl.uniform4fv(U.uTint, tints);
             gl.uniform4fv(U.uMilk, milks);
             gl.uniform4fv(U.uMisc, misc);
+            mouse.on += (mouse.want - mouse.on) * 0.12;
+            gl.uniform2f(U.uMouse, mouse.x * dpr, mouse.y * dpr);
+            gl.uniform1f(U.uMouseOn, mouse.on);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         }
         requestAnimationFrame(frame);

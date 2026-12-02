@@ -73,3 +73,30 @@
 .glass-on .carousel-item img {
   border-radius: 10px;
 }
+
+/* the paper plane, redrawn as SVG and rendered at 1x and 2x so it stays sharp on retina screens;
+   glass.js treats the pointer as the light the glass catches */
+.glass-on body {
+  cursor: url("../images/cursor-plane.png") 2 2, default;
+  cursor: -webkit-image-set(url("../images/cursor-plane.png") 1x, url("../images/cursor-plane@2x.png") 2x) 2 2, default;
+  cursor: image-set(url("../images/cursor-plane.png") 1x, url("../images/cursor-plane@2x.png") 2x) 2 2, default;
+}
+
+/* carousel arrows: small deep-green glass slabs (drawn by glass.js), a cream chevron etched on top */
+.glass-on .arrow {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 14px;
+  color: #f5f0e2;
+}
+.glass-on .arrow:hover {
+  background: transparent;
+  color: #fff;
+}
+.glass-on .arrow svg {
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+.glass-on .arrow:focus-visible {
+  outline: 2px solid #edc767;
+  outline-offset: 2px;
+}
