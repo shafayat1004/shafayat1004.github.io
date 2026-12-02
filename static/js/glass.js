@@ -54,12 +54,12 @@ vec3 beach(vec2 p, float blurDev) {
     float rTex = blurDev / scale;
     float lod = max(log2(max(rTex, 1.0)) - 1.0, 0.0);
     vec3 c = vec3(0.0);
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 12; i++) {
         float a = float(i) * 2.39996;
-        float r = sqrt((float(i) + 0.5) / 8.0) * rTex;
+        float r = sqrt((float(i) + 0.5) / 12.0) * rTex;
         c += textureLod(uTex, uv + vec2(cos(a), sin(a)) * r / uTexSize, lod).rgb;
     }
-    return c / 8.0;
+    return c / 12.0;
 }
 
 void main() {
@@ -68,23 +68,21 @@ void main() {
     vec3 L = normalize(vec3(-0.45, -0.75, 0.55));       // the sun, top left (y grows downward)
 
     // the open beach: blurred like the live site, a thin sand veil, the slabs' soft shadows
-    vec3 col = mix(beach(p, 3.5 * D), vec3(0.91, 0.88, 0.81), 0.10);
-    float shade = 1.0, caustic = 0.0;
+    vec3 col = mix(beach(p, 8.0 * D), vec3(0.91, 0.88, 0.81), 0.10);
+    float shade = 1.0;
     int hit = -1; float hd = 1e9;
     for (int i = 0; i < ${MAX}; i++) {
         if (i >= uCount) break;
         vec4 R = uRect[i];
         vec2 c = R.xy + R.zw * 0.5, b = R.zw * 0.5;
         float rad = uMisc[i].x, lift = 1.0 + uMisc[i].y;
-        float ds = sdRR(p - vec2(4.0, 12.0) * D * lift, c, b, rad);
-        shade *= 1.0 - 0.32 * (1.0 - smoothstep(-10.0 * D, 30.0 * D * lift, ds));
-        // light focused by the bevel lands as a bright thin band just past the shadow's lit side
-        float dc = sdRR(p - vec2(-3.0, -5.0) * D, c, b, rad);
-        caustic += 0.06 * exp(-pow((dc - 3.0 * D) / (2.5 * D), 2.0)) * step(0.0, dc);
+        // a contact shadow that hugs the slab: starts at its edge, a little deeper below it
+        float ds = sdRR(p - vec2(0.0, 3.0) * D * lift, c, b, rad);
+        shade *= 1.0 - 0.22 * (1.0 - smoothstep(-2.0 * D, 12.0 * D * lift, ds));
         float d = sdRR(p, c, b, rad);
         if (d < hd) { hd = d; hit = i; }
     }
-    col = col * shade + caustic * vec3(1.0, 0.97, 0.88);
+    col *= shade;
 
     if (hit >= 0 && hd < 1.0 * D) {
         vec4 R = uRect[hit];
@@ -92,12 +90,14 @@ void main() {
         float rad = uMisc[hit].x, hover = uMisc[hit].y;
         float d = min(hd, 0.0);
 
-        // bevel: height h(t) = 1 - (1 - t)^4 over the outer B px, flat beyond
-        float B = min(18.0 * D, min(b.x, b.y) * 0.6);
-        float H = 18.0 * D;
-        float t = clamp(-d / B, 0.0, 1.0);
-        float h = 1.0 - pow(1.0 - t, 4.0);
-        float slope = H / B * 4.0 * pow(1.0 - t, 3.0);
+        // bevel: the surface rises as h(x) = 1 - exp(-x / W) with x px in from the edge, so its slope fades
+        // out smoothly instead of stopping at a set width (no visible line where the bevel ends)
+        float x = -d;
+        float W = 9.0 * D;
+        float H = 14.0 * D;
+        float fall = exp(-x / W);                         // 1 at the edge, 0 deep inside
+        float h = 1.0 - fall;
+        float slope = H / W * fall;
         vec2 e = vec2(0.5, 0.0);
         vec2 g = vec2(sdRR(p + e.xy, c, b, rad) - sdRR(p - e.xy, c, b, rad),
                       sdRR(p + e.yx, c, b, rad) - sdRR(p - e.yx, c, b, rad));
@@ -109,11 +109,11 @@ void main() {
         // refraction per channel: crown glass dispersion, exaggerated a touch so it reads on screen
         vec3 I = vec3(0.0, 0.0, -1.0);
         vec3 etas = vec3(1.0 / 1.49, 1.0 / 1.52, 1.0 / 1.56);
-        float frost = mix(2.5, 15.0, smoothstep(0.0, 1.0, t)) * D;
+        float frost = mix(7.0, 15.0, 1.0 - exp(-x / (1.6 * W))) * D;
         vec3 seen;
         for (int k = 0; k < 3; k++) {
             vec3 r = refract(I, n, etas[k]);
-            vec2 off = r.xy / max(-r.z, 0.2) * thick * 2.4;
+            vec2 off = r.xy / max(-r.z, 0.2) * thick * 1.5;
             seen[k] = beach(p + off, frost)[k];
         }
 
@@ -121,7 +121,7 @@ void main() {
         vec4 T = uTint[hit], M = uMilk[hit];
         float path = thick / (26.0 * D) / max(n.z, 0.3);
         vec3 glass = seen * pow(T.rgb, vec3(T.a * path));
-        glass = mix(glass, M.rgb, M.a);
+        glass = mix(glass, M.rgb, M.a * (0.8 + 0.2 * h));
         // a faint sheen down the face, brighter at the top
         glass += 0.05 * (1.0 - clamp((p.y - R.y) / max(R.w, 1.0), 0.0, 1.0)) * (0.6 + 0.4 * M.a);
 
@@ -129,8 +129,8 @@ void main() {
         float F = 0.04 + 0.96 * pow(1.0 - n.z, 5.0);
         glass = mix(glass, vec3(1.0, 0.99, 0.95), F * 0.85);
         vec3 Hv = normalize(L + vec3(0.0, 0.0, 1.0));
-        float spec = pow(max(dot(n, Hv), 0.0), 90.0) * (1.0 - t * 0.6);
-        glass += spec * (0.55 + 0.35 * hover) * vec3(1.0, 0.98, 0.92);
+        float spec = pow(max(dot(n, Hv), 0.0), 24.0) * exp(-x / (2.0 * W));
+        glass += spec * (0.22 + 0.18 * hover) * vec3(1.0, 0.98, 0.92);
         float lit = dot(g, -normalize(L.xy));
         float rim = exp(-(-d) / (1.2 * D));
         glass += rim * (lit > 0.0 ? 0.45 * lit : 0.0) * vec3(1.0);
