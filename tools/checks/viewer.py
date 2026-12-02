@@ -25,7 +25,6 @@ with sync_playwright() as p:
             tap(r["x"] + r["width"] * 0.5, r["y"] + r["height"] * 0.35); pg.wait_for_timeout(1500)
             o = pg.evaluate(OPEN)
             t.check(len(o) == 1 and o[0].startswith("resumeModal1:resume-page-1.webp:2479"), f"{tag}: a tap opens page 1 full screen ({o})")
-            pg.screenshot(path=f"viewer-{eng}-{w}.png")
             pg.locator("dialog[open] .gallery-next").click(); pg.wait_for_timeout(1200)
             o = pg.evaluate(OPEN)
             t.check(len(o) == 1 and "resume-page-2.webp" in o[0], f"{tag}: the viewer steps to page 2 ({o})")
