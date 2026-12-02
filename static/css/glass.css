@@ -113,112 +113,37 @@
   background: rgba(255, 255, 255, 0.34);
   border-color: rgba(255, 255, 255, 0.55);
 }
-/* each skill tile faintly tinted by its logo's colour (--tint from glass.js), so neighbours stand apart; the
-   dashed "familiar" chips get half as much */
-.glass-on .k3 .skill,
-.glass-on .k2 .skill {
-  background: color-mix(in srgb, var(--tint, #fff) 13%, rgba(255, 255, 255, 0.4));
-  border-color: color-mix(in srgb, var(--tint, #fff) 38%, rgba(255, 255, 255, 0.6));
+/* skill tiles tinted by how well I know them: Daily green, Solid blue, Familiar terracotta (each a hue apart from
+   the sand glass);
+   the groups without a level (payment systems, human languages) stay plain frosted glass. The legend's markers
+   carry the same tints, so the key explains them */
+.glass-on .skills[aria-label$=", daily"] .skill,
+.glass-on .legend .s3 { --lvl: #2f8a68; --lvl-a: 22%; }
+.glass-on .skills[aria-label$=", solid"] .skill,
+.glass-on .legend .s2 { --lvl: #2f6fb0; --lvl-a: 24%; }
+.glass-on .skills[aria-label$=", familiar"] .skill,
+.glass-on .legend .s1 { --lvl: #b5654d; --lvl-a: 16%; }
+.glass-on .skills[aria-label$=", daily"] .skill,
+.glass-on .skills[aria-label$=", solid"] .skill,
+.glass-on .skills[aria-label$=", familiar"] .skill {
+  background: color-mix(in srgb, var(--lvl) var(--lvl-a), rgba(255, 255, 255, 0.4));
+  border-color: color-mix(in srgb, var(--lvl) 45%, rgba(255, 255, 255, 0.5));
 }
-.glass-on .k1 .skill {
-  background: color-mix(in srgb, var(--tint, #fff) 7%, rgba(255, 255, 255, 0.16));
-  border-color: color-mix(in srgb, var(--tint, #888) 40%, rgba(43, 49, 41, 0.35));
+.glass-on .skills[aria-label$=", daily"] a.skill:hover,
+.glass-on .skills[aria-label$=", solid"] a.skill:hover,
+.glass-on .skills[aria-label$=", familiar"] a.skill:hover {
+  background: color-mix(in srgb, var(--lvl) calc(var(--lvl-a) + 10%), rgba(255, 255, 255, 0.55));
 }
-.glass-on a.skill:hover {
-  background: color-mix(in srgb, var(--tint, #fff) 22%, rgba(255, 255, 255, 0.55));
-}
-.glass-on .carousel-item > button {
-  background: rgba(220, 212, 191, 0.5);
-}
-.glass-on .card iframe,
-.glass-on .carousel-item img {
-  border-radius: 10px;
-}
-
-/* the paper plane, redrawn as SVG and rendered at 1x and 2x so it stays sharp on retina screens;
-   glass.js treats the pointer as the light the glass catches */
-.glass-on body {
-  cursor: url("../images/cursor-plane.png") 2 2, default;
-  cursor: -webkit-image-set(url("../images/cursor-plane.png") 1x, url("../images/cursor-plane@2x.png") 2x) 2 2, default;
-  cursor: image-set(url("../images/cursor-plane.png") 1x, url("../images/cursor-plane@2x.png") 2x) 2 2, default;
-}
-
-/* carousel arrows: small deep-green glass slabs (drawn by glass.js), a cream chevron etched on top */
-.glass-on .arrow {
-  background: transparent;
-  border-color: transparent;
-  border-radius: 14px;
-  color: #f5f0e2;
-}
-.glass-on .arrow:hover {
-  background: transparent;
-  color: #fff;
-}
-.glass-on .arrow svg {
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
-}
-.glass-on .arrow:focus-visible {
-  outline: 2px solid #edc767;
-  outline-offset: 2px;
-}
-
-/* scrollbars as glass rods with a half-dome cross-section (a bead of glass lying on the page): the highlight runs
-   down the middle, both rims darker where the curve bends the light, a glint on the top cap, a shade under the
-   bottom one; green-tinted, mostly clear; no channel, so the beach or the card's glass shows round it. Chrome, Edge and Safari take the ::-webkit-scrollbar
-   rules (only while no standard scrollbar-width/-color is set on the element, hence the reset); Firefox can
-   only colour its own bar, so it gets a pale thumb on a clear track. */
-.glass-on {
-  --rod-shape: linear-gradient(90deg,
-    rgba(10, 44, 36, 0.55) 0%, rgba(30, 90, 74, 0.26) 18%, rgba(214, 238, 228, 0.3) 36%,
-    rgba(246, 252, 248, 0.55) 50%, rgba(214, 238, 228, 0.3) 64%, rgba(30, 90, 74, 0.26) 82%, rgba(10, 44, 36, 0.55) 100%);
-  --rod-caps: radial-gradient(ellipse 42% 9px at 50% 6px, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)),
-    radial-gradient(ellipse 55% 9px at 50% calc(100% - 4px), rgba(10, 40, 32, 0.32), rgba(10, 40, 32, 0));
-  --rod: var(--rod-caps), var(--rod-shape);
-  --rod-hover: var(--rod-caps), linear-gradient(90deg,
-    rgba(10, 44, 36, 0.6) 0%, rgba(30, 90, 74, 0.3) 16%, rgba(214, 238, 228, 0.36) 34%,
-    rgba(250, 254, 252, 0.66) 50%, rgba(214, 238, 228, 0.36) 66%, rgba(30, 90, 74, 0.3) 84%, rgba(10, 44, 36, 0.6) 100%);
-}
-@supports selector(::-webkit-scrollbar) {
-  .glass-on .card-content {
-    scrollbar-width: auto;
-  }
-  .glass-on .card-content::-webkit-scrollbar {
-    width: 14px;
-    background: transparent;
-  }
-  .glass-on .card-content::-webkit-scrollbar-track,
-  .glass-on ::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-  /* green-tinted glass, darker at both edges so it reads on bright sand too, a soft highlight stripe */
-  .glass-on .card-content::-webkit-scrollbar-thumb {
-    min-height: 44px;
-    border: 3px solid transparent;
-    border-radius: 999px;
-    background: var(--rod);
-    background-clip: padding-box;
-  }
-  .glass-on .card-content::-webkit-scrollbar-thumb:hover {
-    border-width: 2px;
-    background: var(--rod-hover);
-    background-clip: padding-box;
-  }
-}
-@supports not selector(::-webkit-scrollbar) {
-  .glass-on .card-content {
-    scrollbar-color: rgba(30, 88, 72, 0.6) transparent;
-  }
-}
-
-/* the legend's markers: frosted inlays like the chips they stand for */
+/* the legend's markers: frosted inlays in their level's tint */
 .glass-on .legend .s3,
 .glass-on .legend .s2 {
-  background: rgba(255, 255, 255, 0.42);
-  border-color: rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 1px rgba(40, 30, 20, 0.12);
+  background: color-mix(in srgb, var(--lvl) var(--lvl-a), rgba(255, 255, 255, 0.45));
+  border-color: color-mix(in srgb, var(--lvl) 50%, rgba(255, 255, 255, 0.5));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(40, 30, 20, 0.12);
 }
 .glass-on .legend .s1 {
-  border-color: rgba(43, 49, 41, 0.4);
+  background: color-mix(in srgb, var(--lvl) var(--lvl-a), rgba(255, 255, 255, 0.2));
+  border-color: color-mix(in srgb, var(--lvl) 60%, rgba(43, 49, 41, 0.3));
 }
 
 /* the picture viewer: real browser glass (it lies over the page, out of the canvas's reach). The page frosts
