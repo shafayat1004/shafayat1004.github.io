@@ -287,31 +287,24 @@
   box-shadow: inset 0 -3px 0 rgba(181, 101, 77, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(10, 25, 20, 0.22);
 }
 
-/* touch: the beach is the CSS video itself, fixed to the screen at its tallest height (browser bars sliding never
-   move or resize it), blurred like the canvas's beach (--beach-blur from glass.js) under the same thin sand veil;
-   the scrolling canvas draws only the glass. The loop's twin takes over the screen when it plays */
+/* touch: the still beach is a 2D canvas fixed to the screen (glass.js .beach-2d, sized and placed there), not the
+   video: Firefox on Android paints the clear parts of a see-through WebGL canvas black over a visible video. The
+   videos stay invisible (they only feed frames); the sand veil is painted into the 2D beach */
+.beach-2d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -2;
+  pointer-events: none;
+}
 .glass-on.touch-glass #myVideo,
 .glass-on.touch-glass .video-twin {
   position: fixed;
   inset: 0 auto auto 0;
   width: 100%;
   height: 100lvh;
-  object-fit: cover;
-  z-index: -2;
-  filter: blur(var(--beach-blur, 14px));
-  transform: scale(1.06);
   opacity: 0;
-}
-.glass-on.touch-glass #myVideo.beach-on,
-.glass-on.touch-glass .video-twin.beach-on {
-  opacity: 1;
-}
-.glass-on.touch-glass #myVideo:not([src]) {
-  opacity: 1;                 /* the poster, before (or without) the video */
-}
-.glass-on.touch-glass body::before {
-  display: block;
-  position: fixed;
-  height: 100lvh;
-  background: rgba(232, 225, 207, 0.1);
+  filter: none !important;
 }

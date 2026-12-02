@@ -28,6 +28,11 @@
         document.body.prepend(canvas);
     }
     document.documentElement.classList.add("glass-on");
+    // ?debug=nocanvas,nofilter,novideo,poster switch single layers off, to find what misbehaves on one device
+    const DBG = new URLSearchParams(location.search).get("debug") || "";
+    if (DBG.includes("nocanvas")) canvas.style.visibility = "hidden";
+    if (DBG.includes("nofilter")) video.style.setProperty("filter", "none", "important");
+    if (DBG.includes("novideo")) video.style.setProperty("visibility", "hidden", "important");
 
     // the page's scrollbar as a glass rod over the beach (glass.css hides the browser's own one); drag to scroll
     if (matchMedia("(hover: hover)").matches) {
@@ -319,7 +324,7 @@ void main() {
     }
     // the poster first (it paints at once), the video frames once main.js has started it
     const poster = new Image();
-    poster.onload = () => { if (!texW) upload(poster, poster.naturalWidth, poster.naturalHeight); };
+    poster.onload = () => { if (!texW) { upload(poster, poster.naturalWidth, poster.naturalHeight); needCopy = true; } };
     poster.src = video.getAttribute("poster");
 
     // gapless loop: <video loop> jumps back to the start at the end and stalls a few frames there. A twin copy
@@ -332,15 +337,10 @@ void main() {
     let playing = video, waiting = null;
     video.classList.add("beach-on");
     video.loop = TOUCH;
-    // the canvas takes a frame only after the browser has shown a new one (never mid-seek or mid-reclaim), so a
-    // half-made frame cannot tint the glass
-    let fresh = true;
-    const watchFrames = v => {
-        if (!v.requestVideoFrameCallback) return;
-        const cb = () => { fresh = true; v.requestVideoFrameCallback(cb); };
-        v.requestVideoFrameCallback(cb);
-    };
-    watchFrames(video);
+    // the canvas takes a frame only when the video's time has moved on and it has data for it (never mid-seek), so
+    // a half-made frame cannot tint the glass. (Not requestVideoFrameCallback: Firefox sends none for a video
+    // nobody sees, and these videos are invisible)
+    let lastTime = -1, lastVideo = null;
     video.addEventListener("loadedmetadata", () => {
         if (TOUCH || waiting || !video.currentSrc) return;
         waiting = document.createElement("video");
@@ -348,7 +348,6 @@ void main() {
         waiting.className = "video-twin";
         waiting.setAttribute("aria-hidden", "true");
         document.body.append(waiting);
-        watchFrames(waiting);
         waiting.load();
     });
     window.glassVideo = () => playing;                 // for checks from the console: which copy is drawn
@@ -366,7 +365,6 @@ void main() {
         waiting = done;
         done.pause();
         done.currentTime = 0;
-        fresh = true;
     }
 
     // two quarter-size buffers to ping-pong the blur through; rebuilt when the window changes size
@@ -399,7 +397,7 @@ void main() {
         gl.uniform2f(cover.u.uOut, w, h);
         gl.uniform2f(cover.u.uView, viewW * dpr / DOWN, viewH * dpr / DOWN);
         gl.uniform1f(cover.u.uOff, margin * dpr / DOWN);
-        gl.uniform1f(cover.u.uZoom, TOUCH ? 1.06 : 1.0);
+        gl.uniform1f(cover.u.uZoom, ZOOM);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.useProgram(blur.p);
         gl.uniform1i(blur.u.uSrc, 0);
@@ -410,15 +408,12 @@ void main() {
             gl.uniform2f(blur.u.uDir, dir[0], dir[1]);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
-        const shown = Math.max(viewW, viewH * texW / texH) * (TOUCH ? 1.06 : 1);   // the picture's width, css px
+        const shown = Math.max(viewW, viewH * texW / texH) * ZOOM;   // the picture's width, css px
         pass(0, 1, [1, 0], BLUR_FRAC * shown);  // the open beach: 0 -> 1 across, 1 -> 0 down
         pass(1, 0, [0, 1], BLUR_FRAC * shown);
         pass(0, 1, [1, 0], FROST_FRAC * shown); // the frost: blurred once more into 2
         pass(1, 2, [0, 1], FROST_FRAC * shown);
-        if (TOUCH) {                            // the CSS video (the page's beach there) gets the same blur
-            const css = (BLUR_FRAC * shown / 1.06).toFixed(1) + "px";
-            if (css !== beachBlur) { root.style.setProperty("--beach-blur", css); beachBlur = css; }
-        }
+        beachSigma = BLUR_FRAC * shown;
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         return [fbos[0].tex, fbos[2].tex];
     }
@@ -438,7 +433,39 @@ void main() {
     addEventListener("blur", () => { mouse.want = 0; });
 
     let margin = 0;                                        // touch: canvas rows above and below the screen
-    let viewW = innerWidth, viewH = innerHeight, beachBlur = "";
+    let viewW = innerWidth, viewH = innerHeight, beachSigma = 0;
+    const ZOOM = 1.0;
+
+    // touch: the still beach behind everything is a 2D canvas fixed to the screen, holding the visible part of the
+    // blurred beach the GPU already makes for the glass (read back from the quarter-size buffer on each new frame,
+    // scaled up: soft anyway). Not the video itself: Firefox on Android paints whatever a see-through WebGL canvas
+    // leaves clear as black over a visible video, and draws a hardware-decoded video into a 2D canvas as nothing.
+    // One source for both, so the beach round the glass and inside it always match
+    let bg = null, bgx = null, bgData = null, needCopy = false;
+    if (TOUCH) {
+        bg = document.createElement("canvas");
+        bg.className = "beach-2d";
+        bg.setAttribute("aria-hidden", "true");
+        document.body.prepend(bg);
+        bgx = bg.getContext("2d", { alpha: false });
+    }
+    function copyBeach(fbo) {
+        const off = Math.round(margin * dpr / DOWN), vh = Math.min(Math.round(viewH * dpr / DOWN), fbo.h - off);
+        const w = fbo.w;
+        if (vh <= 0) return;
+        if (bg.width !== w || bg.height !== vh) {
+            bg.width = w; bg.height = vh;
+            bgData = { px: new Uint8Array(w * vh * 4), img: bgx.createImageData(w, vh) };
+        }
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo.fb);
+        gl.readPixels(0, fbo.h - off - vh, w, vh, gl.RGBA, gl.UNSIGNED_BYTE, bgData.px);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        const row = w * 4, out = bgData.img.data;               // GL rows run bottom up
+        for (let y = 0; y < vh; y++) out.set(bgData.px.subarray((vh - 1 - y) * row, (vh - y) * row), y * row);
+        bgx.putImageData(bgData.img, 0, 0);
+        bgx.fillStyle = "rgba(232, 225, 207, 0.1)";              // the thin sand veil
+        bgx.fillRect(0, 0, w, vh);
+    }
     const root = document.documentElement;
     // touch: the screen's tallest height (browser bars hidden), so their sliding never resizes the beach
     const lvh = document.createElement("div");
@@ -453,6 +480,7 @@ void main() {
         const w = Math.round(cssW * dpr), h = Math.round(cssH * dpr);
         if (canvas.width !== w || canvas.height !== h) {
             canvas.width = w; canvas.height = h;
+            needCopy = true;
             if (TOUCH) { canvas.style.width = cssW + "px"; canvas.style.height = cssH + "px"; }
         }
     }
@@ -520,13 +548,17 @@ void main() {
     function frame() {
         resize();
         loopIfDue();
-        if (fresh && playing.readyState >= 2 && !playing.paused && !playing.seeking) {
+        if (playing.readyState >= 3 && !playing.paused && !playing.seeking
+            && (playing !== lastVideo || playing.currentTime !== lastTime)) {
             upload(playing, playing.videoWidth, playing.videoHeight);
-            fresh = !playing.requestVideoFrameCallback;   // without the callback: every frame, as before
+            needCopy = true;
+            lastVideo = playing;
+            lastTime = playing.currentTime;
         }
         if (texW) {
             const n = collect();
             const [blurred, frosted] = blurBeach();
+            if (TOUCH && needCopy) { copyBeach(fbos[0]); needCopy = false; }
             gl.viewport(0, 0, canvas.width, canvas.height);
             gl.useProgram(main.p);
             gl.activeTexture(gl.TEXTURE1);
