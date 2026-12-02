@@ -421,6 +421,25 @@ void main() {
             const target = el.matches(":hover") || el.matches(":focus-within") ? 1 : 0;
             const hv = (hover.get(el) || 0) + (target - (hover.get(el) || 0)) * 0.15;
             hover.set(el, hv);
+            // the etched text's lit lip: away from the light (sun up-left, or the pointer 220 px above the page);
+            // shorter when the light is overhead. Written only when it moves, to spare style work
+            if (!el.classList.contains("arrow")) {
+                const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                let ax = 0.45, ay = 0.75;
+                if (mouse.on > 0.01) {
+                    const dx = cx - mouse.x, dy = cy - mouse.y, d = Math.hypot(dx, dy) || 1;
+                    const tilt = d / Math.hypot(d, 220);
+                    ax = ax * (1 - mouse.on) + dx / d * tilt * mouse.on;
+                    ay = ay * (1 - mouse.on) + dy / d * tilt * mouse.on;
+                }
+                const len = Math.hypot(ax, ay) || 1, k = 0.5 + 0.5 * Math.min(len, 1);
+                const ex = (ax / len * k).toFixed(1), ey = (ay / len * k).toFixed(1);
+                if (el.dataset.ex !== ex || el.dataset.ey !== ey) {
+                    el.dataset.ex = ex; el.dataset.ey = ey;
+                    el.style.setProperty("--ex", ex);
+                    el.style.setProperty("--ey", ey);
+                }
+            }
             const rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
             misc.set([rad * dpr, hv, 0, 0], n * 4);
             n++;

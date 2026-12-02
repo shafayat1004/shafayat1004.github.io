@@ -58,21 +58,35 @@
   box-shadow: 0 1px 0 rgba(237, 199, 103, 0.28);
 }
 
-/* contrast first: card text a shade darker than the house ink, no etching on body text (a lit lip softened the
-   small letters); titles keep a faint lit lip below, light ink on the green glass a dark lip (adds contrast) */
+/* text that belongs to the glass (Apple's "vibrancy" idea, without giving up contrast): the ink is a very dark
+   shade of its own glass (green-black on sage, umber on sand, deep teal on sea), a touch heavier than the house's
+   400 (thin strokes look weak on glass), and etched: a lit lip on the side away from the light. glass.js sets
+   --ex/--ey per slab from where the light is (pointer or sun), so the engraving catches the light as it moves.
+   Light ink on the green glass gets a dark lip toward the light instead. */
 .glass-on .card,
 .glass-on .nameplate {
-  --ink: #1d221b;
-  --ink-2: #353a2f;
-  --ink-3: #3b4035;
+  --ink: #1f2119;
+  --ink-2: #33362c;
+  --ink-3: #393c31;
+  --etch: rgba(255, 255, 255, 0.34);
+  text-shadow: calc(var(--ex, 0.4) * 1px) calc(var(--ey, 0.9) * 1px) 0 var(--etch);
 }
-.glass-on .card h3,
-.glass-on .nameplate h1 {
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+.glass-on .card.sage { --ink: #16271b; --ink-2: #2a3a2d; --ink-3: #304133; }
+.glass-on .card.sand { --ink: #2a1f12; --ink-2: #3d3020; --ink-3: #433524; }
+.glass-on .card.sea { --ink: #11262a; --ink-2: #26393b; --ink-3: #2c3f41; }
+.glass-on .nameplate { --ink: #241f15; --ink-2: #3a3324; --ink-3: #3f3828; }
+.glass-on .card-content,
+.glass-on .nameplate .lede {
+  font-weight: 450;
 }
-.glass-on .card.contact-card h3,
-.glass-on .card.contact-card a {
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+.glass-on .card.contact-card,
+.glass-on .bar {
+  text-shadow: calc(var(--ex, 0.4) * -1px) calc(var(--ey, 0.9) * -1px) 0 rgba(0, 0, 0, 0.45);
+}
+.glass-on .bar .tab {
+  --etch: rgba(255, 255, 255, 0.5);
+  color: #1f2119;
+  text-shadow: calc(var(--ex, 0.4) * 1px) calc(var(--ey, 0.9) * 1px) 0 var(--etch);
 }
 
 /* the tabs: light glass tiles on the green glass bar (drawn by glass.js); the active one is warmer glass
