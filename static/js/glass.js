@@ -12,18 +12,24 @@ document.addEventListener("carousel:change", e => {
 });
 
 // A card head's picture takes the room right of the title's words (measured: a title column is wider than its
-// text), and shrinks to fit it; a head whose title fills the row gets a small one or none
+// text) and left of anything else in the head, and shrinks to fit it; with too little room it lies faintly under
+// the title's end (glass.css .cramped)
 function fitEtchings() {
     document.querySelectorAll(".tab-pane.active .card-head .etching").forEach(art => {
-        const head = art.parentElement, range = document.createRange();
+        const head = art.parentElement, box = head.getBoundingClientRect(), range = document.createRange();
+        const words = head.querySelector(":scope > div:not(.etching)");
         // the words' own boxes: a range over the block would give the paragraphs' full width
-        let end = head.getBoundingClientRect().left;
-        const walk = document.createTreeWalker(head.querySelector("div"), NodeFilter.SHOW_TEXT);
+        let end = box.left;
+        const walk = document.createTreeWalker(words, NodeFilter.SHOW_TEXT);
         while (walk.nextNode()) {
             range.selectNodeContents(walk.currentNode);
             for (const r of range.getClientRects()) end = Math.max(end, r.right);
         }
-        const room = head.getBoundingClientRect().right - end - 24;
+        // anything else in the head (the Resume card's Print and Download buttons) ends the room on the right
+        const other = [...head.children].find(c => c !== art && c !== words);
+        const stop = other ? other.getBoundingClientRect().left - 12 : box.right - 8;
+        art.style.right = Math.round(box.right - stop) + "px";
+        const room = stop - end - 16;
         art.style.setProperty("--room", Math.max(0, Math.round(room)) + "px");
         art.classList.toggle("cramped", room < 72);
     });
