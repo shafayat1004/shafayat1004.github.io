@@ -271,8 +271,8 @@ void main() {
 }`;
     // the blur is a share of the picture's shown width, not screen pixels: an ultrawide stretches the 640 px video
     // five times and a phone shows a narrow slice of it, so a fixed pixel blur looked weak on one, heavy on the other
-    const BLUR_FRAC = 0.0094;   // Gaussian sigma of the open beach (15 css px on a 1440 x 900 screen)
-    const FROST_FRAC = 0.0056;  // the frost's extra sigma on top of that
+    const BLUR_FRAC = 0.0065;   // Gaussian sigma of the open beach (10 css px on a 1440 x 900 screen)
+    const FROST_FRAC = 0.0088;  // the frost's extra sigma on top of that (glass as frosted as before: 17 px total)
     const DOWN = 4;             // the blur buffers are a quarter of the canvas: plenty for a blur this wide
 
     function compile(type, src) {
