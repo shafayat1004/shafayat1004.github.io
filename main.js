@@ -121,7 +121,7 @@ function printResumeFromIframe() {
 
 function downloadResumePdf() {
     const link = document.createElement("a");
-    link.href = "static/resume.pdf";
+    link.href = "static/resume.pdf?v=a4";      // a new name: a browser holding the old Letter PDF fetches this one
     link.download = "Mir_Shafayat_Ahmed_Resume.pdf";
     document.body.appendChild(link);
     link.click();
