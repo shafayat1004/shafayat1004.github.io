@@ -262,12 +262,28 @@
             style.textContent = "@media screen {\nhtml, body { background: transparent !important; }\n" +
                 // a phone browser enlarges text on its own in a page wider than the screen (iPhone Safari's text
                 // autosizing made the sheet 3 pages on an iPhone, 2026-12-03; Firefox's font inflation): never here
-                "html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -moz-text-size-adjust: none; }\n" + printRules(doc) + "\n}\n" +
+                "html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -moz-text-size-adjust: none; }\n" +
+                // a tap or click opens the page full screen (below); iPhone Safari only reports a tap on plain
+                // text when it looks clickable
+                "html { cursor: zoom-in; -webkit-tap-highlight-color: transparent; } a { cursor: pointer; }\n" +
+                "@media (hover: none) { html { cursor: pointer; } }\n" + printRules(doc) + "\n}\n" +
                 "@media print { html { overflow: visible !important; padding-bottom: 0 !important; } }";
             doc.head.appendChild(style);
         }
         doc.documentElement.style.overflow = "hidden";
         doc.documentElement.style.touchAction = "pan-y";
+        // a tap on the sheet (not on a link, not after selecting text) opens the page it shows full screen, as the
+        // project pictures do (the viewers resumeModal1, 2 in glass.html); a sideways drag still turns the page
+        if (!doc._opens) {
+            doc._opens = true;
+            doc.addEventListener("click", e => {
+                if (e.target.closest && e.target.closest("a, button")) return;
+                const selection = doc.getSelection();
+                if (selection && !selection.isCollapsed) return;
+                const viewer = document.getElementById("resumeModal" + (sheet.at + 1));
+                if (viewer && window.siteUI) window.siteUI.openViewer(viewer, f);
+            });
+        }
         // room after the end, so the last page can start where it should (not where scrolling stops)
         doc.documentElement.style.paddingBottom = TEXT_H + "px";
         sheet.strip.listen(doc);
@@ -317,6 +333,14 @@
                 if (count) count.textContent = (i + 1) + " of " + sheet.pages.length;
             }
         });
+        // the sheet's margins and the paper under a short page's last line are the card's, not the frame's: a tap
+        // there opens the page too
+        holder.addEventListener("click", e => {
+            if (!e.target.closest(".sheet")) return;
+            const viewer = document.getElementById("resumeModal" + (sheet.at + 1));
+            if (viewer && window.siteUI) window.siteUI.openViewer(viewer, frameOf(sheet.els[sheet.shown]));
+        });
+        sheet.strip.listen(holder);
         tf.addEventListener("load", () => { dress(tf, sheet); setPage(sheet, twin, sheet.at); });
         holder.appendChild(twin);
         return sheet;

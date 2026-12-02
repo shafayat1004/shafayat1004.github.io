@@ -44,9 +44,9 @@
   <link rel="preload" as="image" href="static/images/ocean-poster.webp" type="image/webp">
   <link rel="preload" href="static/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="static/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/site.css?v=a4-4">
-  <link rel="stylesheet" href="static/css/glass.css?v=a4-4">
-  <script src="static/js/device.js?v=a4-4"></script>
+  <link rel="stylesheet" href="static/css/site.css?v=a4-6">
+  <link rel="stylesheet" href="static/css/glass.css?v=a4-6">
+  <script src="static/js/device.js?v=a4-6"></script>
 </head>
 
 <body>
@@ -984,11 +984,11 @@
       </div>
       <div class="card-content">
         <!-- an A4 sheet, scaled to the card (fit.js) -->
-        <div class="frames">
+        <div class="frames" data-gallery="resumeModal1 resumeModal2">
           <div class="sheet shown">
             <iframe loading="lazy"
               id="cv-iframe"
-              src="static/resume.html?v=a4-4"
+              src="static/resume.html?v=a4-6"
               title="Mir Shafayat Ahmed Resume"
             ></iframe>
           </div>
@@ -1000,18 +1000,46 @@
         <button class="arrow labelled" type="button" id="cv-download-btn" aria-label="Download the resume as a PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg><span><span class="long">Download </span>PDF</span></button>
       </div>
     </section>
+    <!-- the resume's pages full screen, as printed (tools/resume-render.sh renders them from resume.pdf); a tap on
+         the sheet opens the page it shows, the viewer steps between the pages (data-gallery) -->
+    <dialog class="modal fullscreen-image-modal" id="resumeModal1" tabindex="-1" aria-labelledby="resumeModal1Label">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="viewer-text"><h5 class="modal-title" id="resumeModal1Label">Resume: page 1</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
+                    <button type="button" class="btn-close" data-close aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <img src="static/images/resume-page-1.webp" width="2479" height="3508" loading="lazy" decoding="async" alt="Resume, page 1 of 2: summary, technical skills and professional experience">
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="modal fullscreen-image-modal" id="resumeModal2" tabindex="-1" aria-labelledby="resumeModal2Label">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="viewer-text"><h5 class="modal-title" id="resumeModal2Label">Resume: page 2</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
+                    <button type="button" class="btn-close" data-close aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <img src="static/images/resume-page-2.webp" width="2479" height="3508" loading="lazy" decoding="async" alt="Resume, page 2 of 2: personal projects, education, certifications, languages and interests">
+                </div>
+            </div>
+        </div>
+    </dialog>
   </div>
 
 </div>
 </main>
   </div>
 
-<script src="static/js/ui.js?v=a4-4"></script>
-<script src="main.js?v=a4-4"></script>
-<script src="static/js/zoomable-modal.js?v=a4-4"></script>
-<script src="static/js/image-gallery.js?v=a4-4"></script>
-<script src="static/js/fit.js?v=a4-4"></script>
-<script src="static/js/glass.js?v=a4-4"></script>
+<script src="static/js/ui.js?v=a4-6"></script>
+<script src="main.js?v=a4-6"></script>
+<script src="static/js/zoomable-modal.js?v=a4-6"></script>
+<script src="static/js/image-gallery.js?v=a4-6"></script>
+<script src="static/js/fit.js?v=a4-6"></script>
+<script src="static/js/glass.js?v=a4-6"></script>
 </body>
 
 </html>

@@ -246,6 +246,10 @@
 .sheet.shown {
   visibility: visible;
 }
+.sheet {
+  cursor: zoom-in;               /* a tap or click opens the page full screen (fit.js) */
+  -webkit-tap-highlight-color: transparent;
+}
 .sheet > iframe,
 .sheet > #cv-iframe {           /* site.css gives the frame 85 % of the screen and a border */
   position: absolute;

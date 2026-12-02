@@ -84,5 +84,13 @@
             if (list.length < 2) return;
             list.forEach(function(modal, i) { setup(modal, list, i); });
         });
+        // viewers opened from something other than a carousel of picture buttons (the resume's sheets): the
+        // container names them in order
+        document.querySelectorAll('[data-gallery]').forEach(function(el) {
+            const list = el.dataset.gallery.split(/\s+/).map(function(id) { return document.getElementById(id); })
+                .filter(function(m) { return m && m.classList.contains('fullscreen-image-modal'); });
+            if (list.length < 2) return;
+            list.forEach(function(modal, i) { setup(modal, list, i); });
+        });
     });
 })();
