@@ -1,61 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="306 0 414 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="306 0 414 200" data-compact="440 30 186 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <title>Dekchi pots over a fire</title>
   <desc>Paper-cut picture for the Dorbar Dekchi Tracker card head: three numbered aluminium dekchi pots, the middle one on a trivet over a fire with steam rising, a QR tag on it.</desc>
   <defs>
-    <!-- matte paper grain over the painted shapes only -->
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise"/>
-      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.27  0 0 0 0 0.20  0 0 0 0.30 0" result="tone"/>
-      <feComposite in="tone" in2="SourceGraphic" operator="in" result="speckle"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckle"/></feMerge>
-    </filter>
+    <!-- paper grain: a noise tile, laid over the drawing only (luminance mask of the drawing itself) -->
+    <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><image href="data:image/png;base64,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" width="32" height="32"/></pattern>
+    <mask id="paper" maskUnits="userSpaceOnUse" x="296" y="-10" width="434" height="220"><use href="#art"/></mask>
+    <!-- the cut's wall: the drawing's silhouette (alpha) in the card's house colour -->
+    <mask id="shape" maskUnits="userSpaceOnUse" x="296" y="-10" width="434" height="220" style="mask-type: alpha"><use href="#art"/></mask>
   </defs>
-  <g filter="url(#grain)">
+  <rect x="296" y="-10" width="434" height="220" fill="#14453a" fill-opacity="0.3" mask="url(#shape)" transform="translate(-2 -3)"/>
+  <g id="art">
+  <g>
     <!-- ground shadows -->
-    <ellipse cx="378" cy="152" rx="66" ry="7" fill="#dcd4bf"/>
-    <ellipse cx="680" cy="152" rx="56" ry="6" fill="#dcd4bf"/>
-    <path d="M462 196h148" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="378" cy="152" rx="66" ry="7" fill="#d8d0b9"/>
+    <ellipse cx="680" cy="152" rx="56" ry="6" fill="#d8d0b9"/>
+    <path d="M462 196h148" stroke="#a2a183" stroke-width="3"/>
     <!-- steam -->
-    <g stroke="#a9a88c" stroke-width="2.6">
+    <g stroke="#a2a183" stroke-width="2.6">
       <path d="M518 56c-8-10 6-16-2-28s4-18 0-28"/>
       <path d="M540 54c-6-9 6-14 0-24s4-14 2-22"/>
       <path d="M378 64c-6-8 4-12-1-21s3-12 1-18"/>
     </g>
     <!-- back pot -->
-    <g stroke="#798b77" stroke-width="3.2">
-      <path d="M330 92c-6 4-10 14-10 26 0 22 26 32 58 32s58-10 58-32c0-12-4-22-10-26z" fill="#d5e2df"/>
-      <path d="M330 92c0-10 22-16 48-16s48 6 48 16-22 12-48 12-48-5-48-12z" fill="#e7eee9"/>
-      <path d="M370 78c0-5 4-8 8-8s8 3 8 8" fill="#e7eee9"/>
+    <g stroke="#6e826c" stroke-width="3.2">
+      <path d="M330 92c-6 4-10 14-10 26 0 22 26 32 58 32s58-10 58-32c0-12-4-22-10-26z" fill="#d1dfdb"/>
+      <path d="M330 92c0-10 22-16 48-16s48 6 48 16-22 12-48 12-48-5-48-12z" fill="#e4ebe6"/>
+      <path d="M370 78c0-5 4-8 8-8s8 3 8 8" fill="#e4ebe6"/>
       <path d="M410 108c8 6 12 14 12 24M398 113c5 6 8 12 8 20" stroke-width="2.2"/>
     </g>
     <!-- fire -->
-    <g stroke="#a65b48" stroke-width="2.6">
-      <path d="M498 194c-6-7-3-15 3-19-1 5 2 8 6 8 0-8 4-13 10-17-2 8 4 12 6 16 3-3 3-7 1-11 8 5 10 15 4 23z" fill="#e8d1c1"/>
-      <path d="M540 194c-5-7-1-13 4-16 0 4 2 6 5 6 1-7 5-11 9-14-2 6 3 10 5 13 2-2 2-5 2-9 6 4 8 13 3 20z" fill="#e8d1c1"/>
-      <path d="M510 194c-2-4 0-8 3-10 0 3 2 4 4 4 1-3 3-5 5-6 0 4 2 6 2 12z" fill="#b5654d" stroke="none"/>
+    <g stroke="#9e4e3a" stroke-width="2.6">
+      <path d="M498 194c-6-7-3-15 3-19-1 5 2 8 6 8 0-8 4-13 10-17-2 8 4 12 6 16 3-3 3-7 1-11 8 5 10 15 4 23z" fill="#e5ccbb"/>
+      <path d="M540 194c-5-7-1-13 4-16 0 4 2 6 5 6 1-7 5-11 9-14-2 6 3 10 5 13 2-2 2-5 2-9 6 4 8 13 3 20z" fill="#e5ccbb"/>
+      <path d="M510 194c-2-4 0-8 3-10 0 3 2 4 4 4 1-3 3-5 5-6 0 4 2 6 2 12z" fill="#ae593f" stroke="none"/>
     </g>
     <!-- trivet -->
-    <path d="M478 162l-8 34M586 162l8 34" stroke="#798b77" stroke-width="3.2"/>
+    <path d="M478 162l-8 34M586 162l8 34" stroke="#6e826c" stroke-width="3.2"/>
     <!-- front pot, lifted onto the trivet -->
-    <g transform="translate(0 -16)" stroke="#798b77" stroke-width="3.6">
+    <g transform="translate(0 -16)" stroke="#6e826c" stroke-width="3.6">
       <path d="M456 132h-12M608 132h12"/>
-      <path d="M470 104c-8 5-14 18-14 34 0 28 34 42 76 42s76-14 76-42c0-16-6-29-14-34z" fill="#d5e2df"/>
-      <path d="M470 104c0-12 28-20 62-20s62 8 62 20-28 15-62 15-62-6-62-15z" fill="#e7eee9"/>
-      <path d="M520 86c0-6 5-10 12-10s12 4 12 10" fill="#e7eee9"/>
+      <path d="M470 104c-8 5-14 18-14 34 0 28 34 42 76 42s76-14 76-42c0-16-6-29-14-34z" fill="#d1dfdb"/>
+      <path d="M470 104c0-12 28-20 62-20s62 8 62 20-28 15-62 15-62-6-62-15z" fill="#e4ebe6"/>
+      <path d="M520 86c0-6 5-10 12-10s12 4 12 10" fill="#e4ebe6"/>
       <g stroke-width="2.2">
         <path d="M582 124c10 8 15 20 15 34M570 129c8 8 12 18 12 30M558 133c6 7 9 15 9 25"/>
         <path d="M486 160c12 7 28 11 46 11"/>
       </g>
       <!-- painted number and the QR tag -->
-      <path d="M502 140v16M512 142c2-3 10-3 11 2s-11 9-11 12h12" stroke="#a65b48" stroke-width="2.6"/>
-      <rect x="532" y="138" width="22" height="22" rx="2" fill="#faf6ea" stroke-width="2.2"/>
-      <path d="M536 142h5v5h-5zM545 142h5v5h-5zM536 151h5v5h-5z" fill="#798b77" stroke="none"/>
+      <path d="M502 140v16M512 142c2-3 10-3 11 2s-11 9-11 12h12" stroke="#9e4e3a" stroke-width="2.6"/>
+      <rect x="532" y="138" width="22" height="22" rx="2" fill="#f8f4e7" stroke-width="2.2"/>
+      <path d="M536 142h5v5h-5zM545 142h5v5h-5zM536 151h5v5h-5z" fill="#6e826c" stroke="none"/>
     </g>
     <!-- third pot, cut by the edge -->
-    <g stroke="#798b77" stroke-width="3.2">
-      <path d="M640 96c-6 4-9 13-9 24 0 20 22 30 49 30s49-10 49-30c0-11-3-20-9-24z" fill="#d5e2df"/>
-      <path d="M640 96c0-9 18-14 40-14s40 5 40 14-18 11-40 11-40-5-40-11z" fill="#e7eee9"/>
+    <g stroke="#6e826c" stroke-width="3.2">
+      <path d="M640 96c-6 4-9 13-9 24 0 20 22 30 49 30s49-10 49-30c0-11-3-20-9-24z" fill="#d1dfdb"/>
+      <path d="M640 96c0-9 18-14 40-14s40 5 40 14-18 11-40 11-40-5-40-11z" fill="#e4ebe6"/>
       <path d="M648 128c4 8 12 13 22 15" stroke-width="2.2"/>
     </g>
   </g>
+  </g>
+  <rect x="296" y="-10" width="434" height="220" fill="url(#grain)" mask="url(#paper)"/>
 </svg>

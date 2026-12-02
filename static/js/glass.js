@@ -11,27 +11,69 @@ document.addEventListener("carousel:change", e => {
     if (count) count.textContent = (e.detail.index + 1) + " of " + e.detail.count;
 });
 
-// A card head's picture takes the room right of the title's words (measured: a title column is wider than its
-// text) and left of anything else in the head, and shrinks to fit it; with too little room it lies faintly under
-// the title's end (glass.css .cramped)
+// A card head's picture never lies under the title. Per head: the full picture if it fits right of the title's
+// words (measured from the text itself: a title column is wider than its words) and left of anything else in the
+// head (the Resume card's buttons); else the compact one (the drawing's one key object, <name>-compact.svg); else
+// the title wraps a line earlier to make room for the compact one (a head that grows takes its row with it, so the
+// rules under the titles still line up); else the compact one shrinks to the room there is.
+function wordsEnd(words, left) {
+    const range = document.createRange();
+    let end = left;
+    const walk = document.createTreeWalker(words, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+        range.selectNodeContents(walk.currentNode);
+        for (const r of range.getClientRects()) end = Math.max(end, r.right);
+    }
+    return end;
+}
 function fitEtchings() {
+    const heads = [...document.querySelectorAll(".tab-pane.active .card-head")];
+    heads.forEach(head => { head.style.minHeight = ""; });
+    placeEtchings();
+    // heads side by side stay one height (their rules line up): a row takes its tallest head
+    const rows = new Map();
+    heads.forEach(head => {
+        const top = Math.round(head.getBoundingClientRect().top);
+        rows.set(top, (rows.get(top) || []).concat(head));
+    });
+    let grew = false;
+    rows.forEach(row => {
+        const tallest = Math.max(...row.map(h => h.offsetHeight));
+        row.forEach(h => { if (h.offsetHeight < tallest) { h.style.minHeight = tallest + "px"; grew = true; } });
+    });
+    if (grew) placeEtchings();
+}
+function placeEtchings() {
     document.querySelectorAll(".tab-pane.active .card-head .etching").forEach(art => {
-        const head = art.parentElement, box = head.getBoundingClientRect(), range = document.createRange();
-        const words = head.querySelector(":scope > div:not(.etching)");
-        // the words' own boxes: a range over the block would give the paragraphs' full width
-        let end = box.left;
-        const walk = document.createTreeWalker(words, NodeFilter.SHOW_TEXT);
-        while (walk.nextNode()) {
-            range.selectNodeContents(walk.currentNode);
-            for (const r of range.getClientRects()) end = Math.max(end, r.right);
-        }
-        // anything else in the head (the Resume card's Print and Download buttons) ends the room on the right
+        const head = art.parentElement, words = head.querySelector(":scope > div:not(.etching)");
+        if (!words || !head.offsetWidth) return;
+        words.style.maxWidth = "";
+        const box = head.getBoundingClientRect(), tall = head.offsetHeight;
         const other = [...head.children].find(c => c !== art && c !== words);
-        const stop = other ? other.getBoundingClientRect().left - 12 : box.right - 8;
+        const stop = other ? other.getBoundingClientRect().left - 12 : box.right - 10;
+        const H = Math.min(tall - 10, 110);
+        const full = Number(art.dataset.ratio), compact = Number(art.dataset.cratio) || full;
+        const name = art.dataset.art;
+        let room = stop - wordsEnd(words, box.left) - 16, ratio = full, file = name, h = H;
+        if (room < full * H) {
+            ratio = compact;
+            file = art.dataset.cratio ? name + "-compact" : name;
+            if (room < compact * H) {
+                // make room: the title wraps a line earlier (the head may grow; its row grows with it, below)
+                const want = compact * H * 0.85;
+                words.style.maxWidth = Math.max(0, stop - box.left - 20 - want - 16) + "px";
+                room = stop - wordsEnd(words, box.left) - 16;
+                if (room < compact * H * 0.6) { words.style.maxWidth = ""; room = stop - wordsEnd(words, box.left) - 16; }
+                h = Math.min(H, room / compact);
+            }
+        }
+        art.hidden = h < 34;
+        // absolute: a relative url set from script resolves against the page here, not against glass.css
+        art.style.setProperty("--art", 'url("' + new URL("static/images/etch/" + file + ".svg", document.baseURI).href + '")');
         art.style.right = Math.round(box.right - stop) + "px";
-        const room = stop - end - 16;
-        art.style.setProperty("--room", Math.max(0, Math.round(room)) + "px");
-        art.classList.toggle("cramped", room < 72);
+        art.style.width = Math.round(ratio * h) + "px";
+        art.style.height = Math.round(h) + "px";
+        art.style.top = Math.round((head.clientHeight - Math.round(h)) / 2) + "px";   // whole pixels: no blur
     });
 }
 fitEtchings();

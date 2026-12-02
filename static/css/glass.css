@@ -82,14 +82,13 @@
   font-weight: 500;
 }
 
-/* each card head carries a small picture of what the card is about (static/images/etch/, 720 x 200, drawn on its
-   right side; --art urls are relative to this file): matte, grainy paper in the house's soft illustration colours,
-   set into the glass. Matte paper against the glossy, refracting slab. A copy of its silhouette in the card's own
-   house colour (green on sage and sea, ochre on sand, terracotta on paper; dark on the green contact glass), moved
-   toward the light, is the wall of the cut it sits in, so it follows the light like the etched text. It sits right
-   of the title's words, as tall as the head when there is room, smaller when not (glass.js measures --room;
-   each drawing's viewBox is cropped to what is drawn, --ratio is its shape), so it never lies under the title. A
-   head whose title leaves under 72 px gets it as a faint watermark under the title's end. */
+/* each card head carries a small picture of what the card is about (static/images/etch/<name>.svg, and
+   <name>-compact.svg with only its key object for narrow heads): matte, grainy paper in the house's soft
+   illustration colours, set into the glass. Matte paper against the glossy, refracting slab. Under it, the wall of
+   the cut it sits in: its silhouette in the card's own house colour (green on sage and sea, ochre on sand,
+   terracotta on paper; dark on the green contact glass), toward the light. glass.js picks full or compact and sizes
+   and places it (--art, right, width, height) so it never lies under the title. The drawings on sea and sage glass carry darker colours (their outlines nearly matched
+   that glass), so every card shows its picture at one strength, outlines about 2.4:1. */
 .etching {
   display: none;
 }
@@ -101,41 +100,16 @@
   z-index: 1;
 }
 .glass-on .etching {
-  --wall: rgba(20, 69, 58, 0.28);
-  --art-h: min(100%, calc(var(--room, 999px) / var(--ratio, 2)));
   display: block;
   position: absolute;
-  inset: 4px 8px 4px 0;
   pointer-events: none;
+  background: var(--art) center / contain no-repeat;
 }
-/* a title that fills the row: the picture lies faintly under its end instead, a watermark in the glass (pale
-   paper under dark ink keeps the contrast), without the cut's wall */
-.glass-on .etching.cramped {
-  --art-h: 100%;
-  opacity: 0.3;
-}
-.glass-on .etching.cramped::before {
+.glass-on .etching[hidden] {
   display: none;
 }
-.glass-on .card.sand .etching { --wall: rgba(111, 84, 22, 0.3); }
-.glass-on .card.paper .etching,
-.glass-on .card.resume .etching { --wall: rgba(181, 101, 77, 0.32); }
-.glass-on .contact-card .etching { --wall: rgba(0, 0, 0, 0.45); }
-.glass-on .etching::before,
-.glass-on .etching::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.glass-on .etching::before {
-  background: var(--wall);
-  -webkit-mask: var(--art) right center / auto var(--art-h) no-repeat;
-  mask: var(--art) right center / auto var(--art-h) no-repeat;
-  transform: translate(calc(var(--ex, 0.5) * -1.4px), calc(var(--ey, 1) * -1.4px));
-}
-.glass-on .etching::after {
-  background: var(--art) right center / auto var(--art-h) no-repeat;
-}
+/* one plain image: the grain and the cut's wall are baked into each drawing (CSS masks and SVG filters here
+   slowed scrolling enough to let the glass lag, and Safari drew the filtered ones blurry) */
 .glass-on .card.contact-card,
 .glass-on .bar {
   text-shadow: calc(var(--ex, 0.5) * -1px) calc(var(--ey, 1) * -1px) 0 rgba(0, 0, 0, 0.6),
@@ -205,18 +179,20 @@
   cursor: image-set(url("../images/cursor-plane.png") 1x, url("../images/cursor-plane@2x.png") 2x) 2 2, default;
 }
 
-/* the carousel's bar at the bottom of the card: previous | "2 of 5" | next (symmetric, count on the centre line),
-   under a groove like the head's rule. The Skills card's count and arrows live here too */
+/* the carousel's bar at the bottom of the card: the arrows and the count as one group in the middle,
+   ‹ 2 of 5 › (together, never at opposite ends), under a groove like the head's rule. The Skills card's count and
+   arrows live here too */
 .card-foot {
   flex: none;
-  display: grid;
-  grid-template-columns: var(--ctl) minmax(0, 1fr) var(--ctl);
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding: 8px 20px 10px;
   border-top: 2px solid var(--e);
 }
 .card-foot .count {
+  min-width: 4.5em;
   margin: 0;
   text-align: center;
   font: 500 0.875rem/1.3 var(--sans);
