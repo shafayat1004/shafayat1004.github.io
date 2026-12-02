@@ -1,7 +1,7 @@
 /* Hand-maintained stylesheet. There is no sass build: edit this file directly.
    The look: the house style (sand paper, ink, phthalo green, Newsreader + Libre Franklin, ruled cards) over the
    blurred beach of the 2022 site, with its illustrated tab icons, grain bar and custom cursor. Light only.
-   Bootstrap still does the tabs, carousels and dialogs; this file overrides its look. */
+   No framework: tabs, carousels and the picture viewer are static/js/ui.js, their look is here. */
 
 @font-face {
   font-family: "Newsreader";
@@ -64,6 +64,41 @@
 }
 
 /* ---------------------------------------------------------------- base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+ul, ol {
+  margin: 0 0 1rem;
+  padding-left: 2rem;
+}
+img, svg {
+  vertical-align: middle;
+}
+button {
+  margin: 0;
+  border-radius: 0;
+  font: inherit;
+  text-transform: none;
+  cursor: pointer;
+}
+iframe {
+  border: 0;
+}
+[hidden] {
+  display: none !important;
+}
+/* read by screen readers, not shown */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
 /* the scrollbar's room is always kept, so a long tab (Projects) never shifts the page sideways */
 html {
   overflow-y: scroll;
@@ -235,6 +270,9 @@ body::before {
 }
 
 /* ---------------------------------------------------------------- panes and cards */
+.tab-content > .tab-pane {
+  display: none;
+}
 .tab-content > .tab-pane.active {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
@@ -242,6 +280,7 @@ body::before {
   align-items: stretch;
 }
 .card {
+  position: relative;
   --t: var(--t-paper);
   --e: var(--e-paper);
   display: flex;
@@ -367,8 +406,7 @@ body::before {
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent);
 }
-body.modal-open .card.has-motion,
-.card.has-motion:has(.modal.show) {
+.card.has-motion:has(dialog[open]) {
   transform: none;
 }
 
@@ -671,21 +709,37 @@ a.skill:hover {
   background: #fff;
 }
 
-/* ---------------------------------------------------------------- carousels inside cards */
+/* ---------------------------------------------------------------- carousels inside cards (ui.js)
+   The slides share one grid cell, so a card never changes height. Changing slide, the old one fades out, then the
+   new one fades in (never one over the other); a hidden slide is out of reach of Tab and screen readers. */
+.carousel {
+  position: relative;
+  touch-action: pan-y;      /* a sideways swipe steps the slides (ui.js), up and down still scroll the page */
+}
 .carousel-inner {
+  position: relative;
   display: grid;
+  width: 100%;
+  overflow: hidden;
 }
 .carousel-item {
-  display: block;
+  position: relative;
   grid-area: 1 / 1;
-  float: none;
-  margin-right: 0;
   visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
 }
-.carousel-item.active,
-.carousel-item-next,
-.carousel-item-prev {
+.carousel-item.active {
+  z-index: 1;
   visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease 0.3s, visibility 0s 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-item,
+  .carousel-item.active {
+    transition: none;
+  }
 }
 /* a slide shorter than the tallest one sits in the middle of the space */
 .carousel-inner > .carousel-item {
@@ -752,23 +806,46 @@ a.skill:hover {
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
 }
-/* changing slide: the old one fades out, then the new one fades in (never one over the other) */
-.carousel-fade .carousel-item {
-  transition: opacity 0.3s ease;
-}
-.carousel-fade .active.carousel-item-start,
-.carousel-fade .active.carousel-item-end {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.carousel-fade .carousel-item-next.carousel-item-start,
-.carousel-fade .carousel-item-prev.carousel-item-end {
-  transition: opacity 0.3s ease 0.3s;
-}
 
 /* ---------------------------------------------------------------- full-screen picture viewer
    Edge to edge on paper: the picture takes all the room above a green bar (the site's own bar) that holds
-   previous | title, "3 of 8" and the zoom hint | next; the close square floats in the top corner. */
+   previous | title, "3 of 8" and the zoom hint | next; the close square floats in the top corner.
+   It is a <dialog> (ui.js): it fades in and out, the page behind it stands still. */
+dialog.modal {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+dialog.modal[open] {
+  animation: viewer-in 0.15s linear;
+}
+dialog.modal.closing {
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+dialog.modal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+@keyframes viewer-in {
+  from { opacity: 0; }
+}
+html:has(dialog.modal[open]) {
+  overflow: hidden;
+}
+.btn-close {
+  box-sizing: content-box;
+  color: #000;
+  background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center / 1em auto no-repeat;
+  border: 0;
+}
 .modal.fullscreen-image-modal .modal-dialog {
   width: 100vw;
   max-width: none;
@@ -804,7 +881,7 @@ a.skill:hover {
 .modal.fullscreen-image-modal .modal-body img {
   max-width: 100%;
   max-height: 100%;
-  width: auto;
+  width: 100%;
   height: auto;
   object-fit: contain;
   border: 1px solid var(--line);

@@ -74,8 +74,7 @@
         }
 
         function close() {
-            const m = window.bootstrap && bootstrap.Modal.getInstance(modal);
-            if (m) m.hide();
+            siteUI.closeViewer(modal);
         }
 
         function startPinch() {
@@ -190,15 +189,15 @@
         });
 
         img.addEventListener('dragstart', function(e) { e.preventDefault(); });
-        modal.addEventListener('shown.bs.modal', reset);
-        modal.addEventListener('hidden.bs.modal', reset);
+        modal.addEventListener('viewer:show', reset);
+        modal.addEventListener('viewer:hidden', reset);
         // image-gallery.js shows another picture in this modal: start it unzoomed
         modal.addEventListener('gallery:change', reset);
     }
 
     // iOS Safari: a pinch in the viewer must not zoom the page behind it
     document.addEventListener('gesturestart', function(e) {
-        if (document.querySelector('.fullscreen-image-modal.show')) e.preventDefault();
+        if (document.querySelector('.fullscreen-image-modal[open]')) e.preventDefault();
     });
 
     document.addEventListener('DOMContentLoaded', function() {
