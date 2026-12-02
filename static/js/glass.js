@@ -10,7 +10,7 @@
     const canvas = document.createElement("canvas");
     canvas.id = "glass";
     canvas.setAttribute("aria-hidden", "true");
-    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, premultipliedAlpha: false });
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true });
     if (!gl || !video) return;
     // touch screens (iOS Safari above all) scroll the page on their own fast path, ahead of any script: a canvas
     // fixed to the screen then shows each card's glass where the card was a moment ago. There the canvas scrolls
@@ -99,6 +99,7 @@ uniform vec4 uTint[${MAX}];   // rgb, density
 uniform vec4 uMilk[${MAX}];   // rgb, amount
 uniform vec4 uMisc[${MAX}];   // radius, hover 0..1, -, -
 uniform vec2 uMouse;         // the pointer, device px from the top left
+uniform float uClear;        // 1 = touch: the page shows the beach (the CSS video); draw only slabs and shadows
 uniform float uMouseOn;      // 0 = no pointer (touch, left the window), 1 = pointer in play
 out vec4 o;
 
@@ -206,7 +207,7 @@ float shadowOf(int i, vec2 p) {
     float lift = 1.0 + uMisc[i].y;
     vec2 away = mix(vec2(0.0, 1.0), normalize(c - uMouse + 1e-3), uMouseOn);
     float ds = sdRR(p - away * 3.5 * D * lift, c, R.zw * 0.5, uMisc[i].x);
-    return 0.22 * (1.0 - smoothstep(-2.0 * D, 12.0 * D * lift, ds));
+    return 0.18 * (1.0 - smoothstep(-1.5 * D, 8.0 * D * lift, ds));
 }
 
 void main() {
@@ -224,13 +225,14 @@ void main() {
         if (d < 0.75 * D) { under = top; dUnder = dTop; top = i; dTop = d; }
         else shade *= 1.0 - shadowOf(i, p);
     }
-    col *= shade;
+    // premultiplied: on touch the open beach is left clear (only the shadows' black at their strength)
+    vec4 acc = uClear > 0.5 ? vec4(0.0, 0.0, 0.0, 1.0 - shade) : vec4(col * shade, 1.0);
     if (under >= 0) {
         vec3 gu = glassAt(under, p, dUnder) * (1.0 - shadowOf(top, p));
-        col = mix(col, gu, 1.0 - smoothstep(-0.75 * D, 0.75 * D, dUnder));
+        acc = mix(acc, vec4(gu, 1.0), 1.0 - smoothstep(-0.75 * D, 0.75 * D, dUnder));
     }
-    if (top >= 0) col = mix(col, glassAt(top, p, dTop), 1.0 - smoothstep(-0.75 * D, 0.75 * D, dTop));
-    o = vec4(col, 1.0);
+    if (top >= 0) acc = mix(acc, vec4(glassAt(top, p, dTop), 1.0), 1.0 - smoothstep(-0.75 * D, 0.75 * D, dTop));
+    o = acc;
 }`;
 
     // pass 1: the video, cover-fitted to the window, into a quarter-size buffer (mip level = no aliasing)
@@ -238,11 +240,13 @@ void main() {
 precision highp float;
 uniform sampler2D uTex;
 uniform vec2 uTexSize, uOut;
+uniform vec2 uView;          // the box the video covers (the screen; on touch its tallest height), buffer px
+uniform float uOff, uZoom;   // touch: buffer rows above the screen; the CSS video's scale(1.06)
 out vec4 o;
 void main() {
-    vec2 q = vec2(gl_FragCoord.x, uOut.y - gl_FragCoord.y);
-    float scale = max(uOut.x / uTexSize.x, uOut.y / uTexSize.y);
-    vec2 uv = (q - uOut * 0.5) / (uTexSize * scale) + 0.5;
+    vec2 q = vec2(gl_FragCoord.x, uOut.y - gl_FragCoord.y - uOff);
+    float scale = max(uView.x / uTexSize.x, uView.y / uTexSize.y) * uZoom;
+    vec2 uv = (q - uView * 0.5) / (uTexSize * scale) + 0.5;
     o = vec4(textureLod(uTex, uv, max(log2(1.0 / scale), 0.0)).rgb, 1.0);
 }`;
     // passes 2 and 3: a true Gaussian, once across and once down (what CSS blur() does)
@@ -265,8 +269,10 @@ void main() {
     }
     o = vec4(c / ws, 1.0);
 }`;
-    const BLUR_CSS_PX = 14;     // Gaussian sigma of the open beach (the live site's CSS is blur(8px))
-    const FROST_CSS_PX = 9;     // the frost's extra sigma on top of that
+    // the blur is a share of the picture's shown width, not screen pixels: an ultrawide stretches the 640 px video
+    // five times and a phone shows a narrow slice of it, so a fixed pixel blur looked weak on one, heavy on the other
+    const BLUR_FRAC = 0.0094;   // Gaussian sigma of the open beach (15 css px on a 1440 x 900 screen)
+    const FROST_FRAC = 0.0056;  // the frost's extra sigma on top of that
     const DOWN = 4;             // the blur buffers are a quarter of the canvas: plenty for a blur this wide
 
     function compile(type, src) {
@@ -287,8 +293,8 @@ void main() {
         names.forEach(n => u[n] = gl.getUniformLocation(p, n));
         return { p, u };
     }
-    const main = program(fs, ["uTex", "uRes", "uDpr", "uCount", "uRect", "uTint", "uMilk", "uMisc", "uMouse", "uMouseOn", "uFrost"]);
-    const cover = program(fsCover, ["uTex", "uTexSize", "uOut"]);
+    const main = program(fs, ["uTex", "uRes", "uDpr", "uCount", "uRect", "uTint", "uMilk", "uMisc", "uMouse", "uMouseOn", "uFrost", "uClear"]);
+    const cover = program(fsCover, ["uTex", "uTexSize", "uOut", "uView", "uOff", "uZoom"]);
     const blur = program(fsBlur, ["uSrc", "uDir", "uSigma"]);
     const U = main.u;
 
@@ -321,6 +327,7 @@ void main() {
     // switches to it, and the other rewinds to wait for the next round. The file's own ending already dissolves
     // into its opening, so the switch lands on the next frame
     let playing = video, waiting = null;
+    video.classList.add("beach-on");
     video.loop = false;
     video.addEventListener("loadedmetadata", () => {
         if (waiting || !video.currentSrc) return;
@@ -345,6 +352,7 @@ void main() {
         waiting = done;
         done.pause();
         done.currentTime = 0;
+        if (TOUCH) { playing.classList.add("beach-on"); done.classList.remove("beach-on"); }
     }
 
     // two quarter-size buffers to ping-pong the blur through; rebuilt when the window changes size
@@ -375,6 +383,9 @@ void main() {
         gl.uniform1i(cover.u.uTex, 0);
         gl.uniform2f(cover.u.uTexSize, texW, texH);
         gl.uniform2f(cover.u.uOut, w, h);
+        gl.uniform2f(cover.u.uView, viewW * dpr / DOWN, viewH * dpr / DOWN);
+        gl.uniform1f(cover.u.uOff, margin * dpr / DOWN);
+        gl.uniform1f(cover.u.uZoom, TOUCH ? 1.06 : 1.0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.useProgram(blur.p);
         gl.uniform1i(blur.u.uSrc, 0);
@@ -385,10 +396,15 @@ void main() {
             gl.uniform2f(blur.u.uDir, dir[0], dir[1]);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
-        pass(0, 1, [1, 0], BLUR_CSS_PX);        // the open beach: 0 -> 1 across, 1 -> 0 down
-        pass(1, 0, [0, 1], BLUR_CSS_PX);
-        pass(0, 1, [1, 0], FROST_CSS_PX);       // the frost: blurred once more into 2
-        pass(1, 2, [0, 1], FROST_CSS_PX);
+        const shown = Math.max(viewW, viewH * texW / texH) * (TOUCH ? 1.06 : 1);   // the picture's width, css px
+        pass(0, 1, [1, 0], BLUR_FRAC * shown);  // the open beach: 0 -> 1 across, 1 -> 0 down
+        pass(1, 0, [0, 1], BLUR_FRAC * shown);
+        pass(0, 1, [1, 0], FROST_FRAC * shown); // the frost: blurred once more into 2
+        pass(1, 2, [0, 1], FROST_FRAC * shown);
+        if (TOUCH) {                            // the CSS video (the page's beach there) gets the same blur
+            const css = (BLUR_FRAC * shown / 1.06).toFixed(1) + "px";
+            if (css !== beachBlur) { root.style.setProperty("--beach-blur", css); beachBlur = css; }
+        }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         return [fbos[0].tex, fbos[2].tex];
     }
@@ -408,10 +424,18 @@ void main() {
     addEventListener("blur", () => { mouse.want = 0; });
 
     let margin = 0;                                        // touch: canvas rows above and below the screen
+    let viewW = innerWidth, viewH = innerHeight, beachBlur = "";
+    const root = document.documentElement;
+    // touch: the screen's tallest height (browser bars hidden), so their sliding never resizes the beach
+    const lvh = document.createElement("div");
+    lvh.style.cssText = "position:fixed;top:0;height:100lvh;width:0;visibility:hidden;pointer-events:none";
+    if (TOUCH) document.body.append(lvh);
     function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, TOUCH ? 1.25 : 1.5);   // mostly blur: plenty, and cheaper
-        margin = TOUCH ? Math.round(innerHeight * 0.35) : 0;
-        const cssW = document.documentElement.clientWidth, cssH = innerHeight + 2 * margin;
+        viewW = root.clientWidth;
+        viewH = TOUCH ? (lvh.offsetHeight || innerHeight) : innerHeight;
+        margin = TOUCH ? Math.round(viewH * 0.35) : 0;
+        const cssW = viewW, cssH = viewH + 2 * margin;
         const w = Math.round(cssW * dpr), h = Math.round(cssH * dpr);
         if (canvas.width !== w || canvas.height !== h) {
             canvas.width = w; canvas.height = h;
@@ -504,6 +528,7 @@ void main() {
             mouse.on += (mouse.want - mouse.on) * 0.12;
             gl.uniform2f(U.uMouse, mouse.x * dpr, (mouse.y + margin) * dpr);
             gl.uniform1f(U.uMouseOn, mouse.on);
+            gl.uniform1f(U.uClear, TOUCH ? 1 : 0);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
             if (TOUCH) canvas.style.transform = `translateY(${scrollY - margin}px)`;   // with the frame just drawn
         }
