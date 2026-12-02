@@ -325,11 +325,17 @@ void main() {
 
     function collect() {
         let n = 0;
-        const els = document.querySelectorAll(".nameplate, .bar, .tab-pane.active .card, .tab-pane.active .card-head .arrow");
+        // slabs in stacking order: later ones lie on top (an arrow on its card); the tab bar, sticky over
+        // the cards when scrolled, always last
+        const bar = document.querySelector(".bar");
+        const els = [...document.querySelectorAll(".nameplate, .tab-pane.active .card, .tab-pane.active .card-head .arrow"), bar];
+        const br = bar.getBoundingClientRect();
+        let over = false;
         for (const el of els) {
             if (n >= MAX) break;
             const r = el.getBoundingClientRect();
             if (r.width < 2 || r.bottom < -60 || r.top > innerHeight + 60) continue;
+            if (el !== bar && r.top < br.bottom && r.bottom > br.top && r.left < br.right && r.right > br.left) over = true;
             const k = KINDS[kindOf(el)];
             rects.set([r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr], n * 4);
             tints.set([...k.tint, k.density], n * 4);
@@ -342,6 +348,9 @@ void main() {
             misc.set([rad * dpr, hv, 0, 0], n * 4);
             n++;
         }
+        // the canvas cannot bend the page's own text and pictures: while the bar lies over a card, the
+        // browser blurs what is under it instead (glass.css .bar.over)
+        bar.classList.toggle("over", over);
         return n;
     }
 
