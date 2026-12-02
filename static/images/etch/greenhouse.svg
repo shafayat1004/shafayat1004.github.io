@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="322.25 34 379.25 153" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Hydroponic greenhouse</title>
+  <desc>Paper-cut picture of an arched greenhouse with seedlings in a pipe channel, a water drop and a sensor with signal arcs.</desc>
+  <defs>
+    <!-- matte paper grain over the painted shapes only -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.27  0 0 0 0 0.20  0 0 0 0.30 0" result="tone"/>
+      <feComposite in="tone" in2="SourceGraphic" operator="in" result="speckle"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckle"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#grain)">
+    <rect width="720" height="200"/>
+    <ellipse cx="510" cy="174" rx="130" ry="7" fill="#dcd4bf"/>
+    <path d="M410 172V112C410 66 450 42 505 42S600 66 600 112V172z" fill="#e7eee9" stroke="#798b77" stroke-width="3.6"/>
+    <path d="M410 96H600" stroke="#798b77" stroke-width="2.4"/>
+    <path d="M426 150H584V166H426z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3.2"/>
+    <path d="M572 154l-6 10M558 154l-6 10" stroke="#a9a88c" stroke-width="2.2"/>
+    <g stroke="#798b77" stroke-width="2.6">
+      <path d="M456 150V118M505 150V114M554 150V118"/>
+      <g fill="#cfdbd0">
+        <path d="M456 132c-10 0-14-8-14-14 8 0 14 4 14 14z"/><path d="M456 126c8 0 13-6 13-12-7 0-13 4-13 12z"/>
+        <path d="M505 130c-10 0-14-8-14-14 8 0 14 4 14 14z"/><path d="M505 122c8 0 13-6 13-12-7 0-13 4-13 12z"/>
+        <path d="M554 132c-10 0-14-8-14-14 8 0 14 4 14 14z"/><path d="M554 126c8 0 13-6 13-12-7 0-13 4-13 12z"/>
+      </g>
+    </g>
+    <path d="M350 70C350 70 330 98 330 112a20 20 0 0 0 40 0C370 98 350 70 350 70z" fill="#d5e2df" stroke="#798b77" stroke-width="3.2"/>
+    <path d="M345 118a8 8 0 0 0 8 8" stroke="#798b77" stroke-width="2.2"/>
+    <ellipse cx="668" cy="174" rx="26" ry="5" fill="#dcd4bf"/>
+    <path d="M668 172V118" stroke="#798b77" stroke-width="3.2"/>
+    <path d="M650 96H686V118H650z" fill="#faf6ea" stroke="#798b77" stroke-width="3.2"/>
+    <circle cx="668" cy="107" r="4" fill="#b5654d"/>
+    <path d="M652 82a16 16 0 0 1 32 0M642 70a28 28 0 0 1 52 0" stroke="#a9a88c" stroke-width="3"/>
+  </g>
+</svg>

@@ -81,6 +81,61 @@
 .glass-on .nameplate .lede {
   font-weight: 500;
 }
+
+/* each card head carries a small picture of what the card is about (static/images/etch/, 720 x 200, drawn on its
+   right side; --art urls are relative to this file): matte, grainy paper in the house's soft illustration colours,
+   set into the glass. Matte paper against the glossy, refracting slab. A copy of its silhouette in the card's own
+   house colour (green on sage and sea, ochre on sand, terracotta on paper; dark on the green contact glass), moved
+   toward the light, is the wall of the cut it sits in, so it follows the light like the etched text. It sits right
+   of the title's words, as tall as the head when there is room, smaller when not (glass.js measures --room;
+   each drawing's viewBox is cropped to what is drawn, --ratio is its shape), so it never lies under the title. A
+   head whose title leaves under 72 px gets it as a faint watermark under the title's end. */
+.etching {
+  display: none;
+}
+.glass-on .card-head {
+  position: relative;
+}
+.glass-on .card-head > :not(.etching) {
+  position: relative;
+  z-index: 1;
+}
+.glass-on .etching {
+  --wall: rgba(20, 69, 58, 0.28);
+  --art-h: min(100%, calc(var(--room, 999px) / var(--ratio, 2)));
+  display: block;
+  position: absolute;
+  inset: 4px 8px 4px 0;
+  pointer-events: none;
+}
+/* a title that fills the row: the picture lies faintly under its end instead, a watermark in the glass (pale
+   paper under dark ink keeps the contrast), without the cut's wall */
+.glass-on .etching.cramped {
+  --art-h: 100%;
+  opacity: 0.3;
+}
+.glass-on .etching.cramped::before {
+  display: none;
+}
+.glass-on .card.sand .etching { --wall: rgba(111, 84, 22, 0.3); }
+.glass-on .card.paper .etching,
+.glass-on .card.resume .etching { --wall: rgba(181, 101, 77, 0.32); }
+.glass-on .contact-card .etching { --wall: rgba(0, 0, 0, 0.45); }
+.glass-on .etching::before,
+.glass-on .etching::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.glass-on .etching::before {
+  background: var(--wall);
+  -webkit-mask: var(--art) right center / auto var(--art-h) no-repeat;
+  mask: var(--art) right center / auto var(--art-h) no-repeat;
+  transform: translate(calc(var(--ex, 0.5) * -1.4px), calc(var(--ey, 1) * -1.4px));
+}
+.glass-on .etching::after {
+  background: var(--art) right center / auto var(--art-h) no-repeat;
+}
 .glass-on .card.contact-card,
 .glass-on .bar {
   text-shadow: calc(var(--ex, 0.5) * -1px) calc(var(--ey, 1) * -1px) 0 rgba(0, 0, 0, 0.6),
@@ -148,6 +203,34 @@
   cursor: url("../images/cursor-plane.png") 2 2, default;
   cursor: -webkit-image-set(url("../images/cursor-plane.png") 1x, url("../images/cursor-plane@2x.png") 2x) 2 2, default;
   cursor: image-set(url("../images/cursor-plane.png") 1x, url("../images/cursor-plane@2x.png") 2x) 2 2, default;
+}
+
+/* the carousel's bar at the bottom of the card: previous | "2 of 5" | next (symmetric, count on the centre line),
+   under a groove like the head's rule. The Skills card's count and arrows live here too */
+.card-foot {
+  flex: none;
+  display: grid;
+  grid-template-columns: var(--ctl) minmax(0, 1fr) var(--ctl);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 10px;
+  border-top: 2px solid var(--e);
+}
+.card-foot .count {
+  margin: 0;
+  text-align: center;
+  font: 500 0.875rem/1.3 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.glass-on .card-foot {
+  border-top: 1px solid rgba(30, 45, 35, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 760px) {
+  .card-foot {
+    padding: 6px 14px 8px;
+  }
 }
 
 /* carousel arrows: small deep-green glass slabs (drawn by glass.js), a cream chevron etched on top */

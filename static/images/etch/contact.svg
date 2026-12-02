@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="303 18 403 179" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Paper plane leaving an envelope</title>
+  <desc>Picture of an envelope with a dashed flight path looping out of it to a paper plane.</desc>
+  <defs>
+    <!-- matte paper grain over the painted shapes only -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.27  0 0 0 0 0.20  0 0 0 0.30 0" result="tone"/>
+      <feComposite in="tone" in2="SourceGraphic" operator="in" result="speckle"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckle"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#grain)">
+
+    <ellipse cx="385" cy="186" rx="76" ry="5" fill="#dcd4bf"/>
+    <path d="M404 100C396 40 470 20 480 56 490 90 430 90 446 58 462 20 540 30 598 62" stroke="#a9a88c" stroke-width="3.2" stroke-dasharray="10 12"/>
+    <g stroke="#a9a88c" stroke-width="3.4">
+      <rect x="320" y="104" width="130" height="80" rx="6" fill="#faf6ea"/>
+      <path d="M326 178l40-32M444 178l-40-32" stroke-width="2.4"/>
+      <path d="M320 110l65 46 65-46v-2a6 6 0 0 0-6-4H326a6 6 0 0 0-6 4z" fill="#f1ebda"/>
+      <path d="M604 60l96-36-34 84-20-30z" fill="#faf6ea"/>
+      <path d="M646 78l54-54l-34 84z" fill="#dcd4bf" stroke-width="2.4"/>
+      <path d="M646 78l-4 28" stroke-width="2.4"/>
+    </g>
+    <circle cx="385" cy="156" r="5" fill="#b5654d"/>
+  </g>
+</svg>

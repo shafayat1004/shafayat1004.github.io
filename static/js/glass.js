@@ -4,6 +4,36 @@
 // the view ray refracts through it (Snell, one index per colour channel = dispersion), travels the slab's thickness
 // and samples the blurred beach there; the glass absorbs by thickness (Beer-Lambert), scatters a little (frost),
 // reflects the sky by Fresnel and catches a specular glint. Without WebGL2 the page keeps its normal look.
+// The carousel arrows sit in a bar at the bottom of the card (out of the head, where the etching lives), with the
+// slide count between them
+document.addEventListener("carousel:change", e => {
+    const count = e.target.closest(".card")?.querySelector(".card-foot .count");
+    if (count) count.textContent = (e.detail.index + 1) + " of " + e.detail.count;
+});
+
+// A card head's picture takes the room right of the title's words (measured: a title column is wider than its
+// text), and shrinks to fit it; a head whose title fills the row gets a small one or none
+function fitEtchings() {
+    document.querySelectorAll(".tab-pane.active .card-head .etching").forEach(art => {
+        const head = art.parentElement, range = document.createRange();
+        // the words' own boxes: a range over the block would give the paragraphs' full width
+        let end = head.getBoundingClientRect().left;
+        const walk = document.createTreeWalker(head.querySelector("div"), NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+            range.selectNodeContents(walk.currentNode);
+            for (const r of range.getClientRects()) end = Math.max(end, r.right);
+        }
+        const room = head.getBoundingClientRect().right - end - 24;
+        art.style.setProperty("--room", Math.max(0, Math.round(room)) + "px");
+        art.classList.toggle("cramped", room < 72);
+    });
+}
+fitEtchings();
+window.addEventListener("load", fitEtchings);
+window.addEventListener("resize", fitEtchings);
+document.addEventListener("tab:shown", fitEtchings);
+if (document.fonts) document.fonts.ready.then(fitEtchings);
+
 (function () {
     const MAX = 40;
     const video = document.getElementById("myVideo");
@@ -514,7 +544,7 @@ void main() {
         // slabs in stacking order: later ones lie on top (an arrow on its card); the tab bar, sticky over
         // the cards when scrolled, always last, and its tabs on it
         const bar = document.querySelector(".bar");
-        const els = [...document.querySelectorAll(".nameplate, .tab-pane.active .card, .tab-pane.active .card-head .arrow"),
+        const els = [...document.querySelectorAll(".nameplate, .tab-pane.active .card, .tab-pane.active .card .arrow"),
                      ...(TOUCH ? [] : [bar, ...bar.querySelectorAll(".tab")])];
         const br = bar.getBoundingClientRect();
         let over = false;

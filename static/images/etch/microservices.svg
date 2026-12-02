@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="380 14 340 186" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Honeycomb of services</title>
+  <desc>Paper-cut picture for the Microservice Architecture card head: a honeycomb of hexagon cells, some joined by short connector lines with arrows.</desc>
+  <defs>
+    <!-- matte paper grain over the painted shapes only -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.27  0 0 0 0 0.20  0 0 0 0.30 0" result="tone"/>
+      <feComposite in="tone" in2="SourceGraphic" operator="in" result="speckle"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckle"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#grain)">
+    <g stroke="#798b77" stroke-width="3.2">
+      <path d="M450 20L476 35L476 65L450 80L424 65L424 35z" fill="#d5e2df"/>
+      <path d="M526 20L552 35L552 65L526 80L500 65L500 35z" fill="#e7eee9"/>
+      <path d="M602 20L628 35L628 65L602 80L576 65L576 35z" fill="#cfdbd0"/>
+      <path d="M678 20L704 35L704 65L678 80L652 65L652 35z" fill="#d5e2df"/>
+      <path d="M412 82L438 97L438 127L412 142L386 127L386 97z" fill="#e7eee9"/>
+      <path d="M488 82L514 97L514 127L488 142L462 127L462 97z" fill="#cfdbd0"/>
+      <path d="M564 82L590 97L590 127L564 142L538 127L538 97z" fill="#d5e2df"/>
+      <path d="M640 82L666 97L666 127L640 142L614 127L614 97z" fill="#e7eee9"/>
+      <path d="M716 82L742 97L742 127L716 142L690 127L690 97z" fill="#cfdbd0"/>
+      <path d="M450 144L476 159L476 189L450 204L424 189L424 159z" fill="#d5e2df"/>
+      <path d="M526 144L552 159L552 189L526 204L500 189L500 159z" fill="#e7eee9"/>
+      <path d="M602 144L628 159L628 189L602 204L576 189L576 159z" fill="#cfdbd0"/>
+      <path d="M678 144L704 159L704 189L678 204L652 189L652 159z" fill="#d5e2df"/>
+    </g>
+    <g stroke="#798b77" stroke-width="3">
+      <path d="M481 50h14m-5-6l6 6-6 6"/>
+      <path d="M633 50h14m-5-6l6 6-6 6"/>
+      <path d="M443 112h14m-5-6l6 6-6 6"/>
+      <path d="M595 112h14m-5-6l6 6-6 6"/>
+      <path d="M557 174h14m-5-6l6 6-6 6"/>
+      <circle cx="526" cy="50" r="9" fill="#faf6ea" stroke-width="2.6"/><circle cx="488" cy="112" r="9" fill="#faf6ea" stroke-width="2.6"/><circle cx="602" cy="174" r="9" fill="#faf6ea" stroke-width="2.6"/>
+    </g>
+    <circle cx="640" cy="112" r="6" fill="#b5654d"/>
+  </g>
+</svg>

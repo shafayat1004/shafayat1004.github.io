@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="334 14.5 382 183.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Toolbox with tools</title>
+  <desc>Picture of a toolbox holding a wrench and a screwdriver, with a gear above it and a network cable plugged in at the side.</desc>
+  <defs>
+    <!-- matte paper grain over the painted shapes only -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.27  0 0 0 0 0.20  0 0 0 0.30 0" result="tone"/>
+      <feComposite in="tone" in2="SourceGraphic" operator="in" result="speckle"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckle"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#grain)">
+
+    <ellipse cx="480" cy="186" rx="140" ry="6" fill="#dcd4bf"/>
+    <g stroke="#798b77" stroke-width="3.4">
+      <g transform="rotate(-16 440 100)">
+        <path d="M431 24A18 18 0 1 0 449 24V38H431z" fill="#d5e2df"/>
+        <path d="M433 56v46h14V56z" fill="#d5e2df"/>
+      </g>
+      <path d="M649.5 52.8 L659.6 53.0 L659.6 63.0 L649.5 63.2 L645.7 72.4 L652.8 79.7 L645.7 86.8 L638.4 79.7 L629.2 83.5 L629.0 93.6 L619.0 93.6 L618.8 83.5 L609.6 79.7 L602.3 86.8 L595.2 79.7 L602.3 72.4 L598.5 63.2 L588.4 63.0 L588.4 53.0 L598.5 52.8 L602.3 43.6 L595.2 36.3 L602.3 29.2 L609.6 36.3 L618.8 32.5 L619.0 22.4 L629.0 22.4 L629.2 32.5 L638.4 36.3 L645.7 29.2 L652.8 36.3 L645.7 43.6z" fill="#d5e2df"/>
+      <circle cx="624" cy="58" r="10" fill="#e1e5d4" stroke-width="2.4"/>
+      <g transform="rotate(14 540 100)"><path d="M540 56v46" stroke-width="3"/></g>
+    </g>
+    <g transform="rotate(14 540 100)"><rect x="528" y="22" width="24" height="38" rx="8" fill="#b5654d"/></g>
+    <g stroke="#a9a88c" stroke-width="3.4">
+      <path d="M478 98V84c0-10 6-14 14-14h16c8 0 14 4 14 14v14" />
+      <path d="M350 112l8-14h244l8 14z" fill="#f1ebda"/>
+      <path d="M350 112h260l-14 72H364z" fill="#e9ddbb"/>
+      <rect x="476" y="124" width="40" height="22" rx="3" fill="#f1ebda" stroke-width="2.6"/>
+      <path d="M380 142h60M380 160h40" stroke-width="2.2"/>
+      <path d="M610 156h24c30 0 30-34 54-34" stroke="#798b77"/>
+      <path d="M688 112h22v20h-22z" fill="#dcd4bf"/>
+    </g>
+  </g>
+</svg>

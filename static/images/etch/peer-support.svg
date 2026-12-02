@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="394 30 294 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Two speech bubbles</title>
+  <desc>Paper-cut picture of two overlapping speech bubbles, one holding a terracotta heart.</desc>
+  <defs>
+    <!-- matte paper grain over the painted shapes only -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.27  0 0 0 0 0.20  0 0 0 0.30 0" result="tone"/>
+      <feComposite in="tone" in2="SourceGraphic" operator="in" result="speckle"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckle"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#grain)">
+    <rect width="720" height="200"/>
+    <path d="M422 38H530Q550 38 550 58V98Q550 118 530 118H456L420 144L430 118H422Q402 118 402 98V58Q402 38 422 38z" fill="#d5e2df" stroke="#798b77" stroke-width="3.6"/>
+    <path d="M522 88H660Q680 88 680 108V148Q680 168 660 168H648L664 192L616 168H522Q502 168 502 148V108Q502 88 522 88z" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.6"/>
+    <path d="M476 92C452 76 452 56 466 56C472 56 476 60 476 64C476 60 480 56 486 56C500 56 500 76 476 92z" fill="#b5654d"/>
+    <path d="M528 116H654M528 138H618" stroke="#a9a88c" stroke-width="3"/>
+  </g>
+</svg>

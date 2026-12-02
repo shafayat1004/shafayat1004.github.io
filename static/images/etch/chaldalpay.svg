@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="367 2 345 198" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Payment terminal, coins and transaction arrows</title>
+  <desc>Paper-cut picture for the ChaldalPay card head: a card payment terminal with a card in its slot, a stack of flat coins and circular transaction arrows.</desc>
+  <defs>
+    <!-- matte paper grain over the painted shapes only -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.27  0 0 0 0 0.20  0 0 0 0.30 0" result="tone"/>
+      <feComposite in="tone" in2="SourceGraphic" operator="in" result="speckle"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckle"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#grain)">
+    <ellipse cx="449" cy="198" rx="76" ry="4" fill="#dcd4bf"/>
+    <ellipse cx="600" cy="186" rx="56" ry="6" fill="#dcd4bf"/>
+    <path d="M412 60V16a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v44z" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.4"/>
+    <rect x="426" y="22" width="20" height="14" rx="3" fill="#b5654d"/>
+    <rect x="386" y="52" width="126" height="148" rx="14" fill="#d5e2df" stroke="#798b77" stroke-width="3.6"/>
+    <rect x="406" y="72" width="86" height="34" rx="4" fill="#e7eee9" stroke="#798b77" stroke-width="3"/>
+    <g fill="#798b77"><circle cx="424" cy="126" r="4"/><circle cx="449" cy="126" r="4"/><circle cx="474" cy="126" r="4"/><circle cx="424" cy="148" r="4"/><circle cx="449" cy="148" r="4"/><circle cx="474" cy="148" r="4"/><circle cx="424" cy="170" r="4"/><circle cx="449" cy="170" r="4"/><circle cx="474" cy="170" r="4"/></g>
+    <path d="M562 166v10a38 12 0 0 0 76 0v-10z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="600" cy="166" rx="38" ry="12" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.2"/>
+    <ellipse cx="600" cy="166" rx="26" ry="7" stroke="#a9a88c" stroke-width="2"/>
+    <path d="M562 154v10a38 12 0 0 0 76 0v-10z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="600" cy="154" rx="38" ry="12" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.2"/>
+    <ellipse cx="600" cy="154" rx="26" ry="7" stroke="#a9a88c" stroke-width="2"/>
+    <path d="M562 142v10a38 12 0 0 0 76 0v-10z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="600" cy="142" rx="38" ry="12" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.2"/>
+    <ellipse cx="600" cy="142" rx="26" ry="7" stroke="#a9a88c" stroke-width="2"/>
+    <path d="M562 130v10a38 12 0 0 0 76 0v-10z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="600" cy="130" rx="38" ry="12" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.2"/>
+    <ellipse cx="600" cy="130" rx="26" ry="7" stroke="#a9a88c" stroke-width="2"/>
+    <g stroke="#798b77" stroke-width="3"><path d="M654 46A28 28 0 0 1 702 42M702 42l-12-2M702 42l-4 12"/><path d="M706 68A28 28 0 0 1 658 72M658 72l12 2M658 72l4-12"/></g>
+  </g>
+</svg>

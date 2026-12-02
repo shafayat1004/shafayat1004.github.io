@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="312 14 380 186" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Vault door, card and padlock</title>
+  <desc>Paper-cut picture for the Card Vault card head: a round bank vault door with a wheel handle and bolts, a payment card with a chip and a padlock.</desc>
+  <defs>
+    <!-- matte paper grain over the painted shapes only -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.27  0 0 0 0 0.20  0 0 0 0.30 0" result="tone"/>
+      <feComposite in="tone" in2="SourceGraphic" operator="in" result="speckle"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckle"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#grain)">
+    <ellipse cx="404" cy="190" rx="86" ry="5" fill="#dcd4bf"/>
+    <ellipse cx="606" cy="186" rx="76" ry="6" fill="#dcd4bf"/>
+    <circle cx="606" cy="100" r="80" fill="#cfdbd0" stroke="#798b77" stroke-width="3.6"/>
+    <circle cx="606" cy="100" r="58" fill="#e7eee9" stroke="#798b77" stroke-width="3.2"/>
+    <g stroke="#798b77" stroke-width="3"><path d="M606 84V54M606 116v30M590 100h-30M622 100h30M595 89l-21-21M617 111l21 21M617 89l21-21M595 111l-21 21"/></g>
+    <circle cx="606" cy="100" r="16" fill="#d5e2df" stroke="#798b77" stroke-width="3.2"/>
+    <g fill="#798b77"><circle cx="606" cy="100" r="4"/><circle cx="606" cy="32" r="3.5"/><circle cx="674" cy="100" r="3.5"/><circle cx="538" cy="100" r="3.5"/></g>
+    <path d="M598 176c20 0 40-8 52-26" stroke="#798b77" stroke-width="2.4"/>
+    <rect x="326" y="118" width="154" height="68" rx="9" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.6"/>
+    <path d="M326 128v22h154v-22" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3" transform="translate(0 -4)"/>
+    <rect x="342" y="154" width="24" height="18" rx="3" fill="#b5654d"/>
+    <path d="M384 164h60" stroke="#a9a88c" stroke-width="3"/>
+    <path d="M350 62V50a17 17 0 0 1 34 0v12" stroke="#798b77" stroke-width="4"/>
+    <rect x="338" y="62" width="58" height="44" rx="7" fill="#d5e2df" stroke="#798b77" stroke-width="3.6"/>
+    <circle cx="367" cy="80" r="4.5" fill="#798b77"/><path d="M367 84v10" stroke="#798b77" stroke-width="3"/>
+  </g>
+</svg>

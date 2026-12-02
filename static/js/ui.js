@@ -1,6 +1,7 @@
 // Tabs, carousels and the full-screen picture viewer, without a framework (they were Bootstrap's until 2026-12).
-// The other scripts hear about them through events that bubble: "tab:shown" from a tab, "viewer:show" (just before
-// a viewer opens) and "viewer:hidden" (after it closed) from a viewer. Carousels and viewers are driven through
+// The other scripts hear about them through events that bubble: "tab:shown" from a tab, "carousel:change" (detail:
+// index, count) from a carousel, "viewer:show" (just before a viewer opens) and "viewer:hidden" (after it closed)
+// from a viewer. Carousels and viewers are driven through
 // window.siteUI.
 (function() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,6 +55,7 @@
             slides[at].classList.remove("active");
             at = (at + d + slides.length) % slides.length;
             slides[at].classList.add("active");
+            el.dispatchEvent(new CustomEvent("carousel:change", { bubbles: true, detail: { index: at, count: slides.length } }));
             restart();      // a step by hand gives the new slide its full time
         }
         carousels.set(el, {
