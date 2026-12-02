@@ -1,0 +1,75 @@
+/* Glass mockup: only active once glass.js has a WebGL2 canvas (html.glass-on). The canvas paints the beach and the
+   slabs; this file takes the paint off the DOM boxes so the glass shows through, and rounds them to match. */
+#glass {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+.glass-on #myVideo {
+  opacity: 0;                 /* still plays: it is the canvas's texture */
+}
+.glass-on body {
+  background: #6f8a8a;
+}
+.glass-on body::before {
+  display: none;
+}
+
+/* slabs: no fill, no border, rounder corners (thick glass is never sharp) */
+.glass-on .card,
+.glass-on .nameplate,
+.glass-on .bar,
+.glass-on .card.contact-card {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 20px;
+  box-shadow: none;
+}
+.glass-on .bar::before,
+.glass-on .contact-card::before {
+  display: none;
+}
+.glass-on .card:hover,
+.glass-on .card.has-motion:focus-within,
+.glass-on .card.contact-card:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* the rule under each title is etched into the glass: a light cut with a dark lip */
+.glass-on .card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 0 rgba(20, 40, 35, 0.12);
+}
+.glass-on .contact-card .card-head {
+  border-bottom-color: rgba(237, 199, 103, 0.4);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* what sits on the glass: frosted inlays rather than paper stickers */
+.glass-on .group,
+.glass-on .k3 .skill,
+.glass-on .k2 .skill {
+  background: rgba(255, 255, 255, 0.34);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.glass-on .bar .tab {
+  background: rgba(250, 246, 234, 0.72);
+  border-radius: 12px;
+}
+.glass-on .bar .tab:hover {
+  background: rgba(250, 246, 234, 0.9);
+}
+.glass-on .bar .tab.active {
+  background: rgba(232, 225, 207, 0.95);
+}
+.glass-on .carousel-item > button {
+  background: rgba(220, 212, 191, 0.5);
+}
+.glass-on .card iframe,
+.glass-on .carousel-item img {
+  border-radius: 10px;
+}
