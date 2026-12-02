@@ -1,0 +1,32 @@
+<svg data-compact="516 8 180 184" xmlns="http://www.w3.org/2000/svg" viewBox="312 14 380 186" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Vault door, card and padlock</title>
+  <desc>Paper-cut picture for the Card Vault card head: a round bank vault door with a wheel handle and bolts, a payment card with a chip and a padlock.</desc>
+  <defs>
+    <!-- paper grain: a noise tile, laid over the drawing only (luminance mask of the drawing itself) -->
+    <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><image href="data:image/png;base64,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" width="32" height="32"/></pattern>
+    <mask id="paper" maskUnits="userSpaceOnUse" x="302" y="4" width="400" height="206"><use href="#art"/></mask>
+    <!-- the cut's wall: the drawing's silhouette (alpha) in the card's house colour -->
+    <mask id="shape" maskUnits="userSpaceOnUse" x="302" y="4" width="400" height="206" style="mask-type: alpha"><use href="#art"/></mask>
+  </defs>
+  <rect x="302" y="4" width="400" height="206" fill="#b5654d" fill-opacity="0.34" mask="url(#shape)" transform="translate(-2 -3)"/>
+  <g id="art">
+  <g>
+    <ellipse cx="404" cy="190" rx="86" ry="5" fill="#dcd4bf"/>
+    <ellipse cx="606" cy="186" rx="76" ry="6" fill="#dcd4bf"/>
+    <circle cx="606" cy="100" r="80" fill="#cfdbd0" stroke="#798b77" stroke-width="3.6"/>
+    <circle cx="606" cy="100" r="58" fill="#e7eee9" stroke="#798b77" stroke-width="3.2"/>
+    <g stroke="#798b77" stroke-width="3"><path d="M606 84V54M606 116v30M590 100h-30M622 100h30M595 89l-21-21M617 111l21 21M617 89l21-21M595 111l-21 21"/></g>
+    <circle cx="606" cy="100" r="16" fill="#d5e2df" stroke="#798b77" stroke-width="3.2"/>
+    <g fill="#798b77"><circle cx="606" cy="100" r="4"/><circle cx="606" cy="32" r="3.5"/><circle cx="674" cy="100" r="3.5"/><circle cx="538" cy="100" r="3.5"/></g>
+    <path d="M598 176c20 0 40-8 52-26" stroke="#798b77" stroke-width="2.4"/>
+    <rect x="326" y="118" width="154" height="68" rx="9" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.6"/>
+    <path d="M326 128v22h154v-22" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3" transform="translate(0 -4)"/>
+    <rect x="342" y="154" width="24" height="18" rx="3" fill="#b5654d"/>
+    <path d="M384 164h60" stroke="#a9a88c" stroke-width="3"/>
+    <path d="M350 62V50a17 17 0 0 1 34 0v12" stroke="#798b77" stroke-width="4"/>
+    <rect x="338" y="62" width="58" height="44" rx="7" fill="#d5e2df" stroke="#798b77" stroke-width="3.6"/>
+    <circle cx="367" cy="80" r="4.5" fill="#798b77"/><path d="M367 84v10" stroke="#798b77" stroke-width="3"/>
+  </g>
+  </g>
+  <rect x="302" y="4" width="400" height="206" fill="url(#grain)" mask="url(#paper)"/>
+</svg>

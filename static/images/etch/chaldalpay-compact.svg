@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="366 2 270 196" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Payment terminal, coins and transaction arrows</title>
+  <desc>Paper-cut picture for the ChaldalPay card head: a card payment terminal with a card in its slot, a stack of flat coins and circular transaction arrows.</desc>
+  <defs>
+    <!-- paper grain: a noise tile, laid over the drawing only (luminance mask of the drawing itself) -->
+    <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><image href="data:image/png;base64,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" width="32" height="32"/></pattern>
+    <mask id="paper" maskUnits="userSpaceOnUse" x="356" y="-8" width="290" height="216"><use href="#art"/></mask>
+    <!-- the cut's wall: the drawing's silhouette (alpha) in the card's house colour -->
+    <mask id="shape" maskUnits="userSpaceOnUse" x="356" y="-8" width="290" height="216" style="mask-type: alpha"><use href="#art"/></mask>
+  </defs>
+  <rect x="356" y="-8" width="290" height="216" fill="#6f5416" fill-opacity="0.32" mask="url(#shape)" transform="translate(-2 -3)"/>
+  <g id="art">
+  <g>
+    <ellipse cx="449" cy="198" rx="76" ry="4" fill="#dcd4bf"/>
+    <ellipse cx="600" cy="186" rx="56" ry="6" fill="#dcd4bf"/>
+    <path d="M412 60V16a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v44z" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.4"/>
+    <rect x="426" y="22" width="20" height="14" rx="3" fill="#b5654d"/>
+    <rect x="386" y="52" width="126" height="148" rx="14" fill="#d5e2df" stroke="#798b77" stroke-width="3.6"/>
+    <rect x="406" y="72" width="86" height="34" rx="4" fill="#e7eee9" stroke="#798b77" stroke-width="3"/>
+    <g fill="#798b77"><circle cx="424" cy="126" r="4"/><circle cx="449" cy="126" r="4"/><circle cx="474" cy="126" r="4"/><circle cx="424" cy="148" r="4"/><circle cx="449" cy="148" r="4"/><circle cx="474" cy="148" r="4"/><circle cx="424" cy="170" r="4"/><circle cx="449" cy="170" r="4"/><circle cx="474" cy="170" r="4"/></g>
+    <path d="M562 166v10a38 12 0 0 0 76 0v-10z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="600" cy="166" rx="38" ry="12" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.2"/>
+    <ellipse cx="600" cy="166" rx="26" ry="7" stroke="#a9a88c" stroke-width="2"/>
+    <path d="M562 154v10a38 12 0 0 0 76 0v-10z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="600" cy="154" rx="38" ry="12" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.2"/>
+    <ellipse cx="600" cy="154" rx="26" ry="7" stroke="#a9a88c" stroke-width="2"/>
+    <path d="M562 142v10a38 12 0 0 0 76 0v-10z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="600" cy="142" rx="38" ry="12" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.2"/>
+    <ellipse cx="600" cy="142" rx="26" ry="7" stroke="#a9a88c" stroke-width="2"/>
+    <path d="M562 130v10a38 12 0 0 0 76 0v-10z" fill="#dcd4bf" stroke="#a9a88c" stroke-width="3"/>
+    <ellipse cx="600" cy="130" rx="38" ry="12" fill="#e9ddbb" stroke="#a9a88c" stroke-width="3.2"/>
+    <ellipse cx="600" cy="130" rx="26" ry="7" stroke="#a9a88c" stroke-width="2"/>
+    <g stroke="#798b77" stroke-width="3"><path d="M654 46A28 28 0 0 1 702 42M702 42l-12-2M702 42l-4 12"/><path d="M706 68A28 28 0 0 1 658 72M658 72l12 2M658 72l4-12"/></g>
+  </g>
+  </g>
+  <rect x="356" y="-8" width="290" height="216" fill="url(#grain)" mask="url(#paper)"/>
+</svg>

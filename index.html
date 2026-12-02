@@ -44,8 +44,9 @@
   <link rel="preload" as="image" href="static/images/ocean-poster.webp" type="image/webp">
   <link rel="preload" href="static/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="static/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/bootstrap.css">
-  <link rel="stylesheet" href="static/css/site.css">
+  <link rel="stylesheet" href="static/css/site.css?v=glass-1">
+  <link rel="stylesheet" href="static/css/glass.css?v=glass-1">
+  <script src="static/js/device.js?v=glass-1"></script>
 </head>
 
 <body>
@@ -53,7 +54,7 @@
   <!-- Background: the poster paints at once; main.js adds the video after the page has loaded
        (a smaller file on phones), and never with reduced motion or Data Saver on -->
   <video muted loop playsinline preload="none" id="myVideo" aria-hidden="true" poster="static/images/ocean-poster.webp"
-    data-src="static/videos/ocean-waves.mp4" data-src-small="static/videos/ocean-waves-small.mp4"></video>
+    data-src="static/videos/ocean-waves.mp4?v=loop" data-src-small="static/videos/ocean-waves-small.mp4?v=loop"></video>
   <div class="shell">
     <header class="nameplate">
       <p class="eyebrow">Senior DevOps Engineer · Dhaka</p>
@@ -61,14 +62,14 @@
       <p class="lede">I keep 70+ services healthy on Azure by day and run a homelab built entirely as code by night.</p>
     </header>
     <nav class="bar" aria-label="Sections">
-      <ul class="tabs nav" id="myTabs" role="tablist">
-        <li role="presentation"><button class="tab active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button" role="tab" aria-controls="personal" aria-selected="true">
+      <ul class="tabs" id="myTabs" role="tablist">
+        <li role="presentation"><button class="tab active" id="personal-tab" type="button" role="tab" aria-controls="personal" aria-selected="true">
           <img src="static/images/person.png" alt="" width="48" height="48"><span class="long">Personal</span><span class="short">About</span></button></li>
-        <li role="presentation"><button class="tab" id="work-experience-tab" data-bs-toggle="tab" data-bs-target="#work-experience" type="button" role="tab" aria-controls="work-experience" aria-selected="false">
+        <li role="presentation"><button class="tab" id="work-experience-tab" type="button" role="tab" aria-controls="work-experience" aria-selected="false">
           <img src="static/images/work.png" alt="" width="48" height="48"><span class="long">Work experience</span><span class="short">Work</span></button></li>
-        <li role="presentation"><button class="tab" id="projects-tab" data-bs-toggle="tab" data-bs-target="#projects" type="button" role="tab" aria-controls="projects" aria-selected="false">
+        <li role="presentation"><button class="tab" id="projects-tab" type="button" role="tab" aria-controls="projects" aria-selected="false">
           <img src="static/images/project.png" alt="" width="48" height="48"><span class="long">Projects</span><span class="short">Projects</span></button></li>
-        <li role="presentation"><button class="tab" id="cv-tab" data-bs-toggle="tab" data-bs-target="#cv" type="button" role="tab" aria-controls="cv" aria-selected="false">
+        <li role="presentation"><button class="tab" id="cv-tab" type="button" role="tab" aria-controls="cv" aria-selected="false">
           <img src="static/images/cv.png" alt="" width="48" height="48"><span class="long">Resume</span><span class="short">Resume</span></button></li>
       </ul>
       <!-- Blog is a separate site: a link, not a tab, so it sits outside the tablist -->
@@ -94,7 +95,8 @@
 
     <!-- Bio -->
     <section class="card sage bio-card">
-      <div class="card-head"><div><p class="eyebrow">About</p><h3>Hello, I'm Shafayat</h3></div></div>
+      <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="about" data-ratio="2.859" data-cratio="1.173"></span><div><p class="eyebrow">About</p><h3>Hello, I'm Shafayat</h3></div></div>
       <div class="card-content bio">
           <p>Bringing in experience in Software Development, DevOps, Site Reliability and Physical Infra across 3+ years. Currently Senior DevOps Engineer at Enosis Solutions, where I gate releases for core client applications, take on-call for incident response, and own observability across 70+ services, mostly on Azure with some AWS and GCP.</p>
           <p>Before that, three years at Chaldal PLC: led PCI DSS compliance to completion, and built and ran the payment infrastructure, handling 5,000+ daily transactions and 140+ Kubernetes deployments across 4 physical datacenters in Bangladesh and Singapore.</p>
@@ -106,11 +108,8 @@
     <!-- Skills: a small bento per slide; every chip links to the tool's own site -->
     <section class="card sand skills-card">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="skills" data-ratio="2.082" data-cratio="1.367"></span>
         <div><p class="eyebrow">Toolkit</p><h3>Skills</h3></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-skills-step="-1" aria-label="Previous skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" data-skills-step="1" aria-label="Next skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
       <div class="card-content">
         <div class="slides">
@@ -220,14 +219,19 @@
         </div>
         <div class="skills-foot">
           <p class="legend"><span><i class="s3" aria-hidden="true"></i>Daily</span><span><i class="s2" aria-hidden="true"></i>Solid</span><span><i class="s1" aria-hidden="true"></i>Familiar</span></p>
-          <p class="count" aria-live="polite">1 of 4</p>
         </div>
+      </div>
+      <div class="card-foot">
+        <button class="arrow" type="button" data-skills-step="-1" aria-label="Previous skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count" aria-live="polite">1 of 4</p>
+        <button class="arrow" type="button" data-skills-step="1" aria-label="Next skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </section>
 
     <!-- Now -->
     <section class="card sea now-card">
-      <div class="card-head"><div><p class="eyebrow">Now · since May 2026</p><h3>Site reliability at Enosis</h3></div></div>
+      <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="now" data-ratio="2.522" data-cratio="1.337"></span><div><p class="eyebrow">Now · since May 2026</p><h3>Site reliability at Enosis</h3></div></div>
       <div class="card-content">
         <p class="sub">For a US healthcare B2B SaaS client: 14,500 customer locations, 175,000 users.</p>
         <p class="sub">Release gates, on-call and root cause analysis, Datadog across 70+ services.</p>
@@ -236,7 +240,8 @@
 
     <!-- Contact -->
     <section class="card contact-card">
-      <div class="card-head"><div><p class="eyebrow">Contact</p><h3>Let's get in touch!</h3></div></div>
+      <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="contact" data-ratio="2.251" data-cratio="1.25"></span><div><p class="eyebrow">Contact</p><h3>Let's get in touch!</h3></div></div>
       <div class="card-content">
         <div class="contact">
             <a href="https://www.linkedin.com/in/shafayat1004/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.6c0-2 1.2-3.1 2.6-3.1S17 11.4 17 13.4V17"/></svg>LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -258,7 +263,8 @@
 
     <!-- Enosis Solutions -->
     <section class="card sage">
-      <div class="card-head"><div><p class="eyebrow">Enosis Solutions · May 2026 – now</p><h3>Senior DevOps Engineer</h3></div></div>
+      <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="enosis" data-ratio="2.003" data-cratio="1.391"></span><div><p class="eyebrow">Enosis Solutions · May 2026 – now</p><h3>Senior DevOps Engineer</h3></div></div>
       <div class="card-content">
         <p class="sub">Site reliability for a US healthcare B2B SaaS client (14,500 customer locations, 175,000 users)</p>
         <ul>
@@ -275,7 +281,8 @@
 
     <!-- Chaldal PLC -->
     <section class="card sand">
-      <div class="card-head"><div><p class="eyebrow">Chaldal PLC · Feb 2023 – Apr 2026</p><h3>Infrastructure Engineer (L3) &middot; Software Engineer</h3></div></div>
+      <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="chaldal" data-ratio="2.398" data-cratio="1.221"></span><div><p class="eyebrow">Chaldal PLC · Feb 2023 – Apr 2026</p><h3>Infrastructure Engineer (L3) &middot; Software Engineer</h3></div></div>
       <div class="card-content">
         <p class="sub">Payments and infrastructure team</p>
         <p class="sub">Infrastructure Engineer L3, Jan 2025 – Apr 2026 &middot; Software Engineer, Feb 2023 – Dec 2024</p>
@@ -293,7 +300,8 @@
 
     <!-- Teaching Position -->
     <section class="card sea">
-      <div class="card-head"><div><p class="eyebrow">Chittagong International School · Sept 2018 – June 2019</p><h3>Physics Teacher</h3></div></div>
+      <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="physics" data-ratio="2.086" data-cratio="1.396"></span><div><p class="eyebrow">Chittagong International School · Sept 2018 – June 2019</p><h3>Physics Teacher</h3></div></div>
       <div class="card-content">
         <ul>
           <li>Fulltime teacher of Physics, Grade 6 to 9</li>
@@ -319,6 +327,7 @@
     <!-- agent-os -->
     <section class="card project sea">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="agent-os" data-ratio="2.033" data-cratio="1.311"></span>
         <div><p class="eyebrow">Open source · 2026</p><h3>agent-os</h3></div>
       </div>
       <div class="card-content">
@@ -337,43 +346,40 @@
     <!-- Dorbar Dekchi Tracker -->
     <section class="card project sage">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="dorbar" data-ratio="2.07" data-cratio="1.094"></span>
         <div><p class="eyebrow">Freelance · 2026</p><h3>Dorbar Dekchi Tracker</h3></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-bs-target="#project-dorbar" data-bs-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" data-bs-target="#project-dorbar" data-bs-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
       <div class="card-content">
-        <div id="project-dorbar" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-dorbar" class="carousel" data-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal1">
-                <img class="img-container d-block w-100" src="static/images/dorbar-photo-1-thumb.webp" width="500" height="282" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Volunteers carrying numbered dekchi pots between rows of cooking fires">
+              <button type="button" aria-haspopup="dialog" aria-controls="dorbarModal1">
+                <img class="img-container" src="static/images/dorbar-photo-1-thumb.webp" width="500" height="282" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Volunteers carrying numbered dekchi pots between rows of cooking fires">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal2">
-                <img class="img-container d-block w-100" src="static/images/dorbar-photo-2-thumb.webp" width="500" height="282" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Hundreds of numbered dekchi pots lined up on the kitchen floor">
+              <button type="button" aria-haspopup="dialog" aria-controls="dorbarModal2">
+                <img class="img-container" src="static/images/dorbar-photo-2-thumb.webp" width="500" height="282" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Hundreds of numbered dekchi pots lined up on the kitchen floor">
               </button>
             </div>
             <div class="carousel-item phone-shots">
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal3">
-                <img class="img-container d-block w-100" src="static/images/dorbar-phone-scanner-thumb.webp" width="360" height="781" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Phone scanner in Bengali: scan a pot's QR code or type its number">
+              <button type="button" aria-haspopup="dialog" aria-controls="dorbarModal3">
+                <img class="img-container" src="static/images/dorbar-phone-scanner-thumb.webp" width="360" height="781" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Phone scanner in Bengali: scan a pot's QR code or type its number">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal4">
-                <img class="img-container d-block w-100" src="static/images/dorbar-phone-dashboard-thumb.webp" width="360" height="781" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on a phone: pot counts per camp, coloured by how much food has arrived">
+              <button type="button" aria-haspopup="dialog" aria-controls="dorbarModal4">
+                <img class="img-container" src="static/images/dorbar-phone-dashboard-thumb.webp" width="360" height="781" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on a phone: pot counts per camp, coloured by how much food has arrived">
               </button>
             </div>
             <div class="carousel-item">
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal5">
-                <img class="img-container d-block w-100" src="static/images/dorbar-dashboard-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on the TV screens: totals and every camp's pot count">
+              <button type="button" aria-haspopup="dialog" aria-controls="dorbarModal5">
+                <img class="img-container" src="static/images/dorbar-dashboard-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on the TV screens: totals and every camp's pot count">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal6">
-                <img class="img-container d-block w-100" src="static/images/dorbar-map-editor-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Map editor: the camps drawn on the venue map">
+              <button type="button" aria-haspopup="dialog" aria-controls="dorbarModal6">
+                <img class="img-container" src="static/images/dorbar-map-editor-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Map editor: the camps drawn on the venue map">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal7">
-                <img class="img-container d-block w-100" src="static/images/dorbar-admin-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Admin panel in Bengali: camps grouped by distribution area">
+              <button type="button" aria-haspopup="dialog" aria-controls="dorbarModal7">
+                <img class="img-container" src="static/images/dorbar-admin-thumb.webp" width="500" height="325" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Admin panel in Bengali: camps grouped by distribution area">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dorbarModal8">
-                <img class="img-container d-block w-100" src="static/images/dorbar-tv-thumb.webp" width="500" height="301" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Google TV sign-in: the TV shows a pairing code to enter on a phone">
+              <button type="button" aria-haspopup="dialog" aria-controls="dorbarModal8">
+                <img class="img-container" src="static/images/dorbar-tv-thumb.webp" width="500" height="301" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Google TV sign-in: the TV shows a pairing code to enter on a phone">
               </button>
             </div>
             <div class="carousel-item">
@@ -389,140 +395,142 @@
             </div>
           </div>
         </div>
-        <div class="modal fade fullscreen-image-modal" id="dorbarModal1" tabindex="-1" aria-labelledby="dorbarModal1Label" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="dorbarModal1" tabindex="-1" aria-labelledby="dorbarModal1Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="dorbarModal1Label">Dorbar Dekchi Tracker: The kitchen</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/dorbar-photo-1.webp" class="d-block w-100" width="800" height="450" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Volunteers carrying numbered dekchi pots between rows of cooking fires">
+                      <img src="static/images/dorbar-photo-1.webp" width="800" height="450" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Volunteers carrying numbered dekchi pots between rows of cooking fires">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="dorbarModal2" tabindex="-1" aria-labelledby="dorbarModal2Label" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="dorbarModal2" tabindex="-1" aria-labelledby="dorbarModal2Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="dorbarModal2Label">Dorbar Dekchi Tracker: 800 pots, each with a number</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/dorbar-photo-2.webp" class="d-block w-100" width="800" height="450" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Hundreds of numbered dekchi pots lined up on the kitchen floor">
+                      <img src="static/images/dorbar-photo-2.webp" width="800" height="450" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Hundreds of numbered dekchi pots lined up on the kitchen floor">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="dorbarModal3" tabindex="-1" aria-labelledby="dorbarModal3Label" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="dorbarModal3" tabindex="-1" aria-labelledby="dorbarModal3Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="dorbarModal3Label">Dorbar Dekchi Tracker: Volunteer's scanner</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/dorbar-phone-scanner.webp" class="d-block w-100" width="1179" height="2556" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Phone scanner in Bengali: scan a pot's QR code or type its number">
+                      <img src="static/images/dorbar-phone-scanner.webp" width="1179" height="2556" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Phone scanner in Bengali: scan a pot's QR code or type its number">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="dorbarModal4" tabindex="-1" aria-labelledby="dorbarModal4Label" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="dorbarModal4" tabindex="-1" aria-labelledby="dorbarModal4Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="dorbarModal4Label">Dorbar Dekchi Tracker: Live dashboard on a phone</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/dorbar-phone-dashboard.webp" class="d-block w-100" width="1179" height="2556" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on a phone: pot counts per camp, coloured by how much food has arrived">
+                      <img src="static/images/dorbar-phone-dashboard.webp" width="1179" height="2556" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on a phone: pot counts per camp, coloured by how much food has arrived">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="dorbarModal5" tabindex="-1" aria-labelledby="dorbarModal5Label" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="dorbarModal5" tabindex="-1" aria-labelledby="dorbarModal5Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="dorbarModal5Label">Dorbar Dekchi Tracker: Live dashboard on the TV screens</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/dorbar-dashboard.webp" class="d-block w-100" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on the TV screens: totals and every camp's pot count">
+                      <img src="static/images/dorbar-dashboard.webp" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Live dashboard on the TV screens: totals and every camp's pot count">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="dorbarModal6" tabindex="-1" aria-labelledby="dorbarModal6Label" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="dorbarModal6" tabindex="-1" aria-labelledby="dorbarModal6Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="dorbarModal6Label">Dorbar Dekchi Tracker: Map editor</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/dorbar-map-editor.webp" class="d-block w-100" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Map editor: the camps drawn on the venue map">
+                      <img src="static/images/dorbar-map-editor.webp" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Map editor: the camps drawn on the venue map">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="dorbarModal7" tabindex="-1" aria-labelledby="dorbarModal7Label" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="dorbarModal7" tabindex="-1" aria-labelledby="dorbarModal7Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="dorbarModal7Label">Dorbar Dekchi Tracker: Admin panel</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/dorbar-admin.webp" class="d-block w-100" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Admin panel in Bengali: camps grouped by distribution area">
+                      <img src="static/images/dorbar-admin.webp" width="800" height="519" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Admin panel in Bengali: camps grouped by distribution area">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="dorbarModal8" tabindex="-1" aria-labelledby="dorbarModal8Label" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="dorbarModal8" tabindex="-1" aria-labelledby="dorbarModal8Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="dorbarModal8Label">Dorbar Dekchi Tracker: Pairing a TV display</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/dorbar-tv.webp" class="d-block w-100" width="800" height="481" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Google TV sign-in: the TV shows a pairing code to enter on a phone">
+                      <img src="static/images/dorbar-tv.webp" width="800" height="481" loading="lazy" decoding="async" alt="Dorbar Dekchi Tracker: Google TV sign-in: the TV shows a pairing code to enter on a phone">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
+      </div>
+      <div class="card-foot">
+        <button class="arrow" type="button" aria-controls="project-dorbar" data-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count">1 of 4</p>
+        <button class="arrow" type="button" aria-controls="project-dorbar" data-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </section>
 
     <!-- BGP Bangladesh -->
     <section class="card project sand">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="bgp" data-ratio="2.086" data-cratio="1.0"></span>
         <div><p class="eyebrow">Open data · 2026</p><h3>BGP Bangladesh</h3></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-bs-target="#project-bgp" data-bs-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" data-bs-target="#project-bgp" data-bs-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
       <div class="card-content">
-        <div id="project-bgp" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-bgp" class="carousel" data-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal1">
-                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-1-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Layered View: how networks in Bangladesh reach the world, grouped as local companies, gateways and international networks">
+              <button type="button" aria-haspopup="dialog" aria-controls="bgpModal1">
+                <img class="img-container" src="static/images/bgp-bangladesh-1-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Layered View: how networks in Bangladesh reach the world, grouped as local companies, gateways and international networks">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal2">
-                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-2-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Network Graph: about 1,600 networks as circles, linked from local companies through gateways to networks abroad">
+              <button type="button" aria-haspopup="dialog" aria-controls="bgpModal2">
+                <img class="img-container" src="static/images/bgp-bangladesh-2-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Network Graph: about 1,600 networks as circles, linked from local companies through gateways to networks abroad">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal3">
-                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-3-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Gateway Ranking: the gateways ranked by the routes they carry">
+              <button type="button" aria-haspopup="dialog" aria-controls="bgpModal3">
+                <img class="img-container" src="static/images/bgp-bangladesh-3-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Gateway Ranking: the gateways ranked by the routes they carry">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal4">
-                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-4-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Country Origins: the countries where the networks reaching Bangladesh are registered">
+              <button type="button" aria-haspopup="dialog" aria-controls="bgpModal4">
+                <img class="img-container" src="static/images/bgp-bangladesh-4-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Country Origins: the countries where the networks reaching Bangladesh are registered">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bgpModal5">
-                <img class="img-container d-block w-100" src="static/images/bgp-bangladesh-5-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Data Table: every network with its ASN, category, routes and share">
+              <button type="button" aria-haspopup="dialog" aria-controls="bgpModal5">
+                <img class="img-container" src="static/images/bgp-bangladesh-5-thumb.webp" width="900" height="563" loading="lazy" decoding="async" alt="BGP Bangladesh Data Table: every network with its ASN, category, routes and share">
               </button>
             </div>
             <div class="carousel-item">
@@ -541,89 +549,95 @@
         <!--######################-->
         <!-- BGP Modal 1 -->
         <!--######################-->
-        <div class="modal fade fullscreen-image-modal" id="bgpModal1" tabindex="-1" aria-labelledby="bgpModal1Label" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="bgpModal1" tabindex="-1" aria-labelledby="bgpModal1Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="bgpModal1Label">BGP Bangladesh: Layered View</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/bgp-bangladesh-1.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Layered View: how networks in Bangladesh reach the world, grouped as local companies, gateways and international networks">
+                      <img src="static/images/bgp-bangladesh-1.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Layered View: how networks in Bangladesh reach the world, grouped as local companies, gateways and international networks">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
         <!--######################-->
         <!-- BGP Modal 2 -->
         <!--######################-->
-        <div class="modal fade fullscreen-image-modal" id="bgpModal2" tabindex="-1" aria-labelledby="bgpModal2Label" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="bgpModal2" tabindex="-1" aria-labelledby="bgpModal2Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="bgpModal2Label">BGP Bangladesh: Network Graph</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/bgp-bangladesh-2.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Network Graph: about 1,600 networks as circles, linked from local companies through gateways to networks abroad">
+                      <img src="static/images/bgp-bangladesh-2.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Network Graph: about 1,600 networks as circles, linked from local companies through gateways to networks abroad">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
         <!--######################-->
         <!-- BGP Modal 3 -->
         <!--######################-->
-        <div class="modal fade fullscreen-image-modal" id="bgpModal3" tabindex="-1" aria-labelledby="bgpModal3Label" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="bgpModal3" tabindex="-1" aria-labelledby="bgpModal3Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="bgpModal3Label">BGP Bangladesh: Gateway Ranking</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/bgp-bangladesh-3.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Gateway Ranking: the gateways ranked by the routes they carry">
+                      <img src="static/images/bgp-bangladesh-3.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Gateway Ranking: the gateways ranked by the routes they carry">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
         <!--######################-->
         <!-- BGP Modal 4 -->
         <!--######################-->
-        <div class="modal fade fullscreen-image-modal" id="bgpModal4" tabindex="-1" aria-labelledby="bgpModal4Label" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="bgpModal4" tabindex="-1" aria-labelledby="bgpModal4Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="bgpModal4Label">BGP Bangladesh: Country Origins</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/bgp-bangladesh-4.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Country Origins: the countries where the networks reaching Bangladesh are registered">
+                      <img src="static/images/bgp-bangladesh-4.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Country Origins: the countries where the networks reaching Bangladesh are registered">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
         <!--######################-->
         <!-- BGP Modal 5 -->
         <!--######################-->
-        <div class="modal fade fullscreen-image-modal" id="bgpModal5" tabindex="-1" aria-labelledby="bgpModal5Label" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="bgpModal5" tabindex="-1" aria-labelledby="bgpModal5Label">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="bgpModal5Label">BGP Bangladesh: Data Table</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/bgp-bangladesh-5.webp" class="d-block w-100" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Data Table: every network with its ASN, category, routes and share">
+                      <img src="static/images/bgp-bangladesh-5.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="BGP Bangladesh Data Table: every network with its ASN, category, routes and share">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
+      </div>
+      <div class="card-foot">
+        <button class="arrow" type="button" aria-controls="project-bgp" data-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count">1 of 2</p>
+        <button class="arrow" type="button" aria-controls="project-bgp" data-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </section>
 
     <!-- Card Vault -->
     <section class="card project paper">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="card-vault" data-ratio="2.043" data-cratio="0.978"></span>
         <div><p class="eyebrow">Chaldal · 2025</p><h3>Card Vault: PCI DSS Compliance</h3></div>
       </div>
       <div class="card-content">
@@ -639,6 +653,7 @@
     <!-- Microservice Architecture Enhancement -->
     <section class="card project sea">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="microservices" data-ratio="1.828" data-cratio="1.056"></span>
         <div><p class="eyebrow">Chaldal · 2024</p><h3>Microservice Architecture Enhancement</h3></div>
       </div>
       <div class="card-content">
@@ -654,6 +669,7 @@
     <!-- Maker-Checker Refactor -->
     <section class="card project sage">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="maker-checker" data-ratio="2.36" data-cratio="1.4"></span>
         <div><p class="eyebrow">Chaldal · 2024</p><h3>Maker-Checker Refactor and Activity Log</h3></div>
       </div>
       <div class="card-content">
@@ -669,6 +685,7 @@
     <!-- ChaldalPay Transaction System -->
     <section class="card project sand">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="chaldalpay" data-ratio="1.742" data-cratio="1.378"></span>
         <div><p class="eyebrow">Chaldal · 2023 – 2024</p><h3>ChaldalPay Transaction System</h3></div>
       </div>
       <div class="card-content">
@@ -685,27 +702,22 @@
     <!-- IoT Hydroponics -->
     <section class="card project paper">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="greenhouse" data-ratio="2.479" data-cratio="1.317"></span>
         <div><p class="eyebrow">2022</p><h3>IOT-Based Greenhouse Hydroponics System</h3></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-bs-target="#project-1" data-bs-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" data-bs-target="#project-1" data-bs-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
       <div class="card-content">
-        <div id="project-1" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-1" class="carousel" data-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/Lt4quiaEBFU" title="IOT Based Greenhouse Hydroponics System" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="carousel-item">
               <!-- Button trigger modal -->
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-              data-bs-target="#blockdiagramModal">
-                <img class="img-container d-block w-100" src="static/images/hydroponics_blockdiagram.webp" width="405" height="327" loading="lazy" decoding="async" alt="Hydroponics system Blockdiagram">
+              <button type="button" aria-haspopup="dialog" aria-controls="blockdiagramModal">
+                <img class="img-container" src="static/images/hydroponics_blockdiagram.webp" width="405" height="327" loading="lazy" decoding="async" alt="Hydroponics system Blockdiagram">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-              data-bs-target="#flowchartModal">
-                <img class="img-container d-block w-100" src="static/images/hydroponics_flowchart.webp" width="531" height="694" loading="lazy" decoding="async" alt="Hydroponics system Flowchart">
+              <button type="button" aria-haspopup="dialog" aria-controls="flowchartModal">
+                <img class="img-container" src="static/images/hydroponics_flowchart.webp" width="531" height="694" loading="lazy" decoding="async" alt="Hydroponics system Flowchart">
               </button>
             </div>
             <div class="carousel-item">
@@ -722,50 +734,50 @@
         <!--######################-->
         <!-- Block Diagram Image-->
         <!--######################-->
-        <div class="modal fade fullscreen-image-modal" id="blockdiagramModal" tabindex="-1"
-            aria-labelledby="blockdiagramModalLabel" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="blockdiagramModal" tabindex="-1" aria-labelledby="blockdiagramModalLabel">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="blockdiagramModalLabel">Block Diagram</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/hydroponics_blockdiagram.webp" class="d-block w-100" width="405" height="327" loading="lazy" decoding="async" alt="Hydroponics system Blockdiagram">
+                      <img src="static/images/hydroponics_blockdiagram.webp" width="405" height="327" loading="lazy" decoding="async" alt="Hydroponics system Blockdiagram">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
         <!--######################-->
         <!-- Flowchart MODAL Image-->
         <!--######################-->
-        <div class="modal fade fullscreen-image-modal" id="flowchartModal" tabindex="-1"
-            aria-labelledby="flowchartModalLabel" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="flowchartModal" tabindex="-1" aria-labelledby="flowchartModalLabel">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="flowchartModalLabel">Flowchart</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/hydroponics_flowchart.webp" class="d-block w-100" width="531" height="694" loading="lazy" decoding="async" alt="Hydroponics system Flowchart">
+                      <img src="static/images/hydroponics_flowchart.webp" width="531" height="694" loading="lazy" decoding="async" alt="Hydroponics system Flowchart">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
+      </div>
+      <div class="card-foot">
+        <button class="arrow" type="button" aria-controls="project-1" data-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count">1 of 3</p>
+        <button class="arrow" type="button" aria-controls="project-1" data-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </section>
 
     <section class="card project sea">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="enrollment" data-ratio="2.435" data-cratio="1.19"></span>
         <div><p class="eyebrow">Course project · 2021</p><h3>Student Enrollment Analysis System</h3></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-bs-target="#project-2" data-bs-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" data-bs-target="#project-2" data-bs-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
       <div class="card-content">
-        <div id="project-2" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-2" class="carousel" data-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <iframe loading="lazy" src="https://www.youtube.com/embed/olExNtIXbC8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -789,18 +801,20 @@
           </div>
         </div>
       </div>
+      <div class="card-foot">
+        <button class="arrow" type="button" aria-controls="project-2" data-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count">1 of 3</p>
+        <button class="arrow" type="button" aria-controls="project-2" data-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </section>
 
     <section class="card project sage">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="band" data-ratio="2.001" data-cratio="1.221"></span>
         <div><p class="eyebrow">Course project · 2021</p><h3>Website For A Band</h3></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-bs-target="#project-band" data-bs-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" data-bs-target="#project-band" data-bs-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
       <div class="card-content">
-        <div id="project-band" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-band" class="carousel" data-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/zyG38ALUM24" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -820,31 +834,33 @@
           </div>
         </div>
       </div>
+      <div class="card-foot">
+        <button class="arrow" type="button" aria-controls="project-band" data-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count">1 of 2</p>
+        <button class="arrow" type="button" aria-controls="project-band" data-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </section>
 
     <section class="card project sand">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="peer-support" data-ratio="1.729" data-cratio="1.4"></span>
         <div><p class="eyebrow">2021</p><h3>Peer Support</h3></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-bs-target="#project-peer" data-bs-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" data-bs-target="#project-peer" data-bs-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
       <div class="card-content">
-        <div id="project-peer" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-peer" class="carousel" data-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reportModal">
-                <img class="img-container d-block w-100" src="static/images/peer-support-72-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Report">
+              <button type="button" aria-haspopup="dialog" aria-controls="reportModal">
+                <img class="img-container" src="static/images/peer-support-72-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Report">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reportManagementModal">
-                <img class="img-container d-block w-100" src="static/images/peer-support-70-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Report Management">
+              <button type="button" aria-haspopup="dialog" aria-controls="reportManagementModal">
+                <img class="img-container" src="static/images/peer-support-70-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Report Management">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newQuestionnaireModal">
-                <img class="img-container d-block w-100" src="static/images/peer-support-71-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: New Questionnaire">
+              <button type="button" aria-haspopup="dialog" aria-controls="newQuestionnaireModal">
+                <img class="img-container" src="static/images/peer-support-71-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: New Questionnaire">
               </button>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#leaveApplicationModal">
-                <img class="img-container d-block w-100" src="static/images/peer-support-45-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Leave Application">
+              <button type="button" aria-haspopup="dialog" aria-controls="leaveApplicationModal">
+                <img class="img-container" src="static/images/peer-support-45-thumb.webp" width="900" height="507" loading="lazy" decoding="async" alt="Peer Support: Leave Application">
               </button>
             </div>
             <div class="carousel-item">
@@ -863,71 +879,73 @@
             </div>
           </div>
         </div>
-        <div class="modal fade fullscreen-image-modal" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+        <dialog class="modal fullscreen-image-modal" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="reportModalLabel">Manual Reporting</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/peer-support-72.webp" class="d-block w-100" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Report">
+                      <img src="static/images/peer-support-72.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Report">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="reportManagementModal" tabindex="-1" aria-labelledby="reportManagementModalLabel" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="reportManagementModal" tabindex="-1" aria-labelledby="reportManagementModalLabel">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="reportManagementModalLabel">Report Management</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/peer-support-70.webp" class="d-block w-100" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Report Management">
+                      <img src="static/images/peer-support-70.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Report Management">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="newQuestionnaireModal" tabindex="-1" aria-labelledby="newQuestionnaireModalLabel" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="newQuestionnaireModal" tabindex="-1" aria-labelledby="newQuestionnaireModalLabel">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="newQuestionnaireModalLabel">Making New Questionnaire</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/peer-support-71.webp" class="d-block w-100" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: New Questionnaire">
+                      <img src="static/images/peer-support-71.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: New Questionnaire">
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="modal fade fullscreen-image-modal" id="leaveApplicationModal" tabindex="-1" aria-labelledby="leaveApplicationModalLabel" aria-hidden="true">
+        </dialog>
+        <dialog class="modal fullscreen-image-modal" id="leaveApplicationModal" tabindex="-1" aria-labelledby="leaveApplicationModalLabel">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <div class="viewer-text"><h5 class="modal-title" id="leaveApplicationModalLabel">Viewing Leave Application</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-close aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <img src="static/images/peer-support-45.webp" class="d-block w-100" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Leave Application">
+                      <img src="static/images/peer-support-45.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Peer Support: Leave Application">
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
+      </div>
+      <div class="card-foot">
+        <button class="arrow" type="button" aria-controls="project-peer" data-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count">1 of 2</p>
+        <button class="arrow" type="button" aria-controls="project-peer" data-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </section>
 
     <section class="card project paper">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="weather" data-ratio="2.312" data-cratio="1.167"></span>
         <div><p class="eyebrow">Course project · 2021</p><h3>Weather Forecast Website</h3></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-bs-target="#project-weather" data-bs-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" data-bs-target="#project-weather" data-bs-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </div>
       <div class="card-content">
-        <div id="project-weather" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="10000">
+        <div id="project-weather" class="carousel" data-interval="10000">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <iframe loading="lazy" width="1054" height="593" src="https://www.youtube.com/embed/2Pd79YzlmBg" title="Weather Forecast Website using PHP/OpenWeatherMap" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -943,6 +961,11 @@
           </div>
         </div>
       </div>
+      <div class="card-foot">
+        <button class="arrow" type="button" aria-controls="project-weather" data-slide="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="count">1 of 2</p>
+        <button class="arrow" type="button" aria-controls="project-weather" data-slide="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </section>
 
   </div>
@@ -956,30 +979,67 @@
     <h2 class="visually-hidden">Resume</h2>
     <section class="card resume">
       <div class="card-head">
+        <span class="etching" aria-hidden="true" data-art="resume" data-ratio="1.74" data-cratio="1.182"></span>
         <div><p class="eyebrow">View, print or save as PDF</p><h3>Resume</h3></div>
-        <div class="resume-actions" role="group" aria-label="Resume actions">
-          <button class="card-link" type="button" id="cv-print-btn">Print</button>
-          <button class="card-link" type="button" id="cv-download-btn">Download PDF</button>
-        </div>
       </div>
       <div class="card-content">
-        <iframe loading="lazy"
-          id="cv-iframe"
-          src="static/resume.html"
-          title="Mir Shafayat Ahmed Resume"
-        ></iframe>
+        <!-- an A4 sheet, scaled to the card (fit.js) -->
+        <div class="frames" data-gallery="resumeModal1 resumeModal2">
+          <div class="sheet shown">
+            <iframe loading="lazy"
+              id="cv-iframe"
+              src="static/resume.html?v=glass-1"
+              title="Mir Shafayat Ahmed Resume"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+      <!-- the resume's bar: print at one end, the PDF at the other, the page arrows (fit.js) together in the middle -->
+      <div class="card-foot resume-foot" role="group" aria-label="Resume actions">
+        <button class="arrow labelled" type="button" id="cv-print-btn" aria-label="Print the resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><path d="M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-5A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 14h10v7H7z"/></svg><span>Print</span></button>
+        <button class="arrow labelled" type="button" id="cv-download-btn" aria-label="Download the resume as a PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg><span><span class="long">Download </span>PDF</span></button>
       </div>
     </section>
+    <!-- the resume's pages full screen, as printed (tools/resume-render.sh renders them from resume.pdf); a tap on
+         the sheet opens the page it shows, the viewer steps between the pages (data-gallery) -->
+    <dialog class="modal fullscreen-image-modal" id="resumeModal1" tabindex="-1" aria-labelledby="resumeModal1Label">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="viewer-text"><h5 class="modal-title" id="resumeModal1Label">Resume: page 1</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
+                    <button type="button" class="btn-close" data-close aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <img src="static/images/resume-page-1.webp" width="2479" height="3508" loading="lazy" decoding="async" alt="Resume, page 1 of 2: summary, technical skills and professional experience">
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="modal fullscreen-image-modal" id="resumeModal2" tabindex="-1" aria-labelledby="resumeModal2Label">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="viewer-text"><h5 class="modal-title" id="resumeModal2Label">Resume: page 2</h5><p class="viewer-sub"><span class="viewer-hint"><span class="touch-only">Pinch or double-tap to zoom</span><span class="mouse-only">Scroll to zoom</span></span></p></div>
+                    <button type="button" class="btn-close" data-close aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <img src="static/images/resume-page-2.webp" width="2479" height="3508" loading="lazy" decoding="async" alt="Resume, page 2 of 2: personal projects, education, certifications, languages and interests">
+                </div>
+            </div>
+        </div>
+    </dialog>
   </div>
 
 </div>
 </main>
   </div>
 
-<script src="bootstrap.js"></script>
-<script src="main.js"></script>
-<script src="static/js/zoomable-modal.js"></script>
-<script src="static/js/image-gallery.js"></script>
+<script src="static/js/ui.js?v=glass-1"></script>
+<script src="main.js?v=glass-1"></script>
+<script src="static/js/zoomable-modal.js?v=glass-1"></script>
+<script src="static/js/image-gallery.js?v=glass-1"></script>
+<script src="static/js/fit.js?v=glass-1"></script>
+<script src="static/js/glass.js?v=glass-1"></script>
 </body>
 
 </html>

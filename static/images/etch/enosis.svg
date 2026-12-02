@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="307 15.75 359 179.25" data-compact="411 14 256 184" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>CI/CD pipeline loop</title>
+  <desc>Picture of an infinity-shaped pipeline track with stage boxes, a release gate barrier and a cloud.</desc>
+  <defs>
+    <!-- paper grain: a noise tile, laid over the drawing only (luminance mask of the drawing itself) -->
+    <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><image href="data:image/png;base64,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" width="32" height="32"/></pattern>
+    <mask id="paper" maskUnits="userSpaceOnUse" x="297" y="5.75" width="379" height="199.25"><use href="#art"/></mask>
+    <!-- the cut's wall: the drawing's silhouette (alpha) in the card's house colour -->
+    <mask id="shape" maskUnits="userSpaceOnUse" x="297" y="5.75" width="379" height="199.25" style="mask-type: alpha"><use href="#art"/></mask>
+  </defs>
+  <rect x="297" y="5.75" width="379" height="199.25" fill="#14453a" fill-opacity="0.3" mask="url(#shape)" transform="translate(-2 -3)"/>
+  <g id="art">
+  <g>
+
+    <ellipse cx="337" cy="156" rx="24" ry="4" fill="#d8d0b9"/>
+    <path d="M540.0 130.0C525.6 108.4 506.0 94.6 486.8 88.5M445.5 88.5C430.4 94.6 420.0 108.4 420.0 130.0M420.0 130.0C420.0 151.6 430.4 165.4 445.5 171.5M486.8 171.5C506.0 165.4 525.6 151.6 540.0 130.0M540.0 130.0C554.4 108.4 574.0 94.6 593.2 88.5M634.5 88.5C649.6 94.6 660.0 108.4 660.0 130.0M660.0 130.0C660.0 151.6 649.6 165.4 634.5 171.5M593.2 171.5C574.0 165.4 554.4 151.6 540.0 130.0" stroke="#6e826c" stroke-width="3.4"/>
+    <g stroke="#6e826c" stroke-width="3.4"><rect x="445" y="71" width="40" height="28" rx="5" fill="#d1dfdb"/><rect x="445" y="161" width="40" height="28" rx="5" fill="#e4ebe6"/><rect x="595" y="71" width="40" height="28" rx="5" fill="#d1dfdb"/><rect x="595" y="161" width="40" height="28" rx="5" fill="#e6d9b5"/>
+      <path d="M590 56c-14 0-20-12-14-22 6-8 14-8 20-2 4-12 22-14 28-2 14-4 24 10 16 22-2 4-8 4-8 4z" fill="#e4ebe6"/>
+    </g>
+    <path d="M607 85l6 6 10-12" stroke="#6e826c" stroke-width="2.6"/>
+    <g stroke="#a2a183" stroke-width="3.2">
+      <path d="M348 124h72v12h-72z" fill="#efe8d6" stroke-width="2.6"/>
+      <path d="M366 136l10-12M384 136l10-12M402 136l10-12" stroke-width="2.2"/>
+      <rect x="326" y="108" width="22" height="46" rx="4" fill="#e6d9b5"/>
+    </g>
+    <circle cx="337" cy="119" r="4" fill="#ae593f"/>
+  </g>
+  </g>
+  <rect x="297" y="5.75" width="379" height="199.25" fill="url(#grain)" mask="url(#paper)"/>
+</svg>

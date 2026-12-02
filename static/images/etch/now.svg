@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="314 24 406 161" data-compact="308 24 214 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Monitor, pager and gauge</title>
+  <desc>Picture of a monitor with a heartbeat latency line, a gauge with a needle and a phone showing an alert bell.</desc>
+  <defs>
+    <!-- paper grain: a noise tile, laid over the drawing only (luminance mask of the drawing itself) -->
+    <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAGeElEQVR42n1X/3NVxRX/5CXckBsSkiAXCBFCEwwhRZBDKbQKIe2pPJnDm/FNx7+xP+SH5870te602GFs1bq2Km3E1hkxBGFxwCIsZiFJfznLrHcS7i/33LN7vn+9wBaPML2Qwf3CdEphicH/QuF03sjgM1vwa8XgLyncl+43hOmsMDX1oDcRLHa6O4XpoH6uAqgU7rZbzb8qvE+YGsa6dQCHhGkYgIvBXxSmc8K0I9Nho91qvqPwMzl9AJYBLMXg54qy+pcq0lOU1ZfJOmPdegz+bwBaRVl1hAnC9AaALwG8COBDADeMdevC1FeU1R8yy38F4E8A/gJgTZjGAXxnrEMM/pe5iyBMCwAQg++pu0+Y9jwnXIcz+JXa2X59T8bgWwrPpXD1CdMxAPeNdTeFaQUAirLayGI8DcComyFM5wHcBHDXWPcAAIx1/1FBt4x1/8gVWOx019qt5giA5XaruaHooRj8kXar+X7DWPcZgBSrQWHqUUE/B9AD4Im6OTFcB3AfwIPMym0ABo11GxnuJAC0W81jxrrvAAwZ627o8Y2irD431gEx+FklmK25bj4G/1b2vZCFam+GPyVMJEzbU/7UQxSD/2kMvl+YKmE6mp81irJaEqZBY92SMjgbgz9urHu33Wpeye4O6JuMdbcz/DKAylj3gzCNAhiuGdIoyupaUVarAMYBXBemw8JUpgtHhemFVILCNKia9j4n6ebyHpESNdV4rUe8ksox5xmDLzdj/Iwwt0CYzsTg28KUh2xU3xPCNKPwSBIkTLs1Yev8JlSBi8K00Fc7nzfWvVvDzQD4pCir94WpLMpqSfGnAfwRQGGsu6648wA6xro1AHdj8FeLskqCdwB4DOCmMF141iti8BSDP5trJ0wsTKPCtEu/XxemSuEis2Y2eU2YjgnTvOIvx+ALhcdi8Ls3ScxmYnKwFrOdeRMRphNK8NvNslxLcLNw9sXg38xCO6zwnjzMqebHADw21j1OQmo1PQzgJQD3FjvdJ0VZLWdnJQACcNVYlytwAsBnxro1Yeo31q1mBswCWDLWbTS0k93LhBOAfmHiTMBTAJ8DeJwL12faWHe17oHFTrdU4XuMdavJajUsAJhDvTT0eyAG/+oWbj29GT7lUO4xYZqLwR/Siihi8Nvy8NWrLcWpN3VELb+GwnnnO59iGYOf09K8mCXp5VpOncxoe+o504jBpyl3HMDJ1BEB9Op4HTPW3Y7Bn1L8Ax2xB9ut5rfGOrRbzfsA/qexflvvHRamHca6j2PwbyiuNNY9EaZ9SdlGUVZ3hOkAgP8a6/4uTAPCNAVgXYl+phPyIw3BP3X2fwjgkcb1AwBrAGLm2vvGuodK+3udFY+EaWax031Z6d6GMG0XpkPCNLhJzI/nK5owHYnBv5zhXs/CN17rIZeE6UKN30Kqf2E6LUzzOeFeZSQZwXStQT2bF/reLUz7hGlSmKbTapf3l1qyXqr3mjwrLwC4ktdyrX+vANgF4Nt0RwfRGoBzi53ualFW72kZrxrrrmVJuLLY6d5pt5r9evash6Qsh7HuigpADP5o3nIBTAAYATC72OmOKc1ryuwpgPWirN7Tu98b666pN/uNdR8DuNtuNae0GU1lfNdyKyeFSbJymkglk5TJ3vMx+N6MlvNyFaafbDXKY/A79c6LwrSz3td3Aeg31t0Spglj3c28hgGMaVecBjCsXsvPNwAcMNZ9rTviuFbNIWPdF3pvCEBY7HRRlNVa0mooHyJpfGpHQwz+1/ngyXaBgRj86WzhGNiig54RphNa4nu14Y0K086eGPxrRVld1czeD+ArtbJMdazz4FUAt411nypuO4AfjHUQpuPGuk9UkYeaM3c1b0a0qf1bq+gwgGVj3SNhKnoUuZZnfwx+vCirWyroJWPdFzH4y+1W81MA93Qj3q57YEOFjOqPyrBuwCuZB5JiqE3MbT9ymzBNJffG4Cf1zdn5kK7rEKaFbIUvY/BDm+yDfc9JxgPCdK4BYDIboTMAhrR9fiVMRVFWNmP2yFj3gQr4s7FuQ5hGjHWhKKvvAaQf021q7VPdmo6ktT09RVl9DeBOPVkGs0m4Pwb/lq7QB4WJY/B9Wes9GoMv87GaNuTM7cnaqU0WXRamXX2q2SiAQrtd+ntdKcrqdypgbLHTdUVZPdXzUwA+SgunMv2Nse6dGPxMUVbXjXUPlban3Wp+k1q3blVrybP/B2StOcvYWEjgAAAAAElFTkSuQmCC" width="32" height="32"/></pattern>
+    <mask id="paper" maskUnits="userSpaceOnUse" x="304" y="14" width="426" height="181"><use href="#art"/></mask>
+    <!-- the cut's wall: the drawing's silhouette (alpha) in the card's house colour -->
+    <mask id="shape" maskUnits="userSpaceOnUse" x="304" y="14" width="426" height="181" style="mask-type: alpha"><use href="#art"/></mask>
+  </defs>
+  <rect x="304" y="14" width="426" height="181" fill="#14453a" fill-opacity="0.3" mask="url(#shape)" transform="translate(-2 -3)"/>
+  <g id="art">
+  <g>
+
+    <ellipse cx="415" cy="174" rx="70" ry="5" fill="#d0c7af"/>
+    <ellipse cx="600" cy="164" rx="52" ry="5" fill="#d0c7af"/>
+    <g stroke="#61755f" stroke-width="3.4">
+      <path d="M385 146l-8 26h56l-8-26z" fill="#c1cfc2"/>
+      <rect x="320" y="30" width="190" height="116" rx="8" fill="#c8d6d3"/>
+      <rect x="332" y="42" width="166" height="92" rx="3" fill="#dce4de" stroke-width="2.2"/>
+      <path d="M342 92h32l14-30 20 54 16-40 12 16h54" stroke-width="4"/>
+    </g>
+    <g stroke="#979676" stroke-width="3.4">
+      <path d="M552 160a48 48 0 1 1 96 0z" fill="#e7e0cd"/>
+      <path d="M572 140l5-3M600 118v8M628 140l-5-3" stroke-width="2.4"/>
+    </g>
+    <path d="M600 160l24-34" stroke="#61755f" stroke-width="3.4"/>
+    <circle cx="600" cy="160" r="5" fill="#61755f"/>
+    <g stroke="#61755f" stroke-width="3.4">
+      <rect x="662" y="36" width="64" height="128" rx="12" fill="#c1cfc2"/>
+      <rect x="670" y="58" width="48" height="84" rx="4" fill="#e7e0cd" stroke-width="2.2" stroke="#979676"/>
+    </g>
+    <g stroke="#979676" stroke-width="2.6">
+      <path d="M694 78c-10 0-14 8-14 17v8l-5 7h38l-5-7v-8c0-9-4-17-14-17z" fill="#ded1ab"/>
+      <path d="M688 118c0 5 12 5 12 0"/>
+    </g>
+    <circle cx="694" cy="48" r="3.5" fill="#a44b30"/>
+  </g>
+  </g>
+  <rect x="304" y="14" width="426" height="181" fill="url(#grain)" mask="url(#paper)"/>
+</svg>

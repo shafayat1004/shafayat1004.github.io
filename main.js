@@ -3,11 +3,11 @@ const phoneQuery = window.matchMedia("(max-width: 760px), (max-height: 500px) an
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // On a phone a tab opens its page from the top (the bar is at the bottom, the page may be scrolled far down)
-document.querySelectorAll('#myTabs [data-bs-toggle="tab"]').forEach(tab => {
+document.querySelectorAll('#myTabs [role="tab"]').forEach(tab => {
     tab.addEventListener("click", () => {
         if (phoneQuery.matches) window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     });
-    tab.addEventListener("shown.bs.tab", fitCards);
+    tab.addEventListener("tab:shown", fitCards);
 });
 
 // Desktop: Work and Projects cards reach the bottom of the screen (capped in site.css). The space above the cards
@@ -25,46 +25,44 @@ window.addEventListener("resize", fitCards);
 if (document.fonts) document.fonts.ready.then(fitCards);
 new ResizeObserver(fitCards).observe(document.querySelector(".nameplate"));
 
-// Skills: the arrows step through the slides; the slides share one grid cell, so the card never changes height
-const skillSlides = document.querySelectorAll(".skills-card .slide");
+// Skills: the arrows and a finger move through the slides on the strip (ui.js): the slides share one grid cell, so
+// the card never changes height (looked up at each step: on a short screen fit.js may split a slide into one slide
+// per category)
 const skillCount = document.querySelector(".skills-card .count");
-let skillAt = 0;
-function stepSkills(d) {
-    skillSlides[skillAt].classList.remove("on");
-    skillAt = (skillAt + d + skillSlides.length) % skillSlides.length;
-    skillSlides[skillAt].classList.add("on");
-    skillCount.textContent = (skillAt + 1) + " of " + skillSlides.length;
-}
-document.querySelectorAll("[data-skills-step]").forEach(button => {
-    button.addEventListener("click", () => stepSkills(Number(button.dataset.skillsStep)));
+const skillBox = document.querySelector(".skills-card .slides");
+const skillSlides = () => [...skillBox.querySelectorAll(":scope > .slide")];
+const skillStrip = window.siteUI.strip(skillBox, {
+    count: () => skillSlides().length,
+    current: () => Math.max(0, skillSlides().findIndex(s => s.classList.contains("on"))),
+    el: i => skillSlides()[i],
+    commit(i) {
+        const all = skillSlides();
+        all.forEach((s, k) => s.classList.toggle("on", k === i));
+        skillCount.textContent = (i + 1) + " of " + all.length;
+    }
 });
-// a sideways swipe on the card steps too (an up-down one still scrolls the page)
-const skillsBody = document.querySelector(".skills-card .card-content");
-let swipeX = null, swipeY = 0;
-skillsBody.addEventListener("touchstart", e => {
-    swipeX = e.touches.length === 1 ? e.touches[0].clientX : null;
-    swipeY = e.touches.length === 1 ? e.touches[0].clientY : 0;
-}, { passive: true });
-skillsBody.addEventListener("touchend", e => {
-    if (swipeX === null || e.changedTouches.length !== 1) return;
-    const dx = e.changedTouches[0].clientX - swipeX, dy = e.changedTouches[0].clientY - swipeY;
-    swipeX = null;
-    if (Math.abs(dx) > 50 && Math.abs(dy) < 40) stepSkills(dx < 0 ? 1 : -1);
+skillStrip.listen(document.querySelector(".skills-card .card-content"));
+document.querySelectorAll("[data-skills-step]").forEach(button => {
+    button.addEventListener("click", () => skillStrip.step(Number(button.dataset.skillsStep)));
 });
 
 // Pictures fill their card: a slide of pictures takes the number of columns that shows them largest in the room
 // its card has (two landscape photos stack, five screenshots go two across, two phone screens sit side by side).
-// On a phone the room is a square as wide as the slide: four screenshots go 2 x 2, not a column four screens tall.
+// On a phone held upright the room is a square as wide as the slide: four screenshots go 2 x 2, not a column four
+// screens tall. On its side a phone is short: there the room is the card's height, as on a desktop.
 // It depends on the width only, so a phone showing or hiding its address bar while scrolling changes nothing.
 // Measured again whenever a card changes size (load, fonts, rotation, a tab showing its cards).
 const GAP = 10;
 function fitPictures(box) {
-    const phone = window.matchMedia("(max-width: 760px)").matches;
+    const phone = window.matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
+    // forget the last fit first: a grid fitted on the phone's side is wider than the card held upright, and would
+    // hold the card open at its old width while it is measured
+    box.querySelectorAll(".carousel-item.fit").forEach(s => { s.classList.remove("fit"); s.style.removeProperty("--fit-cols"); });
     const cs = getComputedStyle(box);
     const height = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     box.querySelectorAll(".carousel-item").forEach(slide => {
         const pics = [...slide.children];
-        if (!pics.length || !pics.every(el => el.matches('button[data-bs-toggle="modal"]'))) return;
+        if (!pics.length || !pics.every(el => el.matches('button[aria-haspopup="dialog"]'))) return;
         const width = slide.clientWidth;
         const room = phone ? width : height;
         if (!width || room <= 0) return;
@@ -90,12 +88,15 @@ function fitPictures(box) {
 }
 // fitted in the next frame: a fit changes sizes, which inside the observer's own callback is a resize loop.
 // On a phone a card's height follows its pictures, so only a new width means a new fit there.
+// fit.js calls it too, before it pages a card (pages are measured on the pictures as they will be)
 const fittedWidth = new WeakMap();
 function refit(box) {
-    if (window.matchMedia("(max-width: 760px)").matches && fittedWidth.get(box) === box.clientWidth) return;
-    fittedWidth.set(box, box.clientWidth);
+    const key = box.clientWidth + (window.device ? device.orient : "");
+    if (window.matchMedia("(max-width: 760px) and (orientation: portrait)").matches && fittedWidth.get(box) === key) return;
+    fittedWidth.set(box, key);
     fitPictures(box);
 }
+window.fitCardPictures = box => { fittedWidth.set(box, box.clientWidth + (window.device ? device.orient : "")); fitPictures(box); };
 const pictureBoxes = new ResizeObserver(entries => requestAnimationFrame(() => entries.forEach(({ target }) => refit(target))));
 document.querySelectorAll(".card .carousel").forEach(c => pictureBoxes.observe(c.closest(".card-content")));
 window.addEventListener("resize", () => document.querySelectorAll(".card .carousel").forEach(c => refit(c.closest(".card-content"))));
@@ -120,7 +121,7 @@ function printResumeFromIframe() {
 
 function downloadResumePdf() {
     const link = document.createElement("a");
-    link.href = "static/resume.pdf";
+    link.href = "static/resume.pdf?v=a4";      // a new name: a browser holding the old Letter PDF fetches this one
     link.download = "Mir_Shafayat_Ahmed_Resume.pdf";
     document.body.appendChild(link);
     link.click();
@@ -145,39 +146,30 @@ function startBackgroundVideo() {
     if (!video) return;
     const saveData = navigator.connection && navigator.connection.saveData;
     if (reducedMotion || saveData) return;
-    const small = window.matchMedia("(max-width: 760px)").matches;
+    const small = window.device ? device.form === "phone" : window.matchMedia("(max-width: 760px)").matches;
     video.src = small ? video.dataset.srcSmall : video.dataset.src;
     video.play().catch(() => {});
 }
 
-// A carousel stands still while the mouse is anywhere over its card (its arrows sit in the card head, outside
-// Bootstrap's own hover area, which also restarted it on the way to them), while focus is inside the card, and
-// while its full-screen viewer is open (the viewer is part of the card); it moves on again after
-document.querySelectorAll(".card .carousel[data-bs-ride]").forEach(el => {
+// A carousel stands still while the mouse is anywhere over its card (its arrows sit in the card head), while
+// focus is inside the card, and while its full-screen viewer is open (the viewer is part of the card); it moves on
+// again after (ui.js; never with reduced motion, WCAG 2.2.2)
+document.querySelectorAll(".card .carousel[data-interval]").forEach(el => {
     if (el.querySelectorAll(".carousel-item").length < 2) return;  // one slide never moves
-    el.setAttribute("data-bs-pause", "false");
     const card = el.closest(".card");
     card.classList.add("has-motion");  // its hover look (site.css)
     let hovered = false, focused = false;
     const update = () => {
-        const carousel = bootstrap.Carousel.getOrCreateInstance(el);
-        if (hovered || focused || card.querySelector(".modal.show")) carousel.pause();
-        else if (!reducedMotion) carousel.cycle();
+        const carousel = siteUI.carousel(el);
+        if (hovered || focused || card.querySelector("dialog[open]")) carousel.pause();
+        else carousel.play();
     };
     card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovered = true; update(); } });
     card.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovered = false; update(); } });
     card.addEventListener("focusin", () => { focused = true; update(); });
     card.addEventListener("focusout", e => { if (!card.contains(e.relatedTarget)) { focused = false; update(); } });
-    card.addEventListener("hidden.bs.modal", update);
+    card.addEventListener("viewer:hidden", update);
 });
-
-// Reduced motion: carousels stay put and move only with their arrows (WCAG 2.2.2)
-if (reducedMotion && window.bootstrap) {
-    document.querySelectorAll(".carousel").forEach(el => {
-        el.removeAttribute("data-bs-ride");
-        bootstrap.Carousel.getOrCreateInstance(el, { ride: false, interval: false }).pause();
-    });
-}
 
 if (document.readyState === "complete") {
     startBackgroundVideo();
