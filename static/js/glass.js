@@ -302,6 +302,37 @@ void main() {
     poster.onload = () => { if (!texW) upload(poster, poster.naturalWidth, poster.naturalHeight); };
     poster.src = video.getAttribute("poster");
 
+    // gapless loop: <video loop> jumps back to the start at the end and stalls a few frames there. A twin copy
+    // waits paused on its first frame; when the playing one reaches its last frame the twin starts, the canvas
+    // switches to it, and the other rewinds to wait for the next round. The file's own ending already dissolves
+    // into its opening, so the switch lands on the next frame
+    let playing = video, waiting = null;
+    video.loop = false;
+    video.addEventListener("loadedmetadata", () => {
+        if (waiting || !video.currentSrc) return;
+        waiting = document.createElement("video");
+        Object.assign(waiting, { muted: true, playsInline: true, preload: "auto", src: video.currentSrc });
+        waiting.className = "video-twin";
+        waiting.setAttribute("aria-hidden", "true");
+        document.body.append(waiting);
+        waiting.load();
+    });
+    window.glassVideo = () => playing;                 // for checks from the console: which copy is drawn
+    function loopIfDue() {
+        if (!playing.duration || (playing.paused && !playing.ended)) return;
+        if (!playing.ended && playing.duration - playing.currentTime > 0.05) return;
+        if (!waiting || waiting.readyState < 2) {              // twin not ready yet: a plain rewind
+            if (playing.ended) { playing.currentTime = 0; playing.play().catch(() => {}); }
+            return;
+        }
+        waiting.play().catch(() => {});
+        const done = playing;
+        playing = waiting;
+        waiting = done;
+        done.pause();
+        done.currentTime = 0;
+    }
+
     // two quarter-size buffers to ping-pong the blur through; rebuilt when the window changes size
     const fbos = [0, 1, 2].map(() => ({ fb: gl.createFramebuffer(), tex: gl.createTexture(), w: 0, h: 0 }));
     function sizeFbos() {
@@ -411,7 +442,8 @@ void main() {
 
     function frame() {
         resize();
-        if (video.readyState >= 2 && !video.paused) upload(video, video.videoWidth, video.videoHeight);
+        loopIfDue();
+        if (playing.readyState >= 2 && !playing.paused) upload(playing, playing.videoWidth, playing.videoHeight);
         if (texW) {
             const n = collect();
             const [blurred, frosted] = blurBeach();

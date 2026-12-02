@@ -8,8 +8,17 @@
   z-index: -1;
   pointer-events: none;
 }
-.glass-on #myVideo {
-  opacity: 0;                 /* still plays: it is the canvas's texture */
+.glass-on #myVideo,
+.video-twin {
+  opacity: 0;                 /* still play: they are the canvas's texture (the twin makes the loop gapless) */
+}
+.video-twin {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  pointer-events: none;
 }
 .glass-on body {
   background: #a08d6c;
