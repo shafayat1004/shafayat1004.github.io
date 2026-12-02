@@ -113,6 +113,20 @@
   background: rgba(255, 255, 255, 0.34);
   border-color: rgba(255, 255, 255, 0.55);
 }
+/* each skill tile faintly tinted by its logo's colour (--tint from glass.js), so neighbours stand apart; the
+   dashed "familiar" chips get half as much */
+.glass-on .k3 .skill,
+.glass-on .k2 .skill {
+  background: color-mix(in srgb, var(--tint, #fff) 13%, rgba(255, 255, 255, 0.4));
+  border-color: color-mix(in srgb, var(--tint, #fff) 38%, rgba(255, 255, 255, 0.6));
+}
+.glass-on .k1 .skill {
+  background: color-mix(in srgb, var(--tint, #fff) 7%, rgba(255, 255, 255, 0.16));
+  border-color: color-mix(in srgb, var(--tint, #888) 40%, rgba(43, 49, 41, 0.35));
+}
+.glass-on a.skill:hover {
+  background: color-mix(in srgb, var(--tint, #fff) 22%, rgba(255, 255, 255, 0.55));
+}
 .glass-on .carousel-item > button {
   background: rgba(220, 212, 191, 0.5);
 }

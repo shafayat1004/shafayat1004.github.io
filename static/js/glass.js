@@ -29,6 +29,35 @@
     }
     document.documentElement.classList.add("glass-on");
 
+    // each skill tile takes a faint tint of its logo (glass.css), so neighbours stand apart: the brand colour of a
+    // masked logo, the average colour of a picture logo's coloured pixels, else a hue from the skill's name
+    const tintOf = img => {
+        try {
+            const c = document.createElement("canvas");
+            c.width = c.height = 16;
+            const x = c.getContext("2d", { willReadFrequently: true });
+            x.drawImage(img, 0, 0, 16, 16);
+            const d = x.getImageData(0, 0, 16, 16).data;
+            let r = 0, g = 0, b = 0, w = 0;
+            for (let i = 0; i < d.length; i += 4) {
+                const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
+                const k = (d[i + 3] / 255) * ((mx - mn) / 255 + 0.05);   // coloured, opaque pixels count most
+                r += d[i] * k; g += d[i + 1] * k; b += d[i + 2] * k; w += k;
+            }
+            return w > 0.5 ? `rgb(${r / w | 0}, ${g / w | 0}, ${b / w | 0})` : "";
+        } catch (e) { return ""; }
+    };
+    const hueOf = text => `hsl(${[...text].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7)} 45% 50%)`;
+    document.querySelectorAll(".skill").forEach(tile => {
+        const ico = tile.querySelector(".ico");
+        const set = c => tile.style.setProperty("--tint", c || hueOf(tile.textContent.trim()));
+        const brand = ico && ico.style.getPropertyValue("--brand");
+        if (brand) return set(brand);
+        if (!ico || ico.tagName !== "IMG") return set("");
+        if (ico.complete && ico.naturalWidth) set(tintOf(ico));
+        else ico.addEventListener("load", () => set(tintOf(ico)), { once: true });
+    });
+
     // the page's scrollbar as a glass rod over the beach (glass.css hides the browser's own one); drag to scroll
     if (matchMedia("(hover: hover)").matches) {
         const root = document.documentElement;
