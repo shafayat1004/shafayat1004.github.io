@@ -259,7 +259,9 @@
         if (!doc.getElementById("fit-style")) {
             const style = doc.createElement("style");
             style.id = "fit-style";
-            style.textContent = "@media screen {\nhtml, body { background: transparent !important; }\n" + printRules(doc) + "\n}\n" +
+            style.textContent = "@media screen {\nhtml, body { background: transparent !important; }\n" +
+                // a phone browser may enlarge text on its own (Safari, Firefox's font inflation): never in a sheet
+                "html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -moz-text-size-adjust: none; }\n" + printRules(doc) + "\n}\n" +
                 "@media print { html { overflow: visible !important; padding-bottom: 0 !important; } }";
             doc.head.appendChild(style);
         }
