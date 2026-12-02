@@ -23,9 +23,12 @@
         sea:   { tint: [0.70, 0.88, 0.88], density: 1.0, milk: 0.50, milkColor: [0.90, 0.96, 0.95] },
         paper: { tint: [0.93, 0.92, 0.87], density: 0.8, milk: 0.55, milkColor: [0.97, 0.96, 0.92] },
         green: { tint: [0.30, 0.62, 0.50], density: 1.3, milk: 0.42, milkColor: [0.08, 0.30, 0.24] },
+        tab:   { tint: [0.95, 0.93, 0.87], density: 0.6, milk: 0.62, milkColor: [0.98, 0.96, 0.91] },
+        tabOn: { tint: [0.99, 0.88, 0.68], density: 0.8, milk: 0.62, milkColor: [0.99, 0.94, 0.84] },
         arrow: { tint: [0.34, 0.66, 0.54], density: 1.2, milk: 0.40, milkColor: [0.10, 0.34, 0.28] },
     };
-    const kindOf = el => el.classList.contains("arrow") ? "arrow" : el.classList.contains("contact-card") || el.classList.contains("bar") ? "green"
+    const kindOf = el => el.classList.contains("tab") ? (el.classList.contains("active") ? "tabOn" : "tab")
+        : el.classList.contains("arrow") ? "arrow" : el.classList.contains("contact-card") || el.classList.contains("bar") ? "green"
         : ["sage", "sand", "sea"].find(k => el.classList.contains(k)) || "paper";
 
     const vs = `#version 300 es
@@ -306,7 +309,7 @@ void main() {
     const rects = new Float32Array(MAX * 4), tints = new Float32Array(MAX * 4),
           milks = new Float32Array(MAX * 4), misc = new Float32Array(MAX * 4);
     const hover = new WeakMap();
-    let dpr = 1;
+    let dpr = 1, lastMask = "";
 
     // the pointer as the light: follows a mouse or pen, fades out on touch or when it leaves the window
     const mouse = { x: innerWidth * 0.25, y: innerHeight * 0.1, on: 0, want: 0 };
@@ -326,16 +329,17 @@ void main() {
     function collect() {
         let n = 0;
         // slabs in stacking order: later ones lie on top (an arrow on its card); the tab bar, sticky over
-        // the cards when scrolled, always last
+        // the cards when scrolled, always last, and its tabs on it
         const bar = document.querySelector(".bar");
-        const els = [...document.querySelectorAll(".nameplate, .tab-pane.active .card, .tab-pane.active .card-head .arrow"), bar];
+        const els = [...document.querySelectorAll(".nameplate, .tab-pane.active .card, .tab-pane.active .card-head .arrow"),
+                     bar, ...bar.querySelectorAll(".tab")];
         const br = bar.getBoundingClientRect();
         let over = false;
         for (const el of els) {
             if (n >= MAX) break;
             const r = el.getBoundingClientRect();
             if (r.width < 2 || r.bottom < -60 || r.top > innerHeight + 60) continue;
-            if (el !== bar && r.top < br.bottom && r.bottom > br.top && r.left < br.right && r.right > br.left) over = true;
+            if (!bar.contains(el) && r.top < br.bottom && r.bottom > br.top && r.left < br.right && r.right > br.left) over = true;
             const k = KINDS[kindOf(el)];
             rects.set([r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr], n * 4);
             tints.set([...k.tint, k.density], n * 4);
@@ -348,9 +352,18 @@ void main() {
             misc.set([rad * dpr, hv, 0, 0], n * 4);
             n++;
         }
-        // the canvas cannot bend the page's own text and pictures: while the bar lies over a card, the
-        // browser blurs what is under it instead (glass.css .bar.over)
-        bar.classList.toggle("over", over);
+        // the canvas cannot bend the page's own text and pictures: while the bar lies over the cards, they fade
+        // out as they slide under it (a mask on main), so the bar shows only glass (not while a viewer is open)
+        const main = document.getElementById("main");
+        let mask = "";
+        if (over && !document.body.classList.contains("modal-open")) {
+            const mr = main.getBoundingClientRect(), t = br.top - mr.top, b = br.bottom - mr.top;
+            mask = `linear-gradient(to bottom, #000 ${t - 10}px, transparent ${t + 2}px, transparent ${b - 2}px, #000 ${b + 10}px)`;
+        }
+        if (mask !== lastMask) {
+            main.style.webkitMaskImage = main.style.maskImage = mask;
+            lastMask = mask;
+        }
         return n;
     }
 
