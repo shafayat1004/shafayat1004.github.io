@@ -26,10 +26,11 @@ if (document.fonts) document.fonts.ready.then(fitCards);
 new ResizeObserver(fitCards).observe(document.querySelector(".nameplate"));
 
 // Skills: the arrows step through the slides; the slides share one grid cell, so the card never changes height
-const skillSlides = document.querySelectorAll(".skills-card .slide");
+// (looked up at each step: on a short screen fit.js may split a slide into one slide per category)
 const skillCount = document.querySelector(".skills-card .count");
-let skillAt = 0;
 function stepSkills(d) {
+    const skillSlides = [...document.querySelectorAll(".skills-card .slide")];
+    let skillAt = Math.max(0, skillSlides.findIndex(s => s.classList.contains("on")));
     skillSlides[skillAt].classList.remove("on");
     skillAt = (skillAt + d + skillSlides.length) % skillSlides.length;
     skillSlides[skillAt].classList.add("on");
@@ -54,12 +55,13 @@ skillsBody.addEventListener("touchend", e => {
 
 // Pictures fill their card: a slide of pictures takes the number of columns that shows them largest in the room
 // its card has (two landscape photos stack, five screenshots go two across, two phone screens sit side by side).
-// On a phone the room is a square as wide as the slide: four screenshots go 2 x 2, not a column four screens tall.
+// On a phone held upright the room is a square as wide as the slide: four screenshots go 2 x 2, not a column four
+// screens tall. On its side a phone is short: there the room is the card's height, as on a desktop.
 // It depends on the width only, so a phone showing or hiding its address bar while scrolling changes nothing.
 // Measured again whenever a card changes size (load, fonts, rotation, a tab showing its cards).
 const GAP = 10;
 function fitPictures(box) {
-    const phone = window.matchMedia("(max-width: 760px)").matches;
+    const phone = window.matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
     const cs = getComputedStyle(box);
     const height = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     box.querySelectorAll(".carousel-item").forEach(slide => {
@@ -92,7 +94,7 @@ function fitPictures(box) {
 // On a phone a card's height follows its pictures, so only a new width means a new fit there.
 const fittedWidth = new WeakMap();
 function refit(box) {
-    if (window.matchMedia("(max-width: 760px)").matches && fittedWidth.get(box) === box.clientWidth) return;
+    if (window.matchMedia("(max-width: 760px) and (orientation: portrait)").matches && fittedWidth.get(box) === box.clientWidth) return;
     fittedWidth.set(box, box.clientWidth);
     fitPictures(box);
 }
@@ -145,7 +147,7 @@ function startBackgroundVideo() {
     if (!video) return;
     const saveData = navigator.connection && navigator.connection.saveData;
     if (reducedMotion || saveData) return;
-    const small = window.matchMedia("(max-width: 760px)").matches;
+    const small = window.matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
     video.src = small ? video.dataset.srcSmall : video.dataset.src;
     video.play().catch(() => {});
 }

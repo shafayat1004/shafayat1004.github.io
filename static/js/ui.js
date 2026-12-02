@@ -41,8 +41,9 @@
     // carousel) and a sideways swipe step; a carousel with data-interval moves on by itself, never with reduced
     // motion, never while the page is hidden. main.js pauses it (hover, focus, open viewer) and lets it play again.
     const carousels = new Map();
-    document.querySelectorAll(".carousel").forEach(el => {
-        const slides = [...el.querySelectorAll(".carousel-item")];
+    function initCarousel(el) {
+        if (carousels.has(el)) { carousels.get(el).refresh(); return; }   // its slides changed (fit.js)
+        let slides = [...el.querySelectorAll(".carousel-item")];
         const interval = Number(el.dataset.interval) || 0;
         let at = Math.max(0, slides.findIndex(s => s.classList.contains("active")));
         let timer = 0, paused = false;
@@ -60,6 +61,13 @@
         }
         carousels.set(el, {
             step: step,
+            refresh() {
+                slides = [...el.querySelectorAll(".carousel-item")];
+                at = Math.max(0, slides.findIndex(s => s.classList.contains("active")));
+                slides.forEach((s, i) => s.classList.toggle("active", i === at));
+                el.dispatchEvent(new CustomEvent("carousel:change", { bubbles: true, detail: { index: at, count: slides.length } }));
+                restart();
+            },
             pause() { paused = true; restart(); },
             play() { paused = false; restart(); }
         });
@@ -79,7 +87,8 @@
             if (Math.abs(dx) > 50 && Math.abs(dy) < 40) step(dx < 0 ? 1 : -1);
         });
         restart();
-    });
+    }
+    document.querySelectorAll(".carousel").forEach(initCarousel);
 
     // ---------------------------------------------------------------- full-screen picture viewer
     // A <dialog> (the browser keeps focus inside it and closes it on Escape), opened by a picture button
@@ -114,6 +123,7 @@
 
     window.siteUI = {
         carousel: el => carousels.get(el),
+        initCarousel: initCarousel,         // a carousel built later (fit.js pages)
         openViewer: openViewer,
         closeViewer: closeViewer
     };

@@ -209,6 +209,38 @@
   }
 }
 
+/* every card fits the screen (fit.js): at most the visible height minus the bar; text that does not fit is paged
+   (a carousel without autoplay, its pages start at the top). The scrolling content box stays only as the last
+   resort for one block taller than a page */
+.card {
+  max-height: var(--fit-h, none);
+}
+.card-content {
+  overflow: auto;
+}
+.carousel.pages {
+  flex: 1;
+}
+/* the resume's frame is exactly the card's room (it was 85 % of the screen, taller than the card); fit.js pages it */
+#cv-iframe {
+  flex: 1;
+  min-height: 0;
+}
+/* a phone card grows with its content, a frame has none: the resume card takes the whole room there */
+.card.resume {
+  height: var(--fit-h, auto);
+}
+.carousel.pages > .carousel-inner > .carousel-item {
+  justify-content: flex-start;
+}
+/* a list item carried over from the page before: no second bullet */
+.carousel-item li.continued {
+  list-style: none;
+}
+.carousel-item li.continued::marker {
+  content: none;
+}
+
 /* carousel arrows: small deep-green glass slabs (drawn by glass.js), a cream chevron etched on top */
 .glass-on .arrow {
   background: transparent;
@@ -460,4 +492,143 @@
   height: 100lvh;
   opacity: 0;
   filter: none !important;
+}
+
+/* ---------------------------------------------------------------- a phone on its side
+   Little height, much width: the tab bar becomes a rail down the left edge (its five tiles stacked, clear of the
+   notch); one card per row, nearly the whole screen high, a thin head and the page bar as a side strip (below),
+   so the text gets full lines and nearly the full height (two cards side by side left 25 characters a line: 57 pages
+   against 37). */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --head-h: 2.75rem;
+  }
+  body {
+    padding-bottom: 0;
+    padding-left: calc(84px + env(safe-area-inset-left));
+  }
+  .bar,
+  .glass-on.touch-glass .bar {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: calc(76px + env(safe-area-inset-left));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: max(6px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    border-width: 0 1px 0 0;
+    border-radius: 0;
+    box-shadow: 6px 0 16px rgba(15, 30, 25, 0.25);
+  }
+  .tabs {
+    flex: 4;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+  .bar > .tab {
+    flex: 1 1 0;
+  }
+  .bar .tab {
+    flex-direction: column;
+    gap: 1px;
+    min-height: 0;
+    padding: 2px;
+    font-size: 0.75rem;
+  }
+  .bar .tab img {
+    width: 22px;
+    height: 22px;
+  }
+  .tab-content > .tab-pane.active {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .card-head h3 {
+    font-size: 1.125rem;
+  }
+  .card-foot {
+    padding: 4px 12px 6px;
+  }
+  /* the skills card takes the whole row: its category panels sit side by side again, as on a desktop */
+  .skills-card {
+    grid-column: 1 / -1;
+  }
+  .skills-card .cluster {
+    grid-template-columns: var(--cols, repeat(auto-fit, minmax(14rem, 1fr)));
+  }
+  /* and a little lower, so its legend fits under the panels */
+  .skills-card .card-content {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+  /* its legend moves up into the thin head line, beside the short title */
+  .skills-card {
+    position: relative;
+  }
+  .skills-card .skills-foot {
+    position: absolute;
+    top: 0;
+    left: 10rem;
+    height: var(--head-h);
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+  }
+  .skills-card .k3 .skill {
+    width: 5rem;
+    height: 4.25rem;
+  }
+  .skills-card .k3 .ico {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* a phone on its side, inside each card: a thin head across the top (eyebrow and title on one line, the picture
+   at its right as tall as the head) and the page bar as a strip down the card's right edge (‹ count ›, stacked),
+   so the text keeps almost the card's full height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .card:not(.resume) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .card:not(.resume) > .card-head {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 2.75rem;
+    padding: 4px 14px;
+  }
+  .card:not(.resume) > .card-head > div:not(.etching) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+  }
+  .card:not(.resume) > .card-head .eyebrow {
+    margin: 0;
+  }
+  .card:not(.resume) > .card-content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .card:not(.resume) > .card-foot {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    flex-direction: column;
+    padding: 8px 6px;
+    border-top: 0;
+    border-left: 2px solid var(--e);
+  }
+  .glass-on .card:not(.resume) > .card-foot {
+    border-top: 0;
+    border-left: 1px solid rgba(30, 45, 35, 0.2);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.6);
+  }
+  .card-foot .count {
+    min-width: 0;
+    font-size: 0.75rem;
+  }
 }
