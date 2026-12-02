@@ -15,24 +15,43 @@
     document.body.prepend(canvas);
     document.documentElement.classList.add("glass-on");
 
-    // the Skills card's "1 of 4" as a row of glass beads (the text stays for screen readers); a click on a
-    // bead steps there through main.js's stepSkills
-    const count = document.querySelector(".skills-card .count");
-    if (count && typeof stepSkills === "function") {
-        const total = Number(count.textContent.split(" of ")[1]);
-        const beads = document.createElement("span");
-        beads.className = "beads";
-        beads.setAttribute("aria-hidden", "true");
-        for (let i = 0; i < total; i++) {
-            const b = document.createElement("i");
-            b.addEventListener("click", () => stepSkills(i - (parseInt(count.textContent, 10) - 1)));
-            beads.append(b);
-        }
-        const sync = () => [...beads.children].forEach((b, i) => b.classList.toggle("on", i === parseInt(count.textContent, 10) - 1));
-        sync();
-        new MutationObserver(sync).observe(count, { childList: true, characterData: true, subtree: true });
-        count.classList.add("visually-hidden");
-        count.after(beads);
+    // the page's scrollbar as a glass rod over the beach (glass.css hides the browser's own one); drag to scroll
+    if (matchMedia("(hover: hover)").matches) {
+        const root = document.documentElement;
+        const rod = document.createElement("div");
+        rod.className = "rod";
+        rod.setAttribute("aria-hidden", "true");
+        document.body.append(rod);
+        root.classList.add("has-rod");
+        let h = 0, travel = 0;
+        const place = () => {
+            const total = root.scrollHeight, view = innerHeight;
+            rod.hidden = total <= view + 1;
+            if (rod.hidden) return;
+            h = Math.max(44, view * view / total);
+            travel = view - h - 8;
+            rod.style.height = h + "px";
+            rod.style.transform = `translateY(${4 + travel * scrollY / (total - view)}px)`;
+        };
+        addEventListener("scroll", place, { passive: true });
+        addEventListener("resize", place);
+        new ResizeObserver(place).observe(document.body);
+        place();
+        let grab = null;
+        rod.addEventListener("pointerdown", e => {
+            grab = { y: e.clientY, s: scrollY };
+            rod.setPointerCapture(e.pointerId);
+            rod.classList.add("dragging");
+            e.preventDefault();
+        });
+        rod.addEventListener("pointermove", e => {
+            if (!grab) return;
+            const per = (root.scrollHeight - innerHeight) / Math.max(travel, 1);
+            scrollTo(0, grab.s + (e.clientY - grab.y) * per);
+        });
+        const drop = () => { grab = null; rod.classList.remove("dragging"); };
+        rod.addEventListener("pointerup", drop);
+        rod.addEventListener("pointercancel", drop);
     }
 
     // Tints = the colour the glass passes at its base thickness, density = how strongly it absorbs,
@@ -81,6 +100,9 @@ vec3 beach(vec2 p, float f) {
     return f <= 0.0 ? a : mix(a, texture(uFrost, uv).rgb, f);
 }
 
+// golden-hour light: a low warm amber, not white
+const vec3 SUN = vec3(1.0, 0.74, 0.40);
+
 // the light: the pointer, hovering above the glass (the sun from the top left when there is no pointer)
 vec3 lightDir(vec2 p) {
     vec3 sun = normalize(vec3(-0.45, -0.75, 0.55));
@@ -92,8 +114,8 @@ vec3 glow(vec2 q, float core) {
     if (uMouseOn <= 0.0) return vec3(0.0);
     vec2 d = q - uMouse;
     float r2 = dot(d, d), D = uDpr;
-    return uMouseOn * vec3(1.0, 0.95, 0.82) *
-        (0.14 * exp(-r2 / (2.0 * pow(130.0 * D, 2.0))) + core * exp(-r2 / (2.0 * pow(16.0 * D, 2.0))));
+    return uMouseOn * SUN *
+        (0.05 * exp(-r2 / (2.0 * pow(130.0 * D, 2.0))) + core * exp(-r2 / (2.0 * pow(16.0 * D, 2.0))));
 }
 
 float sdOf(int i, vec2 p) {
@@ -136,7 +158,7 @@ vec3 glassAt(int i, vec2 p, float d) {
     for (int k = 0; k < 3; k++) {
         vec3 r = refract(I, n, etas[k]);
         vec2 off = r.xy / max(-r.z, 0.2) * thick * 3.2;
-        seen[k] = beach(p + off, frost)[k] + glow(p + off, 0.45)[k];
+        seen[k] = beach(p + off, frost)[k] + glow(p + off, 0.12)[k];
     }
 
     // absorption through the path length, then the frost's own scattered light
@@ -149,15 +171,15 @@ vec3 glassAt(int i, vec2 p, float d) {
     // Fresnel reflection of a pale sky; glint and rim light on the bevel that faces the light
     vec3 L = lightDir(p);
     float F = 0.04 + 0.96 * pow(1.0 - n.z, 5.0);
-    glass = mix(glass, vec3(1.0, 0.99, 0.95), F * 0.8);
+    glass = mix(glass, vec3(1.0, 0.93, 0.80), F * 0.65);
     vec3 Hv = normalize(L + vec3(0.0, 0.0, 1.0));
     float spec = pow(max(dot(n, Hv), 0.0), 14.0) * exp(-x / (2.0 * W));
-    glass += spec * (0.22 + 0.12 * hover + 0.30 * uMouseOn) * vec3(1.0, 0.97, 0.88);
+    glass += spec * (0.09 + 0.05 * hover + 0.08 * uMouseOn) * SUN;
     float lit = dot(g, normalize(L.xy + 1e-5));
     // every bevel that faces the light glows along its whole length, strongest at the very edge
-    glass += pow(max(lit, 0.0), 1.5) * fall * (0.10 + 0.22 * uMouseOn) * vec3(1.0, 0.97, 0.88);
+    glass += pow(max(lit, 0.0), 1.5) * fall * (0.04 + 0.06 * uMouseOn) * SUN;
     float rim = exp(-max(-d, 0.0) / (1.2 * D));
-    glass += rim * max(lit, 0.0) * (0.35 + 0.3 * uMouseOn) * vec3(1.0, 0.98, 0.92);
+    glass += rim * max(lit, 0.0) * (0.18 + 0.07 * uMouseOn) * mix(SUN, vec3(1.0), 0.4);
     glass *= 1.0 - rim * max(-lit, 0.0) * 0.3;
     return glass;
 }
