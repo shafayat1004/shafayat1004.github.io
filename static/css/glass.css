@@ -117,3 +117,61 @@
   outline: 2px solid #edc767;
   outline-offset: 2px;
 }
+
+/* scrollbars in the glass look. The page's: a deep-green glass channel (the tab bar) holding a light glass
+   pill (the tabs). Inside cards: no track, a slim tinted pill floating on the glass. Chrome, Edge and Safari
+   take the ::-webkit-scrollbar rules (only while no standard scrollbar-width/-color is set on the element,
+   hence the reset); Firefox gets matching colours through scrollbar-color. */
+@supports selector(::-webkit-scrollbar) {
+  .glass-on .card-content {
+    scrollbar-width: auto;
+  }
+  .glass-on::-webkit-scrollbar {
+    width: 14px;
+  }
+  .glass-on::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, #12392f, #1d4f42 45%, #164338);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12);
+  }
+  .glass-on::-webkit-scrollbar-thumb {
+    min-height: 48px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(250, 246, 234, 0.92), rgba(220, 212, 191, 0.82)) padding-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  .glass-on::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #fffdf6, rgba(232, 225, 207, 0.95)) padding-box;
+  }
+  .glass-on .card-content::-webkit-scrollbar {
+    width: 10px;
+  }
+  .glass-on .card-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .glass-on .card-content::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: rgba(43, 49, 41, 0.28) padding-box;
+  }
+  .glass-on .card-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(43, 49, 41, 0.45) padding-box;
+  }
+  .glass-on .contact-card .card-content::-webkit-scrollbar-thumb {
+    background: rgba(245, 240, 226, 0.35) padding-box;
+  }
+  .glass-on ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  .glass-on {
+    scrollbar-color: rgba(250, 246, 234, 0.9) #1a4a3e;
+  }
+  .glass-on .card-content {
+    scrollbar-color: rgba(43, 49, 41, 0.35) transparent;
+  }
+  .glass-on .contact-card .card-content {
+    scrollbar-color: rgba(245, 240, 226, 0.4) transparent;
+  }
+}
