@@ -559,7 +559,7 @@ void main() {
         // out as they slide under it (a mask on main), so the bar shows only glass (not while a viewer is open)
         const main = document.getElementById("main");
         let mask = "";
-        if (over && !TOUCH && !document.body.classList.contains("modal-open")) {
+        if (over && !TOUCH && !document.querySelector("dialog.modal[open]")) {
             const mr = main.getBoundingClientRect(), t = br.top - mr.top, b = br.bottom - mr.top;
             mask = `linear-gradient(to bottom, #000 ${t - 10}px, transparent ${t + 2}px, transparent ${b - 2}px, #000 ${b + 10}px)`;
         }
