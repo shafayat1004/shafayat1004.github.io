@@ -118,60 +118,158 @@
   outline-offset: 2px;
 }
 
-/* scrollbars in the glass look. The page's: a deep-green glass channel (the tab bar) holding a light glass
-   pill (the tabs). Inside cards: no track, a slim tinted pill floating on the glass. Chrome, Edge and Safari
-   take the ::-webkit-scrollbar rules (only while no standard scrollbar-width/-color is set on the element,
-   hence the reset); Firefox gets matching colours through scrollbar-color. */
+/* scrollbars as slim glass rods: a clear cylinder (bright stripe a third of the way in, darker far edge) with no
+   channel, so the beach or the card's glass shows round it. Chrome, Edge and Safari take the ::-webkit-scrollbar
+   rules (only while no standard scrollbar-width/-color is set on the element, hence the reset); Firefox can
+   only colour its own bar, so it gets a pale thumb on a clear track. */
 @supports selector(::-webkit-scrollbar) {
   .glass-on .card-content {
     scrollbar-width: auto;
   }
-  .glass-on::-webkit-scrollbar {
-    width: 14px;
-  }
-  .glass-on::-webkit-scrollbar-track {
-    background: linear-gradient(90deg, #12392f, #1d4f42 45%, #164338);
-    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12);
-  }
-  .glass-on::-webkit-scrollbar-thumb {
-    min-height: 48px;
-    border: 3px solid transparent;
-    border-radius: 999px;
-    background: linear-gradient(90deg, rgba(250, 246, 234, 0.92), rgba(220, 212, 191, 0.82)) padding-box;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  }
-  .glass-on::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(90deg, #fffdf6, rgba(232, 225, 207, 0.95)) padding-box;
-  }
+  .glass-on::-webkit-scrollbar,
   .glass-on .card-content::-webkit-scrollbar {
-    width: 10px;
-  }
-  .glass-on .card-content::-webkit-scrollbar-track {
+    width: 12px;
     background: transparent;
   }
-  .glass-on .card-content::-webkit-scrollbar-thumb {
-    border: 3px solid transparent;
-    border-radius: 999px;
-    background: rgba(43, 49, 41, 0.28) padding-box;
-  }
-  .glass-on .card-content::-webkit-scrollbar-thumb:hover {
-    background: rgba(43, 49, 41, 0.45) padding-box;
-  }
-  .glass-on .contact-card .card-content::-webkit-scrollbar-thumb {
-    background: rgba(245, 240, 226, 0.35) padding-box;
-  }
+  .glass-on::-webkit-scrollbar-track,
+  .glass-on .card-content::-webkit-scrollbar-track,
   .glass-on ::-webkit-scrollbar-corner {
     background: transparent;
+  }
+  .glass-on::-webkit-scrollbar-thumb,
+  .glass-on .card-content::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.55) 26%, rgba(255, 255, 255, 0.95) 38%,
+      rgba(255, 255, 255, 0.5) 52%, rgba(30, 45, 35, 0.16) 84%, rgba(255, 255, 255, 0.3) 100%) padding-box;
+  }
+  .glass-on .card-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg,
+      rgba(43, 49, 41, 0.16) 0%, rgba(255, 255, 255, 0.5) 26%, rgba(255, 255, 255, 0.9) 38%,
+      rgba(255, 255, 255, 0.4) 52%, rgba(43, 49, 41, 0.26) 84%, rgba(43, 49, 41, 0.18) 100%) padding-box;
+  }
+  .glass-on::-webkit-scrollbar-thumb:hover,
+  .glass-on .card-content::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
   }
 }
 @supports not selector(::-webkit-scrollbar) {
   .glass-on {
-    scrollbar-color: rgba(250, 246, 234, 0.9) #1a4a3e;
+    scrollbar-color: rgba(250, 246, 234, 0.85) transparent;
   }
   .glass-on .card-content {
-    scrollbar-color: rgba(43, 49, 41, 0.35) transparent;
+    scrollbar-color: rgba(43, 49, 41, 0.3) transparent;
   }
-  .glass-on .contact-card .card-content {
-    scrollbar-color: rgba(245, 240, 226, 0.4) transparent;
+}
+
+/* the Skills card's position as glass beads (glass.js); the current one is green glass */
+.beads {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.beads i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+.beads i::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95) 0 15%, rgba(255, 255, 255, 0.45) 38%,
+    rgba(255, 255, 255, 0.14) 70%, rgba(255, 255, 255, 0.32) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 -2px 3px rgba(60, 50, 30, 0.2), 0 1px 2px rgba(40, 30, 20, 0.25);
+  -webkit-backdrop-filter: blur(2px) saturate(1.4);
+  backdrop-filter: blur(2px) saturate(1.4);
+  transition: transform 0.2s;
+}
+.beads i:hover::before {
+  transform: scale(1.15);
+}
+.beads i.on::before {
+  width: 13px;
+  height: 13px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85) 0 13%, rgba(90, 160, 134, 0.9) 40%, #14453a 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+/* the legend's markers: frosted inlays like the chips they stand for */
+.glass-on .legend .s3,
+.glass-on .legend .s2 {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 1px rgba(40, 30, 20, 0.12);
+}
+.glass-on .legend .s1 {
+  border-color: rgba(43, 49, 41, 0.4);
+}
+
+/* the picture viewer: real browser glass (it lies over the page, out of the canvas's reach). The page frosts
+   behind it, the picture floats in a clear frame, the title bar is green glass floating above the bottom
+   edge, its buttons and the close square are light glass tiles */
+.glass-on .modal-backdrop.show {
+  opacity: 0.18;
+}
+.glass-on .modal.fullscreen-image-modal {
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  background: rgba(232, 225, 207, 0.12);
+}
+.glass-on .modal.fullscreen-image-modal .modal-content {
+  background: transparent;
+}
+.glass-on .modal.fullscreen-image-modal .modal-body img {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 18px 50px rgba(15, 30, 25, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 760px) {
+  /* phones keep the picture edge to edge (as on the live site) */
+  .glass-on .modal.fullscreen-image-modal .modal-body img {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
   }
+}
+.glass-on .modal.fullscreen-image-modal .modal-header {
+  margin: 0 max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  padding-bottom: 8px;
+  /* no backdrop-filter here: it would make the bar the containing block of the close square inside it
+     (the viewer itself already frosts the page) */
+  background: linear-gradient(180deg, rgba(36, 92, 76, 0.82), rgba(16, 54, 44, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 6px rgba(0, 0, 0, 0.18), 0 10px 30px rgba(10, 25, 20, 0.35);
+}
+.glass-on .modal.fullscreen-image-modal .modal-title {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.glass-on .gallery-nav,
+.glass-on .modal.fullscreen-image-modal .btn-close {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(250, 246, 234, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(40, 30, 20, 0.12), 0 2px 8px rgba(10, 25, 20, 0.25);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.3);
+}
+.glass-on .modal.fullscreen-image-modal .btn-close {
+  /* keep Bootstrap's X drawn on top of the glass */
+  background-image: var(--bs-btn-close-bg, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e")),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(250, 246, 234, 0.42));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px, 100%;
+}
+.glass-on .gallery-nav:hover,
+.glass-on .modal.fullscreen-image-modal .btn-close:hover {
+  background-color: rgba(255, 255, 255, 0.25);
 }

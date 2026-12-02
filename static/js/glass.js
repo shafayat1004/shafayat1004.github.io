@@ -15,6 +15,26 @@
     document.body.prepend(canvas);
     document.documentElement.classList.add("glass-on");
 
+    // the Skills card's "1 of 4" as a row of glass beads (the text stays for screen readers); a click on a
+    // bead steps there through main.js's stepSkills
+    const count = document.querySelector(".skills-card .count");
+    if (count && typeof stepSkills === "function") {
+        const total = Number(count.textContent.split(" of ")[1]);
+        const beads = document.createElement("span");
+        beads.className = "beads";
+        beads.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < total; i++) {
+            const b = document.createElement("i");
+            b.addEventListener("click", () => stepSkills(i - (parseInt(count.textContent, 10) - 1)));
+            beads.append(b);
+        }
+        const sync = () => [...beads.children].forEach((b, i) => b.classList.toggle("on", i === parseInt(count.textContent, 10) - 1));
+        sync();
+        new MutationObserver(sync).observe(count, { childList: true, characterData: true, subtree: true });
+        count.classList.add("visually-hidden");
+        count.after(beads);
+    }
+
     // Tints = the colour the glass passes at its base thickness, density = how strongly it absorbs,
     // milk = how much frost scatters (keeps the ink readable), milkColor = the colour of that frost.
     const KINDS = {
