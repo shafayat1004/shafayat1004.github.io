@@ -231,27 +231,36 @@
     // the resume: a document in a frame, paged at its block tops (never through a line); its own scrolling off, a
     // cover in its paper colour hides what lies below the page's last whole block
     // the resume: a fixed A4 sheet (the user, 2026-12-03: "only the resume should be fixed set as a4 size"), the one
-    // card that does not reflow to its screen. Each page is a whole sheet, 210 x 297 mm with the print margins
-    // (0.5 in) and the print type sizes, scaled down to fit the card; the paper (a white texture) is the sheet's.
+    // card that does not reflow to its screen. Each page is a whole sheet as the resume prints on A4 (its @page;
+    // 2 pages, as resume.pdf): 210 x 297 mm, 0.5 in margins, the print styles, scaled down to fit the card; the
+    // paper (a white texture) is the sheet's.
     // Inside the margins a frame shows the resume's own document (static/resume.html) set 698 px wide (A4 less the
     // margins), moved under the frame to the page's first line and cut after its last (the frame is that tall).
     // A second sheet shows the next page, so the pages slide on the strip (ui.js) like any card's pages; the two
-    // swap after each move. Printing still prints static/resume.html as it is (its own @page).
+    // swap after each move. Printing prints static/resume.html as it is (its own @page).
     const A4 = { w: 794, h: 1123, m: 48 }, TEXT_H = A4.h - 2 * A4.m;
-    const SHEET_CSS = "@media screen {\n" +
-        "html, body { background: transparent !important; }\n" +
-        "body { padding: 0; max-width: none; font-size: 9.75pt; line-height: 1.25; }\n" +
-        "section { margin-bottom: 0.5em; } h2 { font-size: 10.65pt; margin-bottom: 0.25em; }\n" +
-        ".header { margin-bottom: 0.5em; } .name { font-size: 19.05pt; } li { margin-bottom: 0.08em; }\n" +
-        ".skip-link { display: none; } }\n" +
-        "@media print { html { overflow: visible !important; padding-bottom: 0 !important; } }";
+    // the sheet is styled exactly as the page prints: the resume's own @media print rules (all but @page), applied
+    // on screen inside the frame; links keep working
+    function printRules(doc) {
+        const out = [];
+        for (const sheet of doc.styleSheets) {
+            let rules;
+            try { rules = sheet.cssRules; } catch (e) { continue; }
+            for (const r of rules) {
+                if (!r.media || !/\bprint\b/.test(r.media.mediaText)) continue;
+                for (const inner of r.cssRules) if (inner.constructor.name !== "CSSPageRule") out.push(inner.cssText);
+            }
+        }
+        return out.join("\n");
+    }
     function dress(f, sheet) {
         const doc = f.contentDocument;
         if (!doc || !doc.body) return;
         if (!doc.getElementById("fit-style")) {
             const style = doc.createElement("style");
             style.id = "fit-style";
-            style.textContent = SHEET_CSS;
+            style.textContent = "@media screen {\nhtml, body { background: transparent !important; }\n" + printRules(doc) + "\n}\n" +
+                "@media print { html { overflow: visible !important; padding-bottom: 0 !important; } }";
             doc.head.appendChild(style);
         }
         doc.documentElement.style.overflow = "hidden";
