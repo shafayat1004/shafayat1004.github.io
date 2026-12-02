@@ -3,11 +3,11 @@ const phoneQuery = window.matchMedia("(max-width: 760px), (max-height: 500px) an
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // On a phone a tab opens its page from the top (the bar is at the bottom, the page may be scrolled far down)
-document.querySelectorAll('#myTabs [data-bs-toggle="tab"]').forEach(tab => {
+document.querySelectorAll('#myTabs [role="tab"]').forEach(tab => {
     tab.addEventListener("click", () => {
         if (phoneQuery.matches) window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     });
-    tab.addEventListener("shown.bs.tab", fitCards);
+    tab.addEventListener("tab:shown", fitCards);
 });
 
 // Desktop: Work and Projects cards reach the bottom of the screen (capped in site.css). The space above the cards
@@ -64,7 +64,7 @@ function fitPictures(box) {
     const height = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     box.querySelectorAll(".carousel-item").forEach(slide => {
         const pics = [...slide.children];
-        if (!pics.length || !pics.every(el => el.matches('button[data-bs-toggle="modal"]'))) return;
+        if (!pics.length || !pics.every(el => el.matches('button[aria-haspopup="dialog"]'))) return;
         const width = slide.clientWidth;
         const room = phone ? width : height;
         if (!width || room <= 0) return;
@@ -150,34 +150,25 @@ function startBackgroundVideo() {
     video.play().catch(() => {});
 }
 
-// A carousel stands still while the mouse is anywhere over its card (its arrows sit in the card head, outside
-// Bootstrap's own hover area, which also restarted it on the way to them), while focus is inside the card, and
-// while its full-screen viewer is open (the viewer is part of the card); it moves on again after
-document.querySelectorAll(".card .carousel[data-bs-ride]").forEach(el => {
+// A carousel stands still while the mouse is anywhere over its card (its arrows sit in the card head), while
+// focus is inside the card, and while its full-screen viewer is open (the viewer is part of the card); it moves on
+// again after (ui.js; never with reduced motion, WCAG 2.2.2)
+document.querySelectorAll(".card .carousel[data-interval]").forEach(el => {
     if (el.querySelectorAll(".carousel-item").length < 2) return;  // one slide never moves
-    el.setAttribute("data-bs-pause", "false");
     const card = el.closest(".card");
     card.classList.add("has-motion");  // its hover look (site.css)
     let hovered = false, focused = false;
     const update = () => {
-        const carousel = bootstrap.Carousel.getOrCreateInstance(el);
-        if (hovered || focused || card.querySelector(".modal.show")) carousel.pause();
-        else if (!reducedMotion) carousel.cycle();
+        const carousel = siteUI.carousel(el);
+        if (hovered || focused || card.querySelector("dialog[open]")) carousel.pause();
+        else carousel.play();
     };
     card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovered = true; update(); } });
     card.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovered = false; update(); } });
     card.addEventListener("focusin", () => { focused = true; update(); });
     card.addEventListener("focusout", e => { if (!card.contains(e.relatedTarget)) { focused = false; update(); } });
-    card.addEventListener("hidden.bs.modal", update);
+    card.addEventListener("viewer:hidden", update);
 });
-
-// Reduced motion: carousels stay put and move only with their arrows (WCAG 2.2.2)
-if (reducedMotion && window.bootstrap) {
-    document.querySelectorAll(".carousel").forEach(el => {
-        el.removeAttribute("data-bs-ride");
-        bootstrap.Carousel.getOrCreateInstance(el, { ride: false, interval: false }).pause();
-    });
-}
 
 if (document.readyState === "complete") {
     startBackgroundVideo();

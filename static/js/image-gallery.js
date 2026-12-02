@@ -72,14 +72,14 @@
         // a one-finger sideways swipe on an unzoomed picture (zoomable-modal.js tells which way)
         modal.addEventListener('viewer:swipe', function(e) { step(modal, e.detail.step); });
 
-        modal.addEventListener('show.bs.modal', function() { show(modal, own); });
-        modal.addEventListener('hidden.bs.modal', function() { show(modal, own); });
+        modal.addEventListener('viewer:show', function() { show(modal, own); });
+        modal.addEventListener('viewer:hidden', function() { show(modal, own); });
     }
 
     document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.carousel').forEach(function(carousel) {
-            const list = [...carousel.querySelectorAll('[data-bs-toggle="modal"]')]
-                .map(function(b) { return document.querySelector(b.getAttribute('data-bs-target')); })
+            const list = [...carousel.querySelectorAll('[aria-haspopup="dialog"]')]
+                .map(function(b) { return document.getElementById(b.getAttribute('aria-controls')); })
                 .filter(function(m) { return m && m.classList.contains('fullscreen-image-modal'); });
             if (list.length < 2) return;
             list.forEach(function(modal, i) { setup(modal, list, i); });
