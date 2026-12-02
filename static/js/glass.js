@@ -438,10 +438,11 @@ void main() {
 
     // touch: the still beach behind everything is a 2D canvas fixed to the screen, holding the visible part of the
     // blurred beach the GPU already makes for the glass (read back from the quarter-size buffer on each new frame,
-    // scaled up: soft anyway). Not the video itself: Firefox on Android paints whatever a see-through WebGL canvas
+    // scaled up: soft anyway). The read is asynchronous (a pixel buffer and a fence, picked up a frame or two later):
+    // a plain readPixels made the GPU finish everything first, 24 times a second, and the glass refreshed late. Not the video itself: Firefox on Android paints whatever a see-through WebGL canvas
     // leaves clear as black over a visible video, and draws a hardware-decoded video into a 2D canvas as nothing.
     // One source for both, so the beach round the glass and inside it always match
-    let bg = null, bgx = null, bgData = null, needCopy = false;
+    let bg = null, bgx = null, bgData = null, needCopy = false, pbo = null, fence = null;
     if (TOUCH) {
         bg = document.createElement("canvas");
         bg.className = "beach-2d";
@@ -453,16 +454,37 @@ void main() {
         const off = Math.round((margin + lead) * dpr / DOWN), vh = Math.min(Math.round(viewH * dpr / DOWN), fbo.h - off);
         const w = fbo.w;
         if (vh <= 0) return;
-        if (bg.width !== w || bg.height !== vh) {
-            bg.width = w; bg.height = vh;
-            bgData = { px: new Uint8Array(w * vh * 4), img: bgx.createImageData(w, vh) };
+        if (fence) return;                                       // the last read is still on its way
+        if (!bgData || bgData.w !== w || bgData.h !== vh) {
+            bgData = { w, h: vh, px: new Uint8Array(w * vh * 4), img: bgx.createImageData(w, vh) };
+            if (!pbo) pbo = gl.createBuffer();
+            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+            gl.bufferData(gl.PIXEL_PACK_BUFFER, w * vh * 4, gl.STREAM_READ);
+            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbo.fb);
-        gl.readPixels(0, fbo.h - off - vh, w, vh, gl.RGBA, gl.UNSIGNED_BYTE, bgData.px);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+        gl.readPixels(0, fbo.h - off - vh, w, vh, gl.RGBA, gl.UNSIGNED_BYTE, 0);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        const row = w * 4, out = bgData.img.data;               // GL rows run bottom up
-        for (let y = 0; y < vh; y++) out.set(bgData.px.subarray((vh - 1 - y) * row, (vh - y) * row), y * row);
-        bgx.putImageData(bgData.img, 0, 0);
+        fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+    }
+    function collectBeach() {                                    // each frame: has the read arrived?
+        if (!fence) return;
+        const st = gl.clientWaitSync(fence, 0, 0);
+        if (st === gl.TIMEOUT_EXPIRED) return;
+        gl.deleteSync(fence);
+        fence = null;
+        if (st === gl.WAIT_FAILED) return;
+        const { w, h: vh, px, img } = bgData;
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+        gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        if (bg.width !== w || bg.height !== vh) { bg.width = w; bg.height = vh; }
+        const row = w * 4, out = img.data;                       // GL rows run bottom up
+        for (let y = 0; y < vh; y++) out.set(px.subarray((vh - 1 - y) * row, (vh - y) * row), y * row);
+        bgx.putImageData(img, 0, 0);
         bgx.fillStyle = "rgba(232, 225, 207, 0.1)";              // the thin sand veil
         bgx.fillRect(0, 0, w, vh);
     }
@@ -485,6 +507,8 @@ void main() {
         }
     }
 
+    let radii = new WeakMap();
+    addEventListener("resize", () => { radii = new WeakMap(); });
     function collect() {
         let n = 0;
         // slabs in stacking order: later ones lie on top (an arrow on its card); the tab bar, sticky over
@@ -526,7 +550,8 @@ void main() {
                     el.style.setProperty("--ey", ey);
                 }
             }
-            const rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+            let rad = radii.get(el);                             // looked up once (a style lookup per frame cost)
+            if (rad === undefined) radii.set(el, rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0);
             misc.set([rad * dpr, hv, 0, 0], n * 4);
             n++;
         }
@@ -549,7 +574,10 @@ void main() {
     // keeps up, but the beach inside it is fitted to the screen as it was when drawn: in a fling it rode along with
     // the card for a frame, then snapped back. So the beach is fitted to where the screen will be when this frame
     // shows, assuming the scroll keeps its last step (?lead=0 off, 2 = two frames ahead)
-    const LEAD = Number(new URLSearchParams(location.search).get("lead") ?? 1);
+    // Measured on the phones: Firefox on Android shows the page a frame behind the drawing (1), Safari on iOS keeps
+    // them together (0; every iOS browser is Safari underneath)
+    const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const LEAD = Number(new URLSearchParams(location.search).get("lead") ?? (IOS ? 0 : 1));
     let lead = 0, lastSY = null, sy = 0;
 
     function frame() {
@@ -570,7 +598,10 @@ void main() {
         if (texW) {
             const n = collect();
             const [blurred, frosted] = blurBeach();
-            if (TOUCH && needCopy) { copyBeach(fbos[0]); needCopy = false; }
+            if (TOUCH) {
+                collectBeach();
+                if (needCopy && !fence) { copyBeach(fbos[0]); needCopy = false; }
+            }
             gl.viewport(0, 0, canvas.width, canvas.height);
             gl.useProgram(main.p);
             gl.activeTexture(gl.TEXTURE1);
