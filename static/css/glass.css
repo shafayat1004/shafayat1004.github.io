@@ -1,4 +1,4 @@
-/* Glass mockup: only active once glass.js has a WebGL2 canvas (html.glass-on). The canvas paints the beach and the
+/* Glass: only active once glass.js has a WebGL2 canvas (html.glass-on). The canvas paints the beach and the
    slabs; this file takes the paint off the DOM boxes so the glass shows through, and rounds them to match. */
 #glass {
   position: fixed;

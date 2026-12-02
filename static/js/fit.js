@@ -273,7 +273,7 @@
         doc.documentElement.style.overflow = "hidden";
         doc.documentElement.style.touchAction = "pan-y";
         // a tap on the sheet (not on a link, not after selecting text) opens the page it shows full screen, as the
-        // project pictures do (the viewers resumeModal1, 2 in glass.html); a sideways drag still turns the page
+        // project pictures do (the viewers resumeModal1, 2 in index.html); a sideways drag still turns the page
         if (!doc._opens) {
             doc._opens = true;
             doc.addEventListener("click", e => {

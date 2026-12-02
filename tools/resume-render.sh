@@ -3,9 +3,9 @@
 # Microsoft Edge, then each PDF page as a 300 dpi WebP for the full-screen viewer (static/images/resume-page-N.webp).
 # Needs the site served over http (the icon font comes from a CDN: a file:// print starts before it arrives), Edge,
 # poppler (pdftoppm, pdfinfo) and ImageMagick. Headless Edge writes the PDF but never exits: waited for, then killed.
-# Usage: tools/resume-render.sh [base URL]   (default http://localhost:18441)
+# Usage: tools/resume-render.sh [base URL]   (default http://localhost:8765: tools/checks/serve.py 8765)
 set -eu
-base=${1:-http://localhost:18441}
+base=${1:-http://localhost:8765}
 cd "$(dirname "$0")/.."
 out=static/resume.pdf tmp=$(mktemp -d)
 "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge" --headless=new --user-data-dir="$tmp/profile" \

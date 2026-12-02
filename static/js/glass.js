@@ -1,4 +1,4 @@
-// Glass mockup: the beach video drawn by WebGL2 behind the page, and every visible card (plus the nameplate and the
+// Glass: the beach video drawn by WebGL2 behind the page, and every visible card (plus the nameplate and the
 // tab bar) drawn as a slab of thick tinted glass at the same place. The DOM keeps the text and the clicks; the canvas
 // only paints what sits behind them. Per pixel inside a slab: a rounded bevel height field gives a surface normal,
 // the view ray refracts through it (Snell, one index per colour channel = dispersion), travels the slab's thickness
@@ -89,7 +89,9 @@ if (document.fonts) document.fonts.ready.then(fitEtchings);
     canvas.id = "glass";
     canvas.setAttribute("aria-hidden", "true");
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true });
-    if (!gl || !video) return;
+    // ?glass=off: the page as a browser without WebGL2 shows it (tools/checks: axe can judge its colours there; it
+    // cannot see glass drawn on a canvas)
+    if (!gl || !video || new URLSearchParams(location.search).get("glass") === "off") return;
     // touch screens (iOS Safari above all) scroll the page on their own fast path, ahead of any script: a canvas
     // fixed to the screen then shows each card's glass where the card was a moment ago. There the canvas scrolls
     // with the page instead (moved to the current scroll at every draw, a margin taller than the screen, inside a
