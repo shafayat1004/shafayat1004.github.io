@@ -355,8 +355,9 @@
         // a card on a hidden tab has no size (WebKit loads the frame there, ignoring loading="lazy"): paged when its
         // tab shows (fit() runs then)
         if (holder.clientHeight < 40) return;
-        // the sheet as large as the card allows, whole
+        // the sheet as large as the card allows, whole (the frame loads after fit(): its card is checked again)
         holder.style.setProperty("--s", Math.min(holder.clientWidth / A4.w, holder.clientHeight / A4.h).toFixed(4));
+        spills();
         const sheet = sheetOf(card, holder);
         sheet.strip.settle();
         card.querySelector(".pager")?.remove();
@@ -455,8 +456,19 @@
             if (c.querySelector(".card-content > .carousel:not(.pages)")) split(c);
             else if (!c.querySelector("iframe")) page(c);
         });
+        spills();
         document.dispatchEvent(new CustomEvent("cards:fitted"));
     }
+
+    // a content box that still spills over (more than 2 px: rounding is not spilling) may scroll; every other one is
+    // no scroll container at all (glass.css), so a finger on it scrolls the page
+    function spills() {
+        document.querySelectorAll(".tab-pane.active .card-content").forEach(c => {
+            c.classList.remove("spills");
+            c.classList.toggle("spills", c.scrollHeight > c.clientHeight + 2);
+        });
+    }
+    window.siteFit = { spills: spills };
 
     let timer = 0, lastW = innerWidth, lastH = probe.offsetHeight;
     const later = () => { clearTimeout(timer); timer = setTimeout(fit, 150); };
@@ -468,5 +480,6 @@
     document.addEventListener("tab:shown", () => requestAnimationFrame(fit));
     if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(fit));
     window.addEventListener("load", () => requestAnimationFrame(fit));
+    window.addEventListener("load", () => setTimeout(spills, 1000));     // after late pictures and fonts
     requestAnimationFrame(fit);
 })();

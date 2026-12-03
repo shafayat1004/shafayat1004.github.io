@@ -5,7 +5,7 @@ They test the rules the site is built on:
 
 | Check | What it proves |
 |---|---|
-| `fit.py` | every card on every tab fits the screen, nothing inside a card scrolls (8 sizes, 2560x1080 to a phone on its side) |
+| `fit.py` | every card on every tab fits the screen, no card content box scrolls, a swipe on a card scrolls the page (8 sizes, 2560x1080 to a phone on its side; Chrome, Safari's and Firefox's engines) |
 | `rotate.py` | a phone turned to landscape and back ends exactly as a fresh load (pages, picture grids, head pictures), Chrome and Safari's engine |
 | `strip.py` | slides and pages move as one strip, a finger drags it, a short pull springs back, a flick moves on (text pages, pictures, skills, resume) |
 | `viewer.py` | a tap on the resume's A4 sheet opens the page full screen, the viewer steps between the pages, links stay links |

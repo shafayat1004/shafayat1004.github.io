@@ -64,7 +64,7 @@ function fitPictures(box) {
         const pics = [...slide.children];
         if (!pics.length || !pics.every(el => el.matches('button[aria-haspopup="dialog"]'))) return;
         const width = slide.clientWidth;
-        const room = phone ? width : height;
+        const room = (phone ? width : height) - 4;      // a little to spare: rounding must not spill the card
         if (!width || room <= 0) return;
         const ratios = pics.map(b => {
             const img = b.querySelector("img");
@@ -97,7 +97,10 @@ function refit(box) {
     fitPictures(box);
 }
 window.fitCardPictures = box => { fittedWidth.set(box, box.clientWidth + (window.device ? device.orient : "")); fitPictures(box); };
-const pictureBoxes = new ResizeObserver(entries => requestAnimationFrame(() => entries.forEach(({ target }) => refit(target))));
+const pictureBoxes = new ResizeObserver(entries => requestAnimationFrame(() => {
+    entries.forEach(({ target }) => refit(target));
+    if (window.siteFit) window.siteFit.spills();
+}));
 document.querySelectorAll(".card .carousel").forEach(c => pictureBoxes.observe(c.closest(".card-content")));
 window.addEventListener("resize", () => document.querySelectorAll(".card .carousel").forEach(c => refit(c.closest(".card-content"))));
 
