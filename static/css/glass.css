@@ -215,7 +215,15 @@
 .card {
   max-height: var(--fit-h, none);
 }
+/* a card never scrolls inside (fit.js pages what does not fit), so its content box is no scroll container: a finger
+   on a card always scrolls the page. Firefox does not hand a swipe on from a scrollable box to the page within the
+   same swipe, and a box 1 px too tall was scrollable (2026-12-03: "placing finger on a card ... doesnt let me
+   scroll"). Only a box that still spills more than 2 px (a fitting bug) scrolls, rather than cut its text */
 .card-content {
+  overflow: hidden;
+  overscroll-behavior: auto;
+}
+.card-content.spills {
   overflow: auto;
 }
 .carousel.pages {
